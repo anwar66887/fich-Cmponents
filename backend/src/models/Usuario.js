@@ -1,5 +1,12 @@
 const { Sequelize, DataTypes } = require("sequelize");
 const sequelize = require("./index.js");
+const bcrypt = require("bcrypt");
+
+// Función para encriptar la contraseña
+const hashPassword = async (usuario) => {
+  const salt = await bcrypt.genSalt(10);
+  usuario.password = await bcrypt.hash(usuario.password, salt);
+};
 
 const Usuario = sequelize.define("Usuario", {
   id: {
@@ -31,6 +38,14 @@ const Usuario = sequelize.define("Usuario", {
     },
   },
   tableName: "usuarios",
+  hooks: {
+    beforeCreate: hashPassword,
+    beforeUpdate: async (usuario) => {
+      if (usuario.changed("password")) {
+        await hashPassword(usuario);
+      }
+    },
+  },
 });
 
 module.exports = Usuario;
