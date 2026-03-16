@@ -1,7 +1,7 @@
 FROM node:18-alpine
-WORKDIR /app
+WORKDIR /app/backend
 COPY package*.json ./
 RUN npm install
 COPY . .
 EXPOSE 3000
-CMD ["node", "index.js"]
+CMD ["node", "src/index.js"]
