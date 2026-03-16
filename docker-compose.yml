@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Base de Datos
+  db:
+    image: postgres:15
+    container_name: fichajes_db
+    restart: always
+    environment:
+      POSTGRES_USER: user_fichajes
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: db_fichajes
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  # Backend (API)
+  backend:
+    build: ./backend
+    container_name: fichajes_api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://user_fichajes:password123@db:5432/db_fichajes
+    depends_on:
+      - db
+
+volumes:
+  db_data:
