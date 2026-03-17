@@ -1,12 +1,9 @@
-const { IsEmail, IsNotEmpty } = require("class-validator");
+const Joi = require("joi");
 
-export class LoginUsuarioDto {
-  @IsEmail()
-  @IsNotEmpty()
-  email;
+const LoginUsuarioDto = Joi.object({
+  email: Joi.string().email().required(),
 
-  @IsNotEmpty()
-  password;
-}
+  password: Joi.string().required(),
+});
 
 module.exports = { LoginUsuarioDto };

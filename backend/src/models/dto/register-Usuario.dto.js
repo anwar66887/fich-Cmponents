@@ -1,41 +1,32 @@
-const {
-  IsOptional,
-  IsNumber,
-  IsString,
-  IsNotEmpty,
-  IsEmail,
-  Matches,
-  MinLength,
-} = require("class-validator");
+const Joi = require("joi");
 
-export class RegisterUsuarioDto {
-  @IsOptional()
-  @IsNumber()
-  id;
+const RegisterUsuarioDto = Joi.object({
+  id: Joi.number(),
 
-  @IsString({ message: "El nombre es obligatorio." })
-  @IsNotEmpty()
-  nombre;
+  nombre: Joi.string().required(),
 
-  @IsEmail()
-  @IsNotEmpty()
-  email;
+  email: Joi.string().email().required().messages({
+    "string.email": "El formato del email no es válido.",
+  }),
 
-  @IsString()
-  @Transform(({ value }) => value?.toUpperCase().trim())
-  @Matches(/^([0-9]{8}[A-Z]|[XYZ][0-9]{7,8}[A-Z])$/i, {
-    message: "El NIF/NIE debe tener un formato válido.",
-  })
-  @IsNotEmpty()
-  nif_nie;
+  nif_nie: Joi.string()
+    .uppercase()
+    .trim()
+    .pattern(/^([0-9]{8}[A-Z]|[XYZ][0-9]{7,8}[A-Z])$/i)
+    .required()
+    .messages({
+      "string.pattern.base": "El formato del nie/nif no es válido.",
+    }),
 
-  @IsString()
-  @MinLength(8, { message: "La contraseña debe tener al menos 8 caracteres." })
-  @Matches(/((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/, {
-    message: "La contraseña debe incluir mayúscula, minúscula y un número.",
-  })
-  @IsNotEmpty()
-  password;
-}
+  password: Joi.string()
+    .min(8)
+    .pattern(/((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/)
+    .required()
+    .messages({
+      "string.min.base": "La contraseña debe tener al menos 8 caracteres.",
+      "string.pattern.base":
+        "La contraseña debe incluir mayúscula, minúscula y un número.",
+    }),
+});
 
 module.exports = { RegisterUsuarioDto };
