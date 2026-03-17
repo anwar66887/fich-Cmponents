@@ -37,6 +37,10 @@ const Usuario = sequelize.define("Usuario", {
       this.setDataValue("nif_nie", value.toUpperCase().trim());
     },
   },
+  password: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
   tableName: "usuarios",
   hooks: {
     beforeCreate: hashPassword,
