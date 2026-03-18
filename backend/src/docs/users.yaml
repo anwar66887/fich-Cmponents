@@ -1,0 +1,111 @@
+/register:
+  post:
+    summary: Crea un nuevo usuario.
+    tags: [Usuarios]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Usuario"
+    responses:
+      201:
+        description: Registro exitoso.
+      500:
+        description: Error al registrar el usuario.
+
+/login:
+  post:
+    summary: Inicia la sesión del usuario.
+    tags: [Autenticación]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - email
+              - password
+            properties:
+              email:
+                type: string
+                format: email
+                example: usuario@correo.com
+              password:
+                type: string
+                format: password
+                example: Password123.
+    responses:
+      200:
+        description: Sesión iniciada.
+      401:
+        description: Credenciales inválidas.
+      500:
+        description: Error interno del servidor.
+
+/logout:
+  post:
+    summary: Cierra la sesión del usuario.
+    description: Elimina la cookie de la sesión.
+    tags: [Autenticación]
+    responses:
+      200:
+        description: Sesión cerrada.
+
+/delete/user{id}:
+  delete:
+    summary: Elimina un usuario por su ID.
+    description: Borra permanentemente un usuario de la base de datos mediante su ID, comprobando que sea él mismo el que hace la operación.
+    tags: [Usuarios]
+    security:
+      - bearerAuth: []
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: el ID único del usuario a eliminar.
+    responses:
+      200:
+        description: Usuario eliminado.
+      403:
+        description: No tienes permiso para borrar este usuario.
+      404:
+        description: Usuario no encontrado.
+      500:
+        description: Error al intentar eliminar al usuario.
+
+components:
+  schemas:
+    Usuario:
+      type: object
+      required:
+        - nombre
+        - email
+        - nif_nie
+        - password
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: ID único generado autómaticamente
+        nombre:
+          type: string
+          description: Nombre completo del usuario
+        email:
+          type: string
+          format: email
+          example: usuario@correo.com
+          description: Correo electrónico único
+        nif_nie:
+          type: string
+          description: DNI o NIE
+          example: 12345678A
+        password:
+          type: string
+          format: password
+          example: Password123.
+          description: Contraseña, se guarda encriptada

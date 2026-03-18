@@ -1,16 +1,10 @@
-const express = require("express");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const validateDto = require("../middlewares/validationMiddleware");
 
 const UsuarioModel = require("../models/Usuario");
-const RegisterUsuarioDto = require("../models/dto/register-Usuario.dto");
-const LoginUsuarioDto = require("../models/dto/login-UsuarioModel.dto");
 const cookieOptions = require("../utils/cookieHelper");
 
-const app = express();
-
-app.post("/register", validateDto(RegisterUsuarioDto), async (req, res) => {
+const register = async (req, res) => {
   try {
     const { email } = req.body;
 
@@ -48,9 +42,9 @@ app.post("/register", validateDto(RegisterUsuarioDto), async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Error al registrar el usuario." });
   }
-});
+};
 
-app.post("/login", validateDto(LoginUsuarioDto), async (req, res) => {
+const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -77,7 +71,7 @@ app.post("/login", validateDto(LoginUsuarioDto), async (req, res) => {
 
     res.cookie("session_token", token, cookieOptions);
 
-    res.json({
+    res.status(200).json({
       token,
       message: "Sesión iniciada.",
       usuario: {
@@ -89,23 +83,23 @@ app.post("/login", validateDto(LoginUsuarioDto), async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: "Error interno del servidor." });
   }
-});
+};
 
-app.post("/logout", async (req, res) => {
+const logout = async (req, res) => {
   res.clearCookie("session_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
   });
 
-  return res.status(200).json({ message: "Sesión acabada." });
-});
+  return res.status(200).json({ message: "Sesión cerrada." });
+};
 
-app.delete("/usuario/:id", protect, async (req, res) => {
+const deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Verifica que el usuario invocado sea el mismo que va a ser borrado
+    // Verifica que el usuario invocando sea el mismo que va a ser borrado
 
     if (req.usuario.id !== id) {
       return res
@@ -127,8 +121,8 @@ app.delete("/usuario/:id", protect, async (req, res) => {
 
     return res.status(200).json({ message: "Usuario eliminado." });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: "Error al intentar eliminar el usuario." });
   }
-});
+};
 
-module.exports = { app };
+module.exports = { register, login, logout, deleteUser };

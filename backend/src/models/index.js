@@ -1,7 +1,10 @@
-const sequelize = require("..config/database");
-const Usuario = require("./Usuario");
-const Fichaje = require("./Fichaje");
-const CentroTrabajo = require("./CentroTrabajo");
+const usuarioModel = require("./Usuario");
+const fichajeModel = require("./Fichaje");
+const centroTrabajoModel = require("./CentroTrabajo");
+
+const Usuario = usuarioModel(sequelize);
+const Fichaje = fichajeModel(sequelize);
+const CentroTrabajo = centroTrabajoModel(sequelize);
 
 // 1. Un USUARIO realiza muchos FICHAJES
 Usuario.hasMany(Fichaje, { foreignKey: "usuario_id" });
