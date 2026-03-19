@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   # Base de Datos
@@ -26,6 +26,8 @@ services:
       DATABASE_URL: postgres://user_fichajes:password123@db:5432/db_fichajes
     depends_on:
       - db
+    env_file:
+      - ./backend/.env
 
 volumes:
   db_data:
