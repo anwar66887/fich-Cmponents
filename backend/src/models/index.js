@@ -1,6 +1,7 @@
 const usuarioModel = require("./Usuario");
 const fichajeModel = require("./Fichaje");
 const centroTrabajoModel = require("./CentroTrabajo");
+const sequelize = require("../config/db");
 
 const Usuario = usuarioModel(sequelize);
 const Fichaje = fichajeModel(sequelize);

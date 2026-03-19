@@ -1,7 +1,7 @@
 const Joi = require("joi");
 
-const RegisterUsuarioDto = Joi.object({
-  id: Joi.number(),
+const registerUsuarioDto = Joi.object({
+  id: Joi.string().uuid(),
 
   nombre: Joi.string().required(),
 
@@ -29,4 +29,4 @@ const RegisterUsuarioDto = Joi.object({
     }),
 });
 
-module.exports = { RegisterUsuarioDto };
+module.exports = registerUsuarioDto;

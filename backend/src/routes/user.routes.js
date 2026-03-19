@@ -1,22 +1,23 @@
 const express = require("express");
 const userController = require("../controllers/user.Controller");
-const validationMiddleware = require("../middlewares/validation.middleware");
-const registerDto = require("../models/dto/register-Usuario.dto");
-const loginDto = require("../models/dto/login-Usuario.dto");
+const registerUsuarioDto = require("../models/dto/register-Usuario.dto");
+const loginUsuarioDto = require("../models/dto/login-Usuario.dto");
 const protect = require("../middlewares/auth.middleware");
+const validateDto = require("../middlewares/validation.middleware");
 
 const router = express.Router();
 
+//--Usuarios --//
 router.post(
   "/register",
-  validationMiddleware(registerDto),
+  validateDto(registerUsuarioDto),
   userController.register,
 );
+router.get("/users", userController.getAllUsers);
+router.delete("/delete/user/:id", protect, userController.deleteUser);
 
-router.post("/login", validationMiddleware(loginDto), userController.login);
-
+//--Autenticación--/
+router.post("/login", validateDto(loginUsuarioDto), userController.login);
 router.post("/logout", userController.logout);
-
-router.delete("/delete/user:id", protect, userController.deleteUser);
 
 module.exports = router;

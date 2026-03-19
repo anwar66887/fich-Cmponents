@@ -1,8 +1,8 @@
-const validateDto = (dto) => {
+const validateDto = (schema) => {
   return (req, res, next) => {
-    const { error, value } = dto.validate(req.body, {
+    const { error, value } = schema.validate(req.body, {
       abortEarly: false,
-      stripUnkown: true,
+      stripUnknown: true,
     });
 
     if (error) {

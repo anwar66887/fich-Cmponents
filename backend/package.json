@@ -21,6 +21,7 @@
     "bcrypt": "6.0.0",
     "joi": "18.0.2",
     "swagger-ui-express": "5.0.1",
-    "swagger-jsdoc": "6.2.8"
+    "swagger-jsdoc": "6.2.8",
+    "cookie-parser": "1.4.7"
   }
 }

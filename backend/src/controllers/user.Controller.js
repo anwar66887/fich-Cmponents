@@ -1,8 +1,8 @@
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 
-const UsuarioModel = require("../models/Usuario");
 const cookieOptions = require("../utils/cookieHelper");
+const { Usuario } = require("../models/index");
 
 const register = async (req, res) => {
   try {
@@ -10,7 +10,7 @@ const register = async (req, res) => {
 
     // Verificación de existencia del usuario
 
-    const existingUsuario = await UsuarioModel.findOne({ email });
+    const existingUsuario = await Usuario.findOne({ where: { email: email } });
     if (existingUsuario)
       return res
         .status(400)
@@ -18,7 +18,7 @@ const register = async (req, res) => {
 
     // Creación del nuevo usuario
 
-    const newUsuario = new UsuarioModel(req.body);
+    const newUsuario = await Usuario.create(req.body);
     await newUsuario.save();
 
     const token = jwt.sign({ id: newUsuario.id }, process.env.JWT_SECRET, {
@@ -50,7 +50,7 @@ const login = async (req, res) => {
 
     // Busca el usuario en la bd
 
-    const usuario = await UsuarioModel.findOne({ email });
+    const usuario = await Usuario.findOne({ where: { email: email } });
     if (!usuario)
       return res.status(401).json({ message: "Credenciales inválidas." });
 
@@ -107,7 +107,9 @@ const deleteUser = async (req, res) => {
         .json({ message: "No tienes permiso para borrar este usuario." });
     }
 
-    const usuarioEliminado = await UsuarioModel.findByIdAndDelete(id);
+    const usuarioEliminado = await Usuario.destroy({
+      where: { id: id },
+    });
 
     if (!usuarioEliminado) {
       return res.status(404).json({ message: "Usuario no encontrado." });
@@ -125,4 +127,20 @@ const deleteUser = async (req, res) => {
   }
 };
 
-module.exports = { register, login, logout, deleteUser };
+const getAllUsers = async (req, res) => {
+  try {
+    const usuarios = await Usuario.findAll({
+      attributes: { exclude: ["password"] },
+    });
+
+    return res.status(200).json(usuarios);
+  } catch (error) {
+    console.error("Error al obtener usuarios.");
+    return res.status(500).json({
+      message: "Error al obtener la lista de usuarios",
+      error: error.message,
+    });
+  }
+};
+
+module.exports = { register, login, logout, deleteUser, getAllUsers };

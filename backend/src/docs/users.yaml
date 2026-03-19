@@ -1,6 +1,7 @@
 /register:
   post:
     summary: Crea un nuevo usuario.
+    description: Verifica mediante el email que el usuario no exista ya en la base de datos, crea el nuevo usuario y genera la sesión.
     tags: [Usuarios]
     requestBody:
       required: true
@@ -17,6 +18,7 @@
 /login:
   post:
     summary: Inicia la sesión del usuario.
+    description: Busca al usuario en la base de datos, compara su contraseña encriptada, y genera la sesión.
     tags: [Autenticación]
     requestBody:
       required: true
@@ -53,7 +55,7 @@
       200:
         description: Sesión cerrada.
 
-/delete/user{id}:
+/delete/user/{id}:
   delete:
     summary: Elimina un usuario por su ID.
     description: Borra permanentemente un usuario de la base de datos mediante su ID, comprobando que sea él mismo el que hace la operación.
@@ -95,6 +97,7 @@ components:
         nombre:
           type: string
           description: Nombre completo del usuario
+          example: Trabajador
         email:
           type: string
           format: email

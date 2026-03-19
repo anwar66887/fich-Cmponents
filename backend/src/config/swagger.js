@@ -25,6 +25,4 @@ const options = {
 
 const swaggerSpec = swaggerJSDoc(options);
 
-console.log("CONTENIDO DE PATHS:", JSON.stringify(swaggerSpec.paths, null, 2));
-
 module.exports = swaggerSpec;

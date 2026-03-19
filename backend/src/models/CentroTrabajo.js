@@ -1,7 +1,6 @@
-const { Sequelize, DataTypes } = require("sequelize");
-const sequelize = require("./index.js");
+const { DataTypes } = require("sequelize");
 
-module.exports = (squelize) => {
+module.exports = (sequelize) => {
   const CentroTrabajo = sequelize.define(
     "CentroTrabajo",
     {

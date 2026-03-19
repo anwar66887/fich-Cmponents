@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 
 const protect = (req, res, next) => {
-  const token = req.cookies.session_token;
+  const token = req.cookies?.session_token;
 
   if (!token) return res.status(401).json({ message: "No hay sesión activa." });
 
