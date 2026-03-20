@@ -129,9 +129,21 @@ const deleteUser = async (req, res) => {
 
 const getAllUsers = async (req, res) => {
   try {
+    const { id } = req.query;
+
+    const whereCondition = {};
+    if (id) {
+      whereCondition.id = id;
+    }
+
     const usuarios = await Usuario.findAll({
+      where: whereCondition,
       attributes: { exclude: ["password"] },
     });
+
+    if (id && usuarios.length === 0) {
+      return res.status(404).json({ message: "Usuario no encontrado." });
+    }
 
     return res.status(200).json(usuarios);
   } catch (error) {

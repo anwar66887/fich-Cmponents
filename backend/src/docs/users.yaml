@@ -8,7 +8,7 @@
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Usuario"
+            $ref: "#/components/schemas/UsuarioRegistrado"
     responses:
       201:
         description: Registro exitoso.
@@ -80,20 +80,39 @@
       500:
         description: Error al intentar eliminar al usuario.
 
-components:
-  schemas:
-    Usuario:
-      type: object
-      required:
-        - nombre
-        - email
-        - nif_nie
-        - password
-      properties:
-        id:
+/users:
+  get:
+    summary: Lista todos los usuarios.
+    description: Devuelve un JSON con la lista de todos los ususarios guardados en la BD y sus datos, excluyendo la contraseña.
+    tags: [Usuarios]
+    parameters:
+      - name: id
+        in: query
+        description: Filtrar por el ID del usuario.
+        required: false
+        schema:
           type: string
           format: uuid
-          description: ID único generado autómaticamente
+    security:
+      - cookieAuth: []
+    responses:
+      200:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/UsuarioRegistrado"
+      400:
+        description: Usuario no encontrado.
+      500:
+        description: Error al obtener la lista de usuarios.
+
+components:
+  schemas:
+    UsuarioRegistrado:
+      type: object
+      properties:
         nombre:
           type: string
           description: Nombre completo del usuario
@@ -109,6 +128,30 @@ components:
           example: 12345678A
         password:
           type: string
-          format: password
+          description: Contraseña segura
           example: Password123.
-          description: Contraseña, se guarda encriptada
+
+    VistaUsuario:
+      type: object
+      required:
+        - nombre
+        - email
+        - nif_nie
+        - password
+      properties:
+        id:
+          type: string
+          description: Identificador único
+        nombre:
+          type: string
+          description: Nombre completo del usuario
+          example: Trabajador
+        email:
+          type: string
+          format: email
+          example: usuario@correo.com
+          description: Correo electrónico único
+        nif_nie:
+          type: string
+          description: DNI o NIE
+          example: 12345678A
