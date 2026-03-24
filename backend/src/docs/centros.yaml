@@ -1,0 +1,102 @@
+/centros:
+  post:
+    summary: Crea un nuevo centro de trabajo.
+    description: Registra un centro con sus coordenadas geográficas y radio de acción. Solo accesible para administradores.
+    tags:
+      - [Centros de Trabajo]
+      - [Admin]
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - nombre
+              - direccion
+              - latitud
+              - longitud
+            properties:
+              nombre:
+                type: string
+                example: "ELZA Digital"
+              direccion:
+                type: string
+                example: "Calle Ejemplo 4, Tenerife"
+              latitud:
+                type: number
+                example: 28.425558602780182
+              longitud:
+                type: number
+                example: -16.300681202375294
+              radio:
+                type: number
+                example: 150
+    responses:
+      201:
+        description: Centro de trabajo creado.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                data:
+                  $ref: "#/components/schemas/CentroTrabajo"
+      400:
+        description: Ya hay un centro registrado con este nombre.
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
+      500:
+        description: Error al crear el centro de trabajo.
+
+  get:
+    summary: Obtener centros de trabajo
+    description: Lista todos los centros o filtra uno específico por ID mediante query parameter.
+    tags:
+      - [Centros de Trabajo]
+      - [Admin]
+    security:
+      - bearerAuth: []
+    parameters:
+      - in: query
+        name: id
+        schema:
+          type: integer
+        description: ID opcional para filtrar un solo centro.
+    responses:
+      200:
+        description: Lista de centros obtenida.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/CentroTrabajo"
+      404:
+        description: Centro de trabajo no encontrado
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
+      500:
+        description: Error al obtener la lista de centros.
+
+components:
+  schemas:
+    CentroTrabajo:
+      type: object
+      properties:
+        id:
+          type: string
+        nombre:
+          type: string
+        direccion:
+          type: string
+        latitud:
+          type: number
+        longitud:
+          type: number
+        radio_geofence_metros:
+          type: number

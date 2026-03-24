@@ -1,0 +1,98 @@
+/fichajes:
+  post:
+    summary: Crea o actualiza un fichaje.
+    description: Crea un nuevo fichaje en el usuario, o lo actualiza, cerrando el que estuviera abierto.
+    tags: [Fichajes]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - latitud
+              - longitud
+            properties:
+              latitud:
+                type: number
+              longitud:
+                type: number
+    responses:
+      201:
+        description: Fichaje de entrada registrado con éxito.
+      200:
+        description: Fichaje de salida registrado con éxito.
+      500:
+        description: Error al registrar el fichaje.
+
+/fichajes/historial:
+  get:
+    summary: Obtiene el historial del usuario.
+    description: Devuelve todos los fichajes del usuario identificado usando el token.
+    tag:
+      - [Fichajes]
+    responses:
+    200:
+      description: Lista de fichajes obtenida con éxito.
+    404:
+      description: No hay historial.
+    500:
+      description: Error al obtener el historial de fichajes.
+
+/admin/fichajes/historial/{id}:
+  get:
+    summary: Obtiene el historial de un usuario específico.
+    description: Permite a un administrador ver el historial de un empleado mediante su ID.
+    tags:
+      - [Fichajes]
+      - [Admin]
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        description: ID del usuario a consultar
+    responses:
+      200:
+        description: Historial del usuario obtenido.
+        content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/Fichaje"
+      404:
+        description: No hay historial para este usuario.
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
+      500:
+        description: Error al obtener el historial de fichajes.
+
+components:
+  schemas:
+    Fichaje:
+      type: object
+      properties:
+        id:
+          type: string
+        usuario_id:
+          type: string
+        fecha_hora_entrada:
+          type: string
+          format: date-time
+        latitud_entrada:
+          type: number
+        longitud_entrada:
+          type: number
+        fecha_hora_salida:
+          type: string
+          format: date-time
+        latitud_salida:
+          type: number
+        longitud_salida:
+          type: number
+        duracion_jornada:
+          type: string
+          example: "07:30:00"
+          description: Calculado dinámicamente (salida - entrada).

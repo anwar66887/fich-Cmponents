@@ -2,7 +2,7 @@ const express = require("express");
 const userController = require("../controllers/user.Controller");
 const registerUsuarioDto = require("../models/dto/register-Usuario.dto");
 const loginUsuarioDto = require("../models/dto/login-Usuario.dto");
-const protect = require("../middlewares/auth.middleware");
+const { protect } = require("../middlewares/auth.middleware");
 const validateDto = require("../middlewares/validation.middleware");
 
 const router = express.Router();
@@ -13,7 +13,7 @@ router.post(
   validateDto(registerUsuarioDto),
   userController.register,
 );
-router.get("/users", userController.getAllUsers);
+router.get("/", userController.getAllUsers);
 router.delete("/delete/user/:id", protect, userController.deleteUser);
 
 //--Autenticación--/
