@@ -20,7 +20,7 @@ const closeConnection = async () => {
 const setupTestDB = () => {
   beforeAll(async () => {
     await sequelize.authenticate();
-    await cleanDatabase;
+    await cleanDatabase();
   });
 
   afterAll(async () => {
