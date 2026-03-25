@@ -72,4 +72,17 @@ export const styles = StyleSheet.create({
   buttonContent: {
     paddingVertical: 8, 
   },
+
+  // Botón de texto para "Olvidaste tu contraseña"
+  textButton: {
+    alignSelf: 'flex-end',
+    marginTop: 8,
+    marginBottom: 16,
+  },
+
+  // Etiqueta del botón de texto
+  textButtonLabel: {
+    color: '#3B82F6',
+    fontSize: 14,
+  },
 });

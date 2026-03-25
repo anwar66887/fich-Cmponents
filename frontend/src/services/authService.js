@@ -1,14 +1,11 @@
-// URL base del backend
-// Debe usarse la IP de ordenador en la red local
-const BASE_URL = 'http://192.168.1.XX:3000'; 
-// Hay que sustituir XX por la IP real del ordenador
+import { API_URL } from '../config/environment';
 
 // Función que realiza la petición de login al backend
 // async permite usar await
 export async function loginRequest(identifier, password) {
 
   // Realiza una petición HTTP al endpoint /login
-  const response = await fetch(`${BASE_URL}/login`, {
+  const response = await fetch(`${API_URL}/login`, {
 
     method: 'POST',
 

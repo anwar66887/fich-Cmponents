@@ -1,7 +1,7 @@
 // Importamos React y dos hooks:
 // useContext para acceder al contexto global
 // useState para guardar datos que cambian en la pantalla
-import React, { useContext, useState } from 'react';
+import { useContext, useState } from 'react';
 
 // Importamos los estilos desde el archivo separado
 import { styles } from './LoginScreen.styles';
@@ -10,16 +10,16 @@ import { styles } from './LoginScreen.styles';
 // View -> contenedor
 // KeyboardAvoidingView evita que el teclado tape los inputs
 // Platform permite saber si el ususario está en iOS o Android/web
-import { View, KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAvoidingView, Platform, View } from 'react-native';
 
 // Importamos componentes visuales de React Native Paper
 import {
-  Text,
-  TextInput,
+  ActivityIndicator,
   Button,
   Card,
   HelperText,
-  ActivityIndicator,
+  Text,
+  TextInput,
 } from 'react-native-paper';
 
 // Importamos el contexto de autenticación
@@ -148,6 +148,16 @@ export default function LoginScreen({ navigation }) {
                 />
               }
             />
+
+            {/* Botón de contraseña olvidada */}
+            <Button
+              mode="text"
+              onPress={() => navigation.navigate('ForgotPassword')}
+              style={styles.textButton}
+              labelStyle={styles.textButtonLabel}
+            >
+              ¿Olvidaste tu contraseña?
+            </Button>
 
             {/* Si existe error, se muestra debajo de los inputs */}
             {!!error && <HelperText type="error" visible={true}>{error}</HelperText>}
