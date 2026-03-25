@@ -2,7 +2,8 @@
   post:
     summary: Crea o actualiza un fichaje.
     description: Crea un nuevo fichaje en el usuario, o lo actualiza, cerrando el que estuviera abierto.
-    tags: [Fichajes]
+    tags:
+      - [Fichajes]
     requestBody:
       required: true
       content:
@@ -29,7 +30,7 @@
   get:
     summary: Obtiene el historial del usuario.
     description: Devuelve todos los fichajes del usuario identificado usando el token.
-    tag:
+    tags:
       - [Fichajes]
     responses:
     200:

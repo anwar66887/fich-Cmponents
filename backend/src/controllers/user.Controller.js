@@ -81,7 +81,7 @@ const login = async (req, res) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ error: "Error interno del servidor." });
+    res.status(500).json({ error: "Error al iniciar sesión." });
   }
 };
 
@@ -127,22 +127,29 @@ const deleteUser = async (req, res) => {
   }
 };
 
-const getAllUsers = async (req, res) => {
+const getUsers = async (req, res) => {
   try {
-    const { id } = req.query;
+    const { id: idBuscador, role: rolBuscador } = req.user;
+    const { id: idBuscada } = req.query;
 
     const whereCondition = {};
-    if (id) {
-      whereCondition.id = id;
-    }
 
+    if (rolBuscador !== "admin") {
+      whereCondition.id = idBuscador;
+    } else {
+      if (idBuscada) {
+        whereCondition.id = idBuscada;
+      }
+    }
     const usuarios = await Usuario.findAll({
       where: whereCondition,
       attributes: { exclude: ["password"] },
     });
 
     if (id && usuarios.length === 0) {
-      return res.status(404).json({ message: "Usuario no encontrado." });
+      return res
+        .status(404)
+        .json({ message: "Usuario no encontrado o sin permiso." });
     }
 
     return res.status(200).json(usuarios);
@@ -155,4 +162,4 @@ const getAllUsers = async (req, res) => {
   }
 };
 
-module.exports = { register, login, logout, deleteUser, getAllUsers };
+module.exports = { register, login, logout, deleteUser, getUsers };
