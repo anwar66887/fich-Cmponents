@@ -43,6 +43,10 @@ module.exports = (sequelize) => {
         type: DataTypes.STRING,
         allowNull: false,
       },
+      rol: {
+        type: DataTypes.ENUM("user", "admin"),
+        defaultValue: "user",
+      },
     },
     {
       tableName: "usuarios",

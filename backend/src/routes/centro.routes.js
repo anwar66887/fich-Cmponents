@@ -1,0 +1,19 @@
+const express = require("express");
+const centroController = require("../controllers/centro.Controller");
+const createCentroDto = require("../models/index");
+const { isAdmin, protect } = require("../middlewares/auth.middleware");
+const validateDto = require("../middlewares/validation.middleware");
+
+const router = express.Router();
+
+router.post(
+  "/",
+  protect,
+  isAdmin,
+  validateDto(createCentroDto),
+  centroController.create,
+);
+
+router.get("/", protect, isAdmin, centroController.getAllCentros);
+
+module.exports = router;

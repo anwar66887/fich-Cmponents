@@ -18,7 +18,7 @@ module.exports = (sequelize) => {
         type: DataTypes.FLOAT,
         allowNull: true,
       },
-      longtidud_entrada: {
+      longitud_entrada: {
         type: DataTypes.FLOAT,
         allowNull: true,
       },
@@ -31,7 +31,7 @@ module.exports = (sequelize) => {
         type: DataTypes.FLOAT,
         allowNull: true,
       },
-      longtidud_salida: {
+      longitud_salida: {
         type: DataTypes.FLOAT,
         allowNull: true,
       },

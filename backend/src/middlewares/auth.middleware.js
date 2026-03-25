@@ -13,4 +13,20 @@ const protect = (req, res, next) => {
     return res.status(401).json({ message: "Sesión expirada o inválida." });
   }
 };
-module.exports = protect;
+
+const isAdmin = (req, res, next) => {
+  const user = req.usuario;
+
+  if (!user) {
+    return res.status(401).json({ message: "No autenticado." });
+  }
+
+  if (user.rol !== "admin") {
+    return res.status(403).json({
+      message: "Acceso denegado: Se requieren permisos de administrador.",
+    });
+  }
+  next();
+};
+
+module.exports = { protect, isAdmin };
