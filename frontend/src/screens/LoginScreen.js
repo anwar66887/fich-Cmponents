@@ -114,6 +114,14 @@ export default function LoginScreen({ navigation }) {
             <Text variant="bodyMedium" style={styles.subtitle}>
               Accede con tu cuenta de empleado
             </Text>
+            <Button
+              mode="text"
+              onPress={() => navigation.navigate('Register')}
+              style={styles.textButton}
+              labelStyle={styles.textButtonLabel}
+            >
+              ¿No tienes cuenta? Regístrate aquí
+            </Button>
 
             {/* Input para email o usuario */}
             <TextInput
@@ -149,15 +157,6 @@ export default function LoginScreen({ navigation }) {
               }
               // Botón de cotraseña olvidada
             />
-             <Button
-             mode="text"
-             onPress={() => navigation.navigate('ForgotPassword')}
-             style={styles.textButton}
-             labelStyle={styles.textButtonLabel}
-             >
-              ¿Olvidaste tu contraseña?
-            </Button>
-
             {/* Si existe error, se muestra debajo de los inputs */}
             {!!error && <HelperText type="error" visible={true}>{error}</HelperText>}
 
@@ -181,15 +180,14 @@ export default function LoginScreen({ navigation }) {
                 >
                   Iniciar sesión
                 </Button>
-
                 <Button
-                  mode="text"
-                  onPress={() => navigation.navigate('Register')}
-                  style={styles.textButton}
-                  labelStyle={styles.textButtonLabel}
-                >
-                  ¿No tienes cuenta? Regístrate aquí
-                </Button>
+             mode="text"
+             onPress={() => navigation.navigate('ForgotPassword')}
+             style={styles.textButton}
+             labelStyle={styles.textButtonLabel}
+             >
+              ¿Olvidaste tu contraseña?
+            </Button>
               </>
             )}
           </Card.Content>

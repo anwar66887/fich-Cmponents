@@ -128,7 +128,11 @@ export default function RegisterScreen({ navigation }) {
               </Button>
             )}
 
-            <Button onPress={() => navigation.goBack()}>
+            <Button
+              mode="text"
+              onPress={() => navigation.goBack()}
+              labelStyle={{ color: '#3B82F6' }}
+            >
               Volver al login
             </Button>
           </Card.Content>

@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
 
   subtitle: {
     textAlign: 'center',
-    marginBottom: 28, 
+    marginBottom: 10, 
     color: '#475569',
   },
 
