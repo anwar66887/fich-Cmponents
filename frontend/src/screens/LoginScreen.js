@@ -147,15 +147,14 @@ export default function LoginScreen({ navigation }) {
                   onPress={() => setSecureText(!secureText)}
                 />
               }
+              // Botón de cotraseña olvidada
             />
-
-            {/* Botón de contraseña olvidada */}
-            <Button
-              mode="text"
-              onPress={() => navigation.navigate('ForgotPassword')}
-              style={styles.textButton}
-              labelStyle={styles.textButtonLabel}
-            >
+             <Button
+             mode="text"
+             onPress={() => navigation.navigate('ForgotPassword')}
+             style={styles.textButton}
+             labelStyle={styles.textButtonLabel}
+             >
               ¿Olvidaste tu contraseña?
             </Button>
 
@@ -164,23 +163,34 @@ export default function LoginScreen({ navigation }) {
 
             {/* Si loading es true, se muestra spinner.
                 Si no, se muestra el botón */}
-            {loading ? (
+           {loading ? (
               <ActivityIndicator animating={true} size="large" style={styles.loader} />
             ) : (
-              <Button
-                mode="contained"
-                onPress={handleLogin} // ejecuta la función de login
-                style={styles.button}
-                contentStyle={styles.buttonContent}
+              <>
+                <Button
+                  mode="contained"
+                  onPress={handleLogin} // ejecuta la función de login
+                  style={styles.button}
+                  contentStyle={styles.buttonContent}
 
-                // El botón se desactiva si:
-                // - está cargando
-                // - identifier está vacío
-                // - password está vacía
-                disabled={loading || !identifier.trim() || !password.trim()}
-              >
-                Iniciar sesión
-              </Button>
+                  // El botón se desactiva si:
+                  // - está cargando
+                  // - identifier está vacío
+                  // - password está vacía
+                  disabled={loading || !identifier.trim() || !password.trim()}
+                >
+                  Iniciar sesión
+                </Button>
+
+                <Button
+                  mode="text"
+                  onPress={() => navigation.navigate('Register')}
+                  style={styles.textButton}
+                  labelStyle={styles.textButtonLabel}
+                >
+                  ¿No tienes cuenta? Regístrate aquí
+                </Button>
+              </>
             )}
           </Card.Content>
         </Card>
