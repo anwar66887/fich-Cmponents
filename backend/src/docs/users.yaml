@@ -2,7 +2,10 @@
   post:
     summary: Crea un nuevo usuario.
     description: Verifica mediante el email que el usuario no exista ya en la base de datos, crea el nuevo usuario y genera la sesión.
-    tags: [Usuarios]
+    tags:
+      - [Usuarios]
+    security:
+      - BearerAuth: []
     requestBody:
       required: true
       content:
@@ -12,6 +15,8 @@
     responses:
       201:
         description: Registro exitoso.
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
       500:
         description: Error al registrar el usuario.
 
@@ -19,7 +24,8 @@
   post:
     summary: Inicia la sesión del usuario.
     description: Busca al usuario en la base de datos, compara su contraseña encriptada, y genera la sesión.
-    tags: [Autenticación]
+    tags:
+      - [Autenticación]
     requestBody:
       required: true
       content:
@@ -44,13 +50,14 @@
       401:
         description: Credenciales inválidas.
       500:
-        description: Error interno del servidor.
+        description: Error al iniciar sesión.
 
 /logout:
   post:
     summary: Cierra la sesión del usuario.
     description: Elimina la cookie de la sesión.
-    tags: [Autenticación]
+    tags:
+      - [Autenticación]
     responses:
       200:
         description: Sesión cerrada.
@@ -59,7 +66,8 @@
   delete:
     summary: Elimina un usuario por su ID.
     description: Borra permanentemente un usuario de la base de datos mediante su ID, comprobando que sea él mismo el que hace la operación.
-    tags: [Usuarios]
+    tags:
+      - [Usuarios]
     security:
       - bearerAuth: []
     parameters:
@@ -83,8 +91,13 @@
 /users:
   get:
     summary: Lista todos los usuarios.
-    description: Devuelve un JSON con la lista de todos los ususarios guardados en la BD y sus datos, excluyendo la contraseña.
-    tags: [Usuarios]
+    description: |
+      - **Admin:** Puede ver a todos los usuarios o filtrar por ID.
+      - **User:** Solo recibirá su propia información.
+    tags:
+      - [Usuarios]
+    security:
+      - BearerAuth: []
     parameters:
       - name: id
         in: query
@@ -93,8 +106,6 @@
         schema:
           type: string
           format: uuid
-    security:
-      - cookieAuth: []
     responses:
       200:
         content:
@@ -155,3 +166,9 @@ components:
           type: string
           description: DNI o NIE
           example: 12345678A
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
