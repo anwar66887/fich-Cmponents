@@ -1,20 +1,34 @@
-// URL base del backend
-// Debe usarse la IP de ordenador en la red local
-const BASE_URL = 'http://192.168.1.XX:3000'; 
-// Hay que sustituir XX por la IP real del ordenador
+import { API_URL } from '../config/environment';
 
-// Función que realiza la petición de registro al backend
-export async function registerRequest(nombre, email, password) {
-
-  // Petición al endpoint de registro
-  const response = await fetch(`${BASE_URL}/api/users/register`, {
-
+// Función que realiza la petición de login al backend
+export async function loginRequest(identifier, password) {
+  const response = await fetch(`${API_URL}/login`, {
     method: 'POST',
-
     headers: {
       'Content-Type': 'application/json',
     },
+    body: JSON.stringify({
+      email: identifier,
+      password: password,
+    }),
+  });
 
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Error al iniciar sesión');
+  }
+
+  return data;
+}
+
+// Función que realiza la petición de registro al backend
+export async function registerRequest(nombre, email, password) {
+  const response = await fetch(`${API_URL}/api/users/register`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
     body: JSON.stringify({
       nombre: nombre,
       email: email,
@@ -22,14 +36,11 @@ export async function registerRequest(nombre, email, password) {
     }),
   });
 
-  // Convertimos la respuesta a JSON
   const data = await response.json();
 
-  // Si hay error (ej: email ya existe)
   if (!response.ok) {
     throw new Error(data.message || 'Error al registrarse');
   }
 
-  // Si todo va bien, devolvemos datos (token + usuario)
   return data;
 }

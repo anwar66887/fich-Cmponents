@@ -80,6 +80,7 @@ export default function RegisterScreen({ navigation }) {
               onChangeText={setNombre}
               mode="outlined"
               style={styles.input}
+              textColor="#1E293B"
               left={<TextInput.Icon icon="account-outline" />}
             />
 
@@ -90,7 +91,8 @@ export default function RegisterScreen({ navigation }) {
               mode="outlined"
               autoCapitalize="none"
               style={styles.input}
-              left={<TextInput.Icon icon="email-outline" />}
+              textColor="#1E293B"
+              left={<TextInput.Icon icon="email-outline"/>}
             />
 
             <TextInput
