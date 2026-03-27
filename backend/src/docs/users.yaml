@@ -1,11 +1,11 @@
-/register:
+/users/register:
   post:
     summary: Crea un nuevo usuario.
     description: Verifica mediante el email que el usuario no exista ya en la base de datos, crea el nuevo usuario y genera la sesión.
     tags:
       - [Usuarios]
     security:
-      - BearerAuth: []
+      - basicAuth: []
     requestBody:
       required: true
       content:
@@ -20,7 +20,7 @@
       500:
         description: Error al registrar el usuario.
 
-/login:
+/users/login:
   post:
     summary: Inicia la sesión del usuario.
     description: Busca al usuario en la base de datos, compara su contraseña encriptada, y genera la sesión.
@@ -52,7 +52,7 @@
       500:
         description: Error al iniciar sesión.
 
-/logout:
+/users/logout:
   post:
     summary: Cierra la sesión del usuario.
     description: Elimina la cookie de la sesión.
@@ -62,14 +62,14 @@
       200:
         description: Sesión cerrada.
 
-/delete/user/{id}:
+/users/delete/user/{id}:
   delete:
     summary: Elimina un usuario por su ID.
     description: Borra permanentemente un usuario de la base de datos mediante su ID, comprobando que sea él mismo el que hace la operación.
     tags:
       - [Usuarios]
     security:
-      - bearerAuth: []
+      - basicAuth: []
     parameters:
       - in: path
         name: id
@@ -88,7 +88,7 @@
       500:
         description: Error al intentar eliminar al usuario.
 
-/users:
+/users/:
   get:
     summary: Lista todos los usuarios.
     description: |
@@ -97,7 +97,7 @@
     tags:
       - [Usuarios]
     security:
-      - BearerAuth: []
+      - basicAuth: []
     parameters:
       - name: id
         in: query
@@ -168,7 +168,7 @@ components:
           example: 12345678A
 
   securitySchemes:
-    BearerAuth:
+    basicAuth:
       type: http
-      scheme: bearer
-      bearerFormat: JWT
+      scheme: basic
+      description: Autentica con email y contraseña.

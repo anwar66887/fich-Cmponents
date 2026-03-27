@@ -1,9 +1,11 @@
-/fichajes:
+/fichajes/:
   post:
     summary: Crea o actualiza un fichaje.
     description: Crea un nuevo fichaje en el usuario, o lo actualiza, cerrando el que estuviera abierto.
     tags:
       - [Fichajes]
+    security:
+      - basicAuth: []
     requestBody:
       required: true
       content:
@@ -40,13 +42,15 @@
     500:
       description: Error al obtener el historial de fichajes.
 
-/admin/fichajes/historial/{id}:
+/fichajes/admin/historial/{id}:
   get:
     summary: Obtiene el historial de un usuario específico.
     description: Permite a un administrador ver el historial de un empleado mediante su ID.
     tags:
       - [Fichajes]
       - [Admin]
+    security:
+      - basicAuth: []
     parameters:
       - in: path
         name: id
@@ -97,3 +101,6 @@ components:
           type: string
           example: "07:30:00"
           description: Calculado dinámicamente (salida - entrada).
+
+security:
+  - basicAuth []

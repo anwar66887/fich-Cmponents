@@ -129,7 +129,7 @@ const deleteUser = async (req, res) => {
 
 const getUsers = async (req, res) => {
   try {
-    const { id: idBuscador, role: rolBuscador } = req.user;
+    const { id: idBuscador, rol: rolBuscador } = req.usuario;
     const { id: idBuscada } = req.query;
 
     const whereCondition = {};
@@ -146,7 +146,7 @@ const getUsers = async (req, res) => {
       attributes: { exclude: ["password"] },
     });
 
-    if (id && usuarios.length === 0) {
+    if (idBuscada && usuarios.length === 0) {
       return res
         .status(404)
         .json({ message: "Usuario no encontrado o sin permiso." });

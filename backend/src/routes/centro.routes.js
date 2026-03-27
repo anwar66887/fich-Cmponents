@@ -1,6 +1,6 @@
 const express = require("express");
 const centroController = require("../controllers/centro.Controller");
-const createCentroDto = require("../models/index");
+const createCentroDto = require("../models/dto/create-CentroTrabajo.dto");
 const { isAdmin, protect } = require("../middlewares/auth.middleware");
 const validateDto = require("../middlewares/validation.middleware");
 

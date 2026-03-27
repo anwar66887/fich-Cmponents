@@ -3,7 +3,7 @@ const Usuario = require("../models/Usuario");
 const { Sequelize } = require("sequelize");
 
 const fichaje = async (req, res) => {
-  const userId = req.user.id;
+  const userId = req.usuario.id;
   const { latitud, longitud } = req.body;
   const now = new Date();
   try {
@@ -48,16 +48,16 @@ const fichaje = async (req, res) => {
 const historialFichajes = async (req, res) => {
   try {
     const historial = await Fichaje.findAll({
-      where: { usuario_id: req.user.id },
+      where: { usuario_id: req.usuario.id },
       order: [["fecha_hora_entrada", "DESC"]],
-      attributes: {
-        include: [
-          [
-            Sequelize.literal("fecha_hora_salida - fecha_hora_entrada"),
-            "duracion_jornada",
-          ],
-        ],
-      },
+      // attributes: {
+      //   include: [
+      //     [
+      //       Sequelize.literal("fecha_hora_salida - fecha_hora_entrada"),
+      //       "duracion_jornada",
+      //     ],
+      //   ],
+      // },
     });
 
     if (historial.length === 0) {
