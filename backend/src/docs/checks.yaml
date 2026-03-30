@@ -3,7 +3,7 @@
     summary: Crea o actualiza un fichaje.
     description: Crea un nuevo fichaje en el usuario, o lo actualiza, cerrando el que estuviera abierto.
     tags:
-      - [Fichajes]
+      - Fichajes
     security:
       - basicAuth: []
     requestBody:
@@ -33,22 +33,24 @@
     summary: Obtiene el historial del usuario.
     description: Devuelve todos los fichajes del usuario identificado usando el token.
     tags:
-      - [Fichajes]
+      - Fichajes
+    security:
+      - basicAuth: []
     responses:
-    200:
-      description: Lista de fichajes obtenida con éxito.
-    404:
-      description: No hay historial.
-    500:
-      description: Error al obtener el historial de fichajes.
+      200:
+        description: Lista de fichajes obtenida con éxito.
+      404:
+        description: No hay historial.
+      500:
+        description: Error al obtener el historial de fichajes.
 
 /fichajes/admin/historial/{id}:
   get:
     summary: Obtiene el historial de un usuario específico.
     description: Permite a un administrador ver el historial de un empleado mediante su ID.
     tags:
-      - [Fichajes]
-      - [Admin]
+      - Fichajes
+      - Admin
     security:
       - basicAuth: []
     parameters:
@@ -56,7 +58,8 @@
         name: id
         required: true
         schema:
-          type: integer
+          type: string
+          format: uuid
         description: ID del usuario a consultar
     responses:
       200:

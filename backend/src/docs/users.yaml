@@ -3,7 +3,7 @@
     summary: Crea un nuevo usuario.
     description: Verifica mediante el email que el usuario no exista ya en la base de datos, crea el nuevo usuario y genera la sesión.
     tags:
-      - [Usuarios]
+      - Usuarios
     security:
       - basicAuth: []
     requestBody:
@@ -25,7 +25,7 @@
     summary: Inicia la sesión del usuario.
     description: Busca al usuario en la base de datos, compara su contraseña encriptada, y genera la sesión.
     tags:
-      - [Autenticación]
+      - Autenticación
     requestBody:
       required: true
       content:
@@ -57,7 +57,7 @@
     summary: Cierra la sesión del usuario.
     description: Elimina la cookie de la sesión.
     tags:
-      - [Autenticación]
+      - Autenticación
     responses:
       200:
         description: Sesión cerrada.
@@ -67,7 +67,7 @@
     summary: Elimina un usuario por su ID.
     description: Borra permanentemente un usuario de la base de datos mediante su ID, comprobando que sea él mismo el que hace la operación.
     tags:
-      - [Usuarios]
+      - Usuarios
     security:
       - basicAuth: []
     parameters:
@@ -95,7 +95,7 @@
       - **Admin:** Puede ver a todos los usuarios o filtrar por ID.
       - **User:** Solo recibirá su propia información.
     tags:
-      - [Usuarios]
+      - Usuarios
     security:
       - basicAuth: []
     parameters:

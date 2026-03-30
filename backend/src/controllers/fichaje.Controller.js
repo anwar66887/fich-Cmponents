@@ -50,14 +50,14 @@ const historialFichajes = async (req, res) => {
     const historial = await Fichaje.findAll({
       where: { usuario_id: req.usuario.id },
       order: [["fecha_hora_entrada", "DESC"]],
-      // attributes: {
-      //   include: [
-      //     [
-      //       Sequelize.literal("fecha_hora_salida - fecha_hora_entrada"),
-      //       "duracion_jornada",
-      //     ],
-      //   ],
-      // },
+      attributes: {
+        include: [
+          [
+            Sequelize.literal("fecha_hora_salida - fecha_hora_entrada"),
+            "duracion_jornada",
+          ],
+        ],
+      },
     });
 
     if (historial.length === 0) {
