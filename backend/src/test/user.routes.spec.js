@@ -5,7 +5,7 @@
  * Se cubren los siguientes endpoints:
  *  - POST /register              ->  Registro con validación DTO.
  *  - POST /login                 ->  Inicio de sesión con validación DTO.
- *  - GET / users                 ->  Listado de usuarios y búsqueda por ID.
+ *  - GET /                       ->  Listado de usuarios y búsqueda por ID.
  *  - DELETE /delete/user/:id     ->  Eliminación protegida por middleware.
  *  - POST /logout                ->  Cierre de sesión.
  */
@@ -16,7 +16,7 @@ const request = require("supertest");
 const app = require("../app");
 const { Usuario, sequelize } = require("../models/index");
 const { setupTestDB } = require("../utils/dbHelper");
-const { isAdmin } = require("../middlewares/auth.middleware");
+const { authCookie } = require("../utils/cookieHelper");
 
 //─── Datos de ejemplo─────────────────────────────────────────────────
 
@@ -35,21 +35,27 @@ const usuarioEjemplo2 = {
 
 describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () => {
   setupTestDB(); // Gestiona la conexión con la tabla, y la limpia antes y después de los tests.
+  let adminCookie;
+
+  beforeAll(async () => {
+    adminCookie = await authCookie(
+      app,
+      {
+        email: "admin@test.com",
+        password: "Password123.",
+      },
+      "admin",
+    );
+  });
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // POST /register
+  // POST /users/register
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Registro de usuarios POST /register", () => {
-    let adminCookie;
     beforeAll(async () => {
-      const loginRes = await request(app).post("/users/login").send({
-        email: "juan.garcia@example.com",
-        password: "Password123.",
-      });
-      adminCookie = loginRes.get("Set-Cookie");
+      await Usuario.destroy({ where: { email: usuarioEjemplo1.email } });
     });
-
-    it("\x1b[1;32mÉxito:\x1b[0m Debe crear un usuario, devolver status 201, un token JWT y establecer la cookie session_token", async () => {
+    it("\x1b[1;32mÉxito:\x1b[0mDebe crear un usuario, devolver status 201, un token JWT y establecer la cookie session_token", async () => {
       let nuevoUsuario = { ...usuarioEjemplo1 };
 
       const resultado = await request(app)
@@ -92,7 +98,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   });
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // POST /login
+  // POST /users/login
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Autenticación POST /login", () => {
     it("\x1b[1;32mÉxito:\x1b[0mDebe validar credendiales, devolver status 200, asignar la cookie de sesión y devolver los datos del usuario", async () => {
@@ -125,18 +131,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   });
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // GET /users
+  // GET /users/
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Gestión de usuarios GET /", () => {
-    let adminCookie;
-    beforeAll(async () => {
-      const loginRes = await request(app).post("/users/login").send({
-        email: "juan.garcia@example.com",
-        password: "Password123.",
-      });
-      adminCookie = loginRes.get("Set-Cookie");
-    });
-
     it("\x1b[1;32mLista General:\x1b[0mDebe devolver status 200 y excluir el campo password de los resultados.", async () => {
       const resultado = await request(app)
         .get("/users/")
@@ -149,7 +146,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
 
     it("\x1b[1;32mBúsqueda por ID:\x1b[0mDebe filtrar correctamente usando el parámetro id en la query string.", async () => {
       let usuarioBuscado = await Usuario.findOne({
-        where: { email: "juan@test.com" },
+        where: { email: usuarioEjemplo1.email },
       });
 
       const resultado = await request(app)
@@ -164,7 +161,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       });
     });
 
-    it("\x1b[1;32mNo Encontrado:\x1b[0mDebe devolver status 404 si se busca un ID específico que no existe.", async () => {
+    it("\x1b[1;32mNo Encontrado:\x1b[0m Debe devolver status 404 si se busca un ID específico que no existe.", async () => {
       const resultado = await request(app)
         .get("/users")
         .set("Cookie", adminCookie)
@@ -176,17 +173,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
     });
   });
   // ─────────────────────────────────────────────────────────────────────────────
-  // DELETE //delete/user/:id
+  // DELETE /users/delete/user/:id
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Seguridad y Eliminación DELETE /delete/user/:id", () => {
-    let adminCookie;
-    beforeAll(async () => {
-      const loginRes = await request(app).post("/users/login").send({
-        email: "juan.garcia@example.com",
-        password: "Password123.",
-      });
-      adminCookie = loginRes.get("Set-Cookie");
-    });
     it("\x1b[1;32mProtección:\x1b[0mEl middleware protect debe bloquear peticiones sin un token válido.", async () => {
       const id = "00000000-0000-0000-0000-000000000000";
 
@@ -234,7 +223,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   });
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // POST /logout
+  // POST /users/logout
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Cierre de sesión POST /logout", () => {
     it("\x1b[1;32mÉxito:\x1b[0mDebe limpiar la cookie session_token con las opciones de seguridad correspondientes y devolver status 200.", async () => {
