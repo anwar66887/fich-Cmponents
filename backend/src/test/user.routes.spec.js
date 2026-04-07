@@ -16,6 +16,7 @@ const request = require("supertest");
 const app = require("../app");
 const { Usuario, sequelize } = require("../models/index");
 const { setupTestDB } = require("../utils/dbHelper");
+const { isAdmin } = require("../middlewares/auth.middleware");
 
 //─── Datos de ejemplo─────────────────────────────────────────────────
 
@@ -39,10 +40,22 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   // POST /register
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Registro de usuarios POST /register", () => {
+    let adminCookie;
+    beforeAll(async () => {
+      const loginRes = await request(app).post("/users/login").send({
+        email: "juan.garcia@example.com",
+        password: "Password123.",
+      });
+      adminCookie = loginRes.get("Set-Cookie");
+    });
+
     it("\x1b[1;32mÉxito:\x1b[0m Debe crear un usuario, devolver status 201, un token JWT y establecer la cookie session_token", async () => {
       let nuevoUsuario = { ...usuarioEjemplo1 };
 
-      const resultado = await request(app).post("/register").send(nuevoUsuario);
+      const resultado = await request(app)
+        .post("/users/register")
+        .set("Cookie", adminCookie)
+        .send(nuevoUsuario);
       expect(resultado.status).toBe(201);
       expect(resultado.body).toHaveProperty("token");
       expect(resultado.body.message).toBe("Registro exitoso.");
@@ -54,7 +67,10 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
     it("\x1b[1;32mConflicto:\x1b[0mDebe devolver status 400 si el mail ya está registrado.", async () => {
       let nuevoUsuario = { ...usuarioEjemplo1 };
 
-      const resultado = await request(app).post("/register").send(nuevoUsuario);
+      const resultado = await request(app)
+        .post("/users/register")
+        .set("Cookie", adminCookie)
+        .send(nuevoUsuario);
       expect(resultado.status).toBe(400);
       expect(resultado.body.message).toBe("Este email ya está registrado.");
     });
@@ -66,7 +82,10 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
         nif_nie: "87654321B",
       };
 
-      const resultado = await request(app).post("/register").send(nuevoUsuario);
+      const resultado = await request(app)
+        .post("/users/register")
+        .set("Cookie", adminCookie)
+        .send(nuevoUsuario);
       expect(resultado.status).toBe(400);
       expect(resultado.body.message).toBe("Error de validación de datos.");
     });
@@ -82,7 +101,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
         password: "Password123.",
       };
 
-      const resultado = await request(app).post("/login").send(usuario);
+      const resultado = await request(app).post("/users/login").send(usuario);
       expect(resultado.status).toBe(200);
       expect(resultado.body).toHaveProperty("token");
       expect(resultado.body.message).toBe("Sesión iniciada.");
@@ -97,7 +116,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
         password: "contrasena321",
       };
 
-      const resultado = await request(app).post("/login").send(nuevoUsuario);
+      const resultado = await request(app)
+        .post("/users/login")
+        .send(nuevoUsuario);
       expect(resultado.status).toBe(401);
       expect(resultado.body.message).toBe("Credenciales inválidas.");
     });
@@ -106,9 +127,20 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   // ─────────────────────────────────────────────────────────────────────────────
   // GET /users
   // ─────────────────────────────────────────────────────────────────────────────
-  describe("Gestión de usuarios GET /users", () => {
+  describe("Gestión de usuarios GET /", () => {
+    let adminCookie;
+    beforeAll(async () => {
+      const loginRes = await request(app).post("/users/login").send({
+        email: "juan.garcia@example.com",
+        password: "Password123.",
+      });
+      adminCookie = loginRes.get("Set-Cookie");
+    });
+
     it("\x1b[1;32mLista General:\x1b[0mDebe devolver status 200 y excluir el campo password de los resultados.", async () => {
-      const resultado = await request(app).get("/users");
+      const resultado = await request(app)
+        .get("/users/")
+        .set("Cookie", adminCookie);
       expect(resultado.status).toBe(200);
       resultado.body.forEach((usuario) => {
         expect(usuario).not.toHaveProperty("password");
@@ -116,10 +148,13 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
     });
 
     it("\x1b[1;32mBúsqueda por ID:\x1b[0mDebe filtrar correctamente usando el parámetro id en la query string.", async () => {
-      let usuarioBuscado = { ...usuarioEjemplo1 };
+      let usuarioBuscado = await Usuario.findOne({
+        where: { email: "juan@test.com" },
+      });
 
       const resultado = await request(app)
-        .get("/users")
+        .get("/users/")
+        .set("Cookie", adminCookie)
         .query({ id: usuarioBuscado.id });
       expect(Array.isArray(resultado.body)).toBe(true);
       expect(resultado.body.length).toBe(1);
@@ -132,19 +167,30 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
     it("\x1b[1;32mNo Encontrado:\x1b[0mDebe devolver status 404 si se busca un ID específico que no existe.", async () => {
       const resultado = await request(app)
         .get("/users")
+        .set("Cookie", adminCookie)
         .query({ id: "00000000-0000-0000-0000-000000000000" });
       expect(resultado.status).toBe(404);
-      expect(resultado.body.message).toBe("Usuario no encontrado.");
+      expect(resultado.body.message).toBe(
+        "Usuario no encontrado o sin permiso.",
+      );
     });
   });
   // ─────────────────────────────────────────────────────────────────────────────
   // DELETE //delete/user/:id
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Seguridad y Eliminación DELETE /delete/user/:id", () => {
+    let adminCookie;
+    beforeAll(async () => {
+      const loginRes = await request(app).post("/users/login").send({
+        email: "juan.garcia@example.com",
+        password: "Password123.",
+      });
+      adminCookie = loginRes.get("Set-Cookie");
+    });
     it("\x1b[1;32mProtección:\x1b[0mEl middleware protect debe bloquear peticiones sin un token válido.", async () => {
       const id = "00000000-0000-0000-0000-000000000000";
 
-      const resultado = await request(app).delete(`/delete/user/${id}`);
+      const resultado = await request(app).delete(`/users/delete/user/${id}`);
       expect(resultado.status).toBe(401);
       expect([
         "No hay sesión activa.",
@@ -154,30 +200,33 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
     it("\x1b[1;32mAutorización:\x1b[0mDebe devolver status 403 si el ID del usuario en el token no coincide con el ID del parámetro de la ruta.", async () => {
       let usuario1 = { ...usuarioEjemplo1 };
       const resgistro2 = await request(app)
-        .post("/register")
+        .post("/users/register")
+        .set("Cookie", adminCookie)
         .send(usuarioEjemplo2);
-      let usuario2 = resgistro2.body.usuario;
-      const login1 = await request(app).post("/login").send(usuario1);
+      let usuario2ID = resgistro2.body.usuario.id;
+      const login1 = await request(app).post("/users/login").send(usuario1);
       const cookie = login1.get("Set-Cookie");
 
       const resultado = await request(app)
-        .delete(`/delete/user/${usuario2.id}`)
+        .delete(`/users/delete/user/${usuario2ID}`)
         .set("Cookie", cookie);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(
-        "No tienes permiso para borrar este usuario.",
+        "Acceso denegado: No tienes permiso para borrar este usuario.",
       );
     });
     it("\x1b[1;32mÉxito:\x1b[0mDebe eliminar al usuario de la base de datos, limpiar la cookie de la sesión y devolver status 200.", async () => {
-      const login = await request(app).post("/login").send(usuarioEjemplo1);
-      let usuario = login.body.usuario;
+      const login = await request(app)
+        .post("/users/login")
+        .send(usuarioEjemplo1);
+      let usuarioID = login.body.usuario.id;
       const cookie = login.get("Set-Cookie");
 
       const resultado = await request(app)
-        .delete(`/delete/user/${usuario.id}`)
+        .delete(`/users/delete/user/${usuarioID}`)
         .set("Cookie", cookie);
       expect(resultado.status).toBe(200);
-      const usuarioEnBD = await Usuario.findByPk(usuario.id);
+      const usuarioEnBD = await Usuario.findByPk(usuarioID);
       expect(usuarioEnBD).toBeNull();
       const cookieHeader = resultado.get("Set-Cookie").join(",");
       expect(cookieHeader).toMatch(/session_token=;?/);
@@ -189,7 +238,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Cierre de sesión POST /logout", () => {
     it("\x1b[1;32mÉxito:\x1b[0mDebe limpiar la cookie session_token con las opciones de seguridad correspondientes y devolver status 200.", async () => {
-      const resultado = await request(app).post("/logout");
+      const resultado = await request(app).post("/users/logout");
       expect(resultado.status).toBe(200);
       const cookie = resultado.get("Set-Cookie");
       expect(cookie).toBeDefined();

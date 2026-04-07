@@ -63,9 +63,13 @@ const login = async (req, res) => {
 
     // Se genera una cookie de la sesión y un JWT
 
-    const token = jwt.sign({ id: usuario.id }, process.env.JWT_SECRET, {
-      expiresIn: "24h",
-    });
+    const token = jwt.sign(
+      { id: usuario.id, rol: usuario.rol },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "24h",
+      },
+    );
 
     // Se genera una cookie de la sesión y un JWT
 
@@ -98,13 +102,15 @@ const logout = async (req, res) => {
 const deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
+    const user = req.usuario;
 
-    // Verifica que el usuario invocando sea el mismo que va a ser borrado
+    const isOwner = user.id === id;
+    const isAdmin = user.rol === "admin";
 
-    if (req.usuario.id !== id) {
-      return res
-        .status(403)
-        .json({ message: "No tienes permiso para borrar este usuario." });
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({
+        message: "Acceso denegado: No tienes permiso para borrar este usuario.",
+      });
     }
 
     const usuarioEliminado = await Usuario.destroy({
@@ -115,11 +121,13 @@ const deleteUser = async (req, res) => {
       return res.status(404).json({ message: "Usuario no encontrado." });
     }
 
-    res.clearCookie("session_token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-    });
+    if (isOwner) {
+      res.clearCookie("session_token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+      });
+    }
 
     return res.status(200).json({ message: "Usuario eliminado." });
   } catch (err) {
