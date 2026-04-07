@@ -1,5 +1,5 @@
 /**
- * @file centro.routes.js
+ * @file centro.routes.spec.js
  * @description Suite de pruebas de integración para Centros
  *
  * Se cubren los siguientes endpoints:

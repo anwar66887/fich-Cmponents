@@ -14,7 +14,7 @@ require("dotenv").config({ path: "env.test", debug: false });
 
 const request = require("supertest");
 const app = require("../app");
-const { Usuario, sequelize } = require("../models/index");
+const { Usuario } = require("../models/index");
 const { setupTestDB } = require("../utils/dbHelper");
 const { authCookie } = require("../utils/cookieHelper");
 

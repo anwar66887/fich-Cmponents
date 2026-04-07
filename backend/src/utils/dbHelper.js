@@ -21,13 +21,6 @@ const setupTestDB = () => {
   beforeAll(async () => {
     await sequelize.authenticate();
     await cleanDatabase();
-    await Usuario.create({
-      nombre: "Juan García",
-      email: "juan.garcia@example.com",
-      password: "Password123.",
-      nif_nie: "12345678Z",
-      rol: "admin",
-    });
   });
 
   afterAll(async () => {
