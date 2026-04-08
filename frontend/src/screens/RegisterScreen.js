@@ -22,6 +22,7 @@ export default function RegisterScreen({ navigation }) {
   const [secureText, setSecureText] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [nifNie, setNifNie] = useState('');
 
   const handleRegister = async () => {
     setError('');
@@ -45,7 +46,7 @@ export default function RegisterScreen({ navigation }) {
     try {
       setLoading(true);
 
-      const data = await registerRequest(nombre, email, password);
+      const data = await registerRequest(nombre, email, password, nifNie);
 
       // Autologin
       login(data);
@@ -83,7 +84,14 @@ export default function RegisterScreen({ navigation }) {
               textColor="#1E293B"
               left={<TextInput.Icon icon="account-outline" />}
             />
-
+            <TextInput
+              label="NIF / NIE"
+              value={nifNie}
+              onChangeText={setNifNie}
+              mode="outlined"
+              style={styles.input}
+              textColor="#1E293B"
+            />
             <TextInput
               label="Correo electrónico"
               value={email}
@@ -94,7 +102,7 @@ export default function RegisterScreen({ navigation }) {
               textColor="#1E293B"
               left={<TextInput.Icon icon="email-outline"/>}
             />
-
+            
             <TextInput
               label="Contraseña"
               value={password}

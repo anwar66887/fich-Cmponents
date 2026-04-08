@@ -23,8 +23,8 @@ export async function loginRequest(identifier, password) {
 }
 
 // Función que realiza la petición de registro al backend
-export async function registerRequest(nombre, email, password) {
-  const response = await fetch(`${API_URL}/api/users/register`, {
+export async function registerRequest(nombre, email, password, nifNie) {
+  const response = await fetch(`${API_URL}/register`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -33,6 +33,7 @@ export async function registerRequest(nombre, email, password) {
       nombre: nombre,
       email: email,
       password: password,
+      nif_nie: nifNie,
     }),
   });
 
