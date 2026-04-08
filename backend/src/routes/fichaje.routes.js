@@ -4,12 +4,13 @@ const { protect, isAdmin } = require("../middlewares/auth.middleware");
 
 const router = express.Router();
 
+//--Fichajes--//
 router.post("/", protect, fichajeController.fichaje);
 
 router.get("/historial", protect, fichajeController.historialFichajes);
 
 router.get(
-  "/admin/historial/:id",
+  "/historial/:id",
   protect,
   isAdmin,
   fichajeController.historialFichajesID,

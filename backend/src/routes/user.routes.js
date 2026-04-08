@@ -16,7 +16,7 @@ router.post(
   userController.register,
 );
 router.get("/", protect, userController.getUsers);
-router.delete("/delete/user/:id", protect, isAdmin, userController.deleteUser);
+router.delete("/user/:id", protect, isAdmin, userController.deleteUser);
 
 //--Autenticación--/
 router.post("/login", validateDto(loginUsuarioDto), userController.login);

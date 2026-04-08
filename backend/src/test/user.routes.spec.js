@@ -6,7 +6,7 @@
  *  - POST /register              ->  Registro con validación DTO.
  *  - POST /login                 ->  Inicio de sesión con validación DTO.
  *  - GET / users                 ->  Listado de usuarios y búsqueda por ID.
- *  - DELETE /delete/user/:id     ->  Eliminación protegida por middleware.
+ *  - DELETE /user/:id     ->  Eliminación protegida por middleware.
  *  - POST /logout                ->  Cierre de sesión.
  */
 
@@ -138,13 +138,13 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
     });
   });
   // ─────────────────────────────────────────────────────────────────────────────
-  // DELETE //delete/user/:id
+  // DELETE //user/:id
   // ─────────────────────────────────────────────────────────────────────────────
-  describe("Seguridad y Eliminación DELETE /delete/user/:id", () => {
+  describe("Seguridad y Eliminación DELETE /user/:id", () => {
     it("\x1b[1;32mProtección:\x1b[0mEl middleware protect debe bloquear peticiones sin un token válido.", async () => {
       const id = "00000000-0000-0000-0000-000000000000";
 
-      const resultado = await request(app).delete(`/delete/user/${id}`);
+      const resultado = await request(app).delete(`/user/${id}`);
       expect(resultado.status).toBe(401);
       expect([
         "No hay sesión activa.",
@@ -161,7 +161,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       const cookie = login1.get("Set-Cookie");
 
       const resultado = await request(app)
-        .delete(`/delete/user/${usuario2.id}`)
+        .delete(`/user/${usuario2.id}`)
         .set("Cookie", cookie);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(
@@ -174,7 +174,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       const cookie = login.get("Set-Cookie");
 
       const resultado = await request(app)
-        .delete(`/delete/user/${usuario.id}`)
+        .delete(`/user/${usuario.id}`)
         .set("Cookie", cookie);
       expect(resultado.status).toBe(200);
       const usuarioEnBD = await Usuario.findByPk(usuario.id);
