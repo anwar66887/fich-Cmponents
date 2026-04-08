@@ -69,40 +69,105 @@ describe("Suite de pruebas de integración para Fichajes.", () => {
     userCookie = login.get("Set-Cookie");
   });
 
+  const nuevoFichaje = {
+    centro_id: centroID,
+    fecha_hora_entrada: new Date(),
+  };
+
   // ─────────────────────────────────────────────────────────────────────────────
   // POST /fichajes/
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Registro de fichajes POST /", () => {
-    it("Si no hay un fichaje abierto, debe crear una entrada y tener status 201", async () => {
-      const nuevoFichaje = {
-        centro_id: centroID,
-        fecha_hora_entrada: new Date(),
-      };
-
+    it("\x1b[1;32mEntrada:\x1b[0mSi no hay un fichaje abierto, debe crear una entrada y tener status 201", async () => {
       const resultado = await request(app)
         .post("/fichajes")
         .set("Cookie", userCookie)
         .send(nuevoFichaje);
       expect(resultado.status).toBe(201);
+      expect(resultado.body.message).toBe(
+        "Fichaje de entrada registrado con éxito.",
+      );
       expect(resultado.body.data.usuario_id).toBe(usuarioID);
       expect(resultado.body.data.fecha_hora_salida).toBe(null);
     });
 
-    it("Si hay un fichaje abierto, debe crear una salida y tener status 200, actualizando los campos pertinentes.", () => {});
+    it("\x1b[1;32mSalida:\x1b[0mSi hay un fichaje abierto, debe crear una salida y tener status 200, actualizando los campos pertinentes.", async () => {
+      const resultado = await request(app)
+        .post("/fichajes")
+        .set("Cookie", userCookie)
+        .send(nuevoFichaje);
+
+      const fechaSalida = new Date(
+        resultado.body.data.fecha_hora_salida,
+      ).getTime();
+      const ahora = Date.now();
+      expect(resultado.status).toBe(200);
+      expect(resultado.body.message).toBe(
+        "Fichaje de salida registrado con éxito.",
+      );
+      expect(Math.abs(ahora - fechaSalida)).toBeLessThan(1000);
+    });
   });
 
   // ─────────────────────────────────────────────────────────────────────────────
   // POST /fichajes/historial/
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Listado de fichajes del usuario GET /historial", () => {
-    it("Debe mostrar el historial íntegro del usuario, ordenado por la columna duracion_jornada, de forma descendiente.", () => {});
+    it("\x1b[1;32mÉxito:\x1b[0mDebe mostrar el historial íntegro del usuario con status 200, ordenado por la columna 'fecha_hora_entrada', de forma descendiente, y cada fichaje cerrado debe tener una columna 'duracion_jornada'.", async () => {
+      for (let i = 0; i < 20; i++) {
+        await request(app)
+          .post("/fichajes")
+          .set("Cookie", userCookie)
+          .send(nuevoFichaje);
+      }
+      const resultado = await request(app)
+        .get("/fichajes/historial")
+        .set("Cookie", userCookie);
+      expect(resultado.status).toBe(200);
+      expect(resultado.body.message).toBe(
+        "Historial de fichajes obtenido con éxito.",
+      );
+      expect(resultado.body.data.length).toBeGreaterThan(0);
+
+      const primerFichaje = resultado.body.data[resultado.body.data.length - 1];
+      const ultimoFichaje = resultado.body.data[0];
+
+      const primeraEntrada = new Date(
+        primerFichaje.fecha_hora_entrada,
+      ).getTime();
+      const ultimaEntrada = new Date(
+        ultimoFichaje.fecha_hora_entrada,
+      ).getTime();
+
+      expect(ultimaEntrada).toBeGreaterThan(primeraEntrada);
+      resultado.body.data.forEach((fichaje) => {
+        expect(fichaje).toHaveProperty("duracion_jornada");
+      });
+    });
   });
   // ─────────────────────────────────────────────────────────────────────────────
-  // POST /fichajes/admin/historial/:id
+  // GET /fichajes/admin/historial/:id
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Listado total de fichajes con búsqueda por ID GET /admin/historial/", () => {
-    it("Un admin debe poder ver el historial de un usuario específico usando su ID, status 200.", () => {});
+    it("\x1b[1;32mBúsqueda por ID:\x1b[0mUn admin debe poder ver el historial de un usuario específico usando su ID, status 200.", async () => {
+      const id = usuarioID;
+      const resultado = await request(app)
+        .get(`/fichajes/admin/historial/${id}`)
+        .set("Cookie", adminCookie);
+      expect(resultado.status).toBe(200);
+      expect(resultado.body.message).toBe("Historial del usuario obtenido.");
+      expect(resultado.body.data.length).toBeGreaterThan(0);
+    });
 
-    it("Un usuario normal debe recibir un status 403, acceso denegado.", () => {});
+    it("\x1b[1;32mAutorización:\x1b[0mUn usuario normal debe recibir un status 403, acceso denegado.", async () => {
+      const id = usuarioID;
+      const resultado = await request(app)
+        .get(`/fichajes/admin/historial/${id}`)
+        .set("Cookie", userCookie);
+      expect(resultado.status).toBe(403);
+      expect(resultado.body.message).toBe(
+        "Acceso denegado: Se requieren permisos de administrador.",
+      );
+    });
   });
 });
