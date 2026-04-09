@@ -9,7 +9,6 @@ const swaggerUi = require("swagger-ui-express");
 const cookieParser = require("cookie-parser");
 
 // Middleware
-
 app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
@@ -19,11 +18,12 @@ app.get("/", (req, res) => {
   res.send("🚀 API de Fichajes funcionando");
 });
 
-// Aquí irán tus rutas más adelante
-// app.use('/api/fichajes', require('./routes/fichajes'));
+// Swagger
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-//console.log("Swagger disponible en http://localhost:3000/api-docs");
 
+// Rutas
 app.use("/", require("./routes/user.routes"));
+app.use("/fichaje", require("./routes/fichaje.routes"));
+app.use("/centro", require("./routes/centro.routes"));
 
 module.exports = app;

@@ -15,6 +15,6 @@ ios/
 # Environment & Secrets
 .env
 .env.local
-
+.env.*
 # Docker
 .docker-temp/

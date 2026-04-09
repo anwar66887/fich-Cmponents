@@ -1,144 +1,240 @@
-// Importamos React y el hook useState para manejar estado local
-import React, { useState } from 'react';
-
-// Importamos componentes básicos de React Native
-
-import { View, FlatList } from 'react-native';
-
-// Importamos componentes visuales de React Native Paper
-import { Card, Button, List, Text } from 'react-native-paper';
-
-// Importamos los estilos
+import React, { useEffect, useState, useContext } from 'react';
+import { View, FlatList, Alert } from 'react-native';
+import { Card, Button, List, Text, ActivityIndicator } from 'react-native-paper';
 import { styles } from './HomeScreen.styles';
+import { AuthContext } from '../context/AuthContext';
 
-// Componente principal de la pantalla Home
+// Cambia esta IP por la IP real de tu backend
+const BASE_URL = 'http://localhost:3000';
+
 export default function HomeScreen() {
-
-  // Estado local que indica si el usuario está trabajando
-  // false = no ha fichado
-  // true = está en jornada
+  const { token } = useContext(AuthContext);
   const [isClockedIn, setIsClockedIn] = useState(false);
+  const [history, setHistory] = useState([]);
+  const [loadingHistory, setLoadingHistory] = useState(false);
+  const [loadingClock, setLoadingClock] = useState(false);
+  const [error, setError] = useState('');
 
-  // Datos de prueba para el historial
-  const mockHistory = [
-    {
-      id: '1',
-      date: '2026-03-20',
-      checkIn: '08:00',
-      checkOut: '16:00',
-      duration: '8h 00m',
-    },
-    {
-      id: '2',
-      date: '2026-03-21',
-      checkIn: '08:15',
-      checkOut: '16:10',
-      duration: '7h 55m',
-    },
-    {
-      id: '3',
-      date: '2026-03-22',
-      checkIn: '07:58',
-      checkOut: '16:05',
-      duration: '8h 07m',
-    },
-    {
-      id: '4',
-      date: '2026-03-23',
-      checkIn: '08:05',
-      checkOut: '15:55',
-      duration: '7h 50m',
-    },
-  ];
+  useEffect(() => {
+  if (token) {
+    loadHistory();
+  }
+}, [token]);
 
-  // Función que alterna el estado de fichaje
-  // Si estaba trabajando → pasa a no trabajar
-  // Si no estaba → inicia jornada
-  const handleClockToggle = () => {
-    setIsClockedIn(!isClockedIn);
+const loadHistory = async () => {
+  try {
+    setLoadingHistory(true);
+    setError('');
+
+    if (!token) {
+      return;
+    }
+
+    const response = await fetch(`${BASE_URL}/fichaje/historial`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await response.json();
+
+    if (response.status === 404) {
+      setHistory([]);
+      setIsClockedIn(false);
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Error al cargar historial');
+    }
+
+    const historial = result.data || [];
+    setHistory(historial);
+
+    const ultimo = historial[0];
+
+    if (ultimo && !ultimo.fecha_hora_salida) {
+      setIsClockedIn(true);
+    } else {
+      setIsClockedIn(false);
+    }
+  } catch (err) {
+    setError(err.message || 'Error al cargar historial');
+  } finally {
+    setLoadingHistory(false);
+  }
+};
+
+  const handleClockToggle = async () => {
+    try {
+      setLoadingClock(true);
+      setError('');
+
+      if (!token) {
+        throw new Error('No se encontró el token de autenticación.');
+      }
+
+      const response = await fetch(`${BASE_URL}/fichaje`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({}),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Error al fichar');
+      }
+
+      if (result.action === 'check-in') {
+        setIsClockedIn(true);
+        Alert.alert('Éxito', 'Entrada registrada correctamente');
+      } else if (result.action === 'check-out') {
+        setIsClockedIn(false);
+        Alert.alert('Éxito', 'Salida registrada correctamente');
+      } else {
+        Alert.alert('Éxito', result.message || 'Fichaje registrado correctamente');
+      }
+
+      await loadHistory();
+    } catch (err) {
+      setError(err.message || 'Ha ocurrido un error');
+      Alert.alert('Error', err.message || 'Ha ocurrido un error');
+    } finally {
+      setLoadingClock(false);
+    }
   };
 
-  // Función que renderiza cada elemento del historial
+  const formatFecha = (fecha) => {
+    if (!fecha) return 'Sin fecha';
+
+    const fechaObjeto = new Date(fecha);
+
+    if (isNaN(fechaObjeto.getTime())) {
+      return fecha;
+    }
+
+    return fechaObjeto.toLocaleDateString('es-ES');
+  };
+
+  const formatHora = (fecha) => {
+    if (!fecha) return '--';
+
+    const fechaObjeto = new Date(fecha);
+
+    if (isNaN(fechaObjeto.getTime())) {
+      return fecha;
+    }
+
+    return fechaObjeto.toLocaleTimeString('es-ES', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  };
+
+  const calcularDuracion = (entrada, salida) => {
+    if (!entrada || !salida) return '--';
+
+    const fechaEntrada = new Date(entrada);
+    const fechaSalida = new Date(salida);
+
+    if (isNaN(fechaEntrada.getTime()) || isNaN(fechaSalida.getTime())) {
+      return '--';
+    }
+
+    const diferenciaMs = fechaSalida - fechaEntrada;
+    const horas = Math.floor(diferenciaMs / (1000 * 60 * 60));
+    const minutos = Math.floor((diferenciaMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    return `${horas}h ${minutos}m`;
+  };
+
   const renderHistoryItem = ({ item }) => (
     <Card style={styles.historyCard}>
       <Card.Content>
         <List.Item
-        title={`Fecha: ${item.date}`}
-        description={`Entrada: ${item.checkIn} | Salida: ${item.checkOut} | Jornada: ${item.duration}`}
-        titleStyle={{ color: '#1E293B', fontWeight: 'bold' }}
-        descriptionStyle={{ color: '#475569' }}
-        left={() => <List.Icon icon="calendar-clock" color="#3B82F6" />}
-      />
-
+          title={`Fecha: ${formatFecha(item.fecha_hora_entrada)}`}
+          description={`Entrada: ${formatHora(item.fecha_hora_entrada)} | Salida: ${formatHora(item.fecha_hora_salida)} | Jornada: ${calcularDuracion(item.fecha_hora_entrada, item.fecha_hora_salida)}`}
+          titleStyle={{ color: '#1E293B', fontWeight: 'bold' }}
+          descriptionStyle={{ color: '#475569' }}
+          left={() => <List.Icon icon="calendar-clock" color="#3B82F6" />}
+        />
       </Card.Content>
     </Card>
   );
 
   return (
     <View style={styles.container}>
-
-      {/* Título principal */}
       <Text variant="headlineMedium" style={styles.title}>
         Panel de Fichaje
       </Text>
 
-      {/* CARD SUPERIOR (SECCIÓN DE FICHAJE) */}
       <Card style={styles.clockCard}>
         <Card.Content>
-
-          {/* Título de la tarjeta */}
           <Text variant="titleLarge" style={styles.cardTitle}>
             Estado de jornada
           </Text>
 
-          {/* Texto que cambia según el estado */}
           <Text variant="bodyMedium" style={styles.statusText}>
-             <Text style={{ color: isClockedIn ? 'green' : 'red' }}>
-            {isClockedIn
-              ? 'Actualmente tu jornada laboral está ACTIVA.'
-              : 'No has iniciado tu jornada aún.'}
-              </Text>
+            <Text style={{ color: isClockedIn ? 'green' : 'red' }}>
+              {isClockedIn
+                ? 'Actualmente tu jornada laboral está ACTIVA.'
+                : 'No has iniciado tu jornada aún.'}
+            </Text>
           </Text>
 
-          {/* Botón principal */}
-         <Button
-          mode="contained"
-          textColor="#FFFFFF"
-          onPress={handleClockToggle}
-          style={[
-            styles.clockButton,
-            { backgroundColor: isClockedIn ? '#d33333' : '#3B82F6' }
-          ]}>
-
-            {/* Texto dinámico del botón */}
-            {isClockedIn ? 'Registrar Salida' : 'Registrar Entrada'}
+          <Button
+            mode="contained"
+            textColor="#FFFFFF"
+            onPress={handleClockToggle}
+            disabled={loadingClock}
+            style={[
+              styles.clockButton,
+              { backgroundColor: isClockedIn ? '#d33333' : '#3B82F6' },
+            ]}
+          >
+            {loadingClock
+              ? 'Procesando...'
+              : isClockedIn
+              ? 'Registrar Salida'
+              : 'Registrar Entrada'}
           </Button>
         </Card.Content>
       </Card>
 
-      {/* TÍTULO DEL HISTORIAL */}
       <Text variant="titleLarge" style={styles.historyTitle}>
         Historial de fichajes
       </Text>
 
-      {/* LISTA DE HISTORIAL */}
-      <FlatList
+      {error ? (
+        <Text style={{ color: 'red', marginBottom: 10 }}>{error}</Text>
+      ) : null}
 
-        // Datos que se van a renderizar
-        data={mockHistory}
-
-        // Clave única por elemento
-        keyExtractor={(item) => item.id}
-
-        // Función que pinta cada elemento
-        renderItem={renderHistoryItem}
-
-        // Estilo del contenedor de la lista
-        contentContainerStyle={styles.listContent}
-
-        // Oculta barra lateral
-        showsVerticalScrollIndicator={false}
-      />
+      {loadingHistory ? (
+        <ActivityIndicator size="large" />
+      ) : (
+        <FlatList
+          data={history}
+          keyExtractor={(item, index) =>
+            item.id?.toString() ||
+            item._id?.toString() ||
+            index.toString()
+          }
+          renderItem={renderHistoryItem}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={
+            <Text style={{ textAlign: 'center', marginTop: 20 }}>
+              No hay fichajes registrados todavía.
+            </Text>
+          }
+        />
+      )}
     </View>
   );
 }
