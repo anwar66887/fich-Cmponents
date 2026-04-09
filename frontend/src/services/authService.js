@@ -4,7 +4,7 @@ import { API_URL } from '../config/environment';
 // async permite usar await
 export async function loginRequest(identifier, password) {
 
-  // Realiza una petición HTTP al endpoint /login
+  // Realiza una peticion HTTP al endpoint /login
   const response = await fetch(`${API_URL}/login`, {
 
     method: 'POST',

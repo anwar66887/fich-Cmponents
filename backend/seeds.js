@@ -96,7 +96,7 @@ const seedDatabase = async () => {
           centro_id: centros[2]?.id,
         },
       ],
-      { ignoreDuplicates: true },
+      { ignoreDuplicates: true, individualHooks: true },
     );
     console.log(`✓ ${usuarios.length} usuarios creados`);
 

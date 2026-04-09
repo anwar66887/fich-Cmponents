@@ -5,7 +5,7 @@
     tags:
       - Fichajes
     security:
-      - basicAuth: []
+      - cookieAuth: []
     requestBody:
       required: true
       content:
@@ -35,7 +35,7 @@
     tags:
       - Fichajes
     security:
-      - basicAuth: []
+      - cookieAuth: []
     responses:
       200:
         description: Lista de fichajes obtenida con éxito.
@@ -52,7 +52,7 @@
       - Fichajes
       - Admin
     security:
-      - basicAuth: []
+      - cookieAuth: []
     parameters:
       - in: path
         name: id
@@ -65,11 +65,11 @@
       200:
         description: Historial del usuario obtenido.
         content:
-        application/json:
-          schema:
-            type: array
-            items:
-              $ref: "#/components/schemas/Fichaje"
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/Fichaje"
       404:
         description: No hay historial para este usuario.
       403:

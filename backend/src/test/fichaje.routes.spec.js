@@ -18,11 +18,14 @@ const { authCookie } = require("../utils/cookieHelper");
 const { date } = require("joi");
 
 //─── Datos de ejemplo─────────────────────────────────────────────────
+// Generate unique data for each test run
+const generateUniqueEmail = () => `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
+const generateUniqueNif = () => `${Math.floor(Math.random() * 100000000).toString().padStart(8, '0')}A`;
 
 const usuarioEjemplo1 = {
   nombre: "Juan",
-  email: "juan@test.com",
-  nif_nie: "12345678A",
+  email: generateUniqueEmail(),
+  nif_nie: generateUniqueNif(),
   password: "Password123.",
 };
 

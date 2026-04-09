@@ -1,7 +1,13 @@
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 
-const cookieOptions = require("../utils/cookieHelper");
+const { cookieOptions } = require("../utils/cookieHelper");
+const {
+  storeRefreshToken,
+  revokeRefreshToken,
+  revokeAllUserTokens,
+  verifyRefreshToken,
+} = require("../utils/tokenStore");
 const { Usuario } = require("../models/index");
 
 const register = async (req, res) => {
@@ -49,54 +55,138 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     // Busca el usuario en la bd
-
     const usuario = await Usuario.findOne({ where: { email: email } });
     if (!usuario)
       return res.status(401).json({ message: "Credenciales inválidas." });
 
-    // Encripta la contraseña y la compara con la de la bd
-
+    // Compara la contraseña encriptada con la de la bd
     const isMatch = await bcrypt.compare(password, usuario.password);
     if (!isMatch) {
       return res.status(401).json({ message: "Credenciales inválidas." });
     }
 
-    // Se genera una cookie de la sesión y un JWT
-
-    const token = jwt.sign(
+    // Genera short-lived access token (15 minutos)
+    const accessToken = jwt.sign(
       { id: usuario.id, rol: usuario.rol },
       process.env.JWT_SECRET,
       {
-        expiresIn: "24h",
-      },
+        expiresIn: "15m",
+      }
     );
 
-    // Se genera una cookie de la sesión y un JWT
+    // Genera long-lived refresh token (7 días)
+    const refreshToken = jwt.sign(
+      { id: usuario.id, type: "refresh" },
+      process.env.JWT_SECRET + "_refresh",
+      {
+        expiresIn: "7d",
+      }
+    );
 
-    res.cookie("session_token", token, cookieOptions);
+    // Almacena el refresh token
+    storeRefreshToken(usuario.id, refreshToken, 7 * 24 * 60 * 60 * 1000);
+
+    // Set access token cookie
+    res.cookie("session_token", accessToken, cookieOptions);
+
+    // Set refresh token cookie (HttpOnly, longer expiry)
+    const refreshCookieOptions = {
+      ...cookieOptions,
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    };
+    res.cookie("refresh_token", refreshToken, refreshCookieOptions);
 
     res.status(200).json({
-      token,
       message: "Sesión iniciada.",
+      accessToken,
       usuario: {
         id: usuario.id,
         nombre: usuario.nombre,
         email: usuario.email,
+        rol: usuario.rol,
       },
     });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: "Error al iniciar sesión." });
   }
 };
 
 const logout = async (req, res) => {
-  res.clearCookie("session_token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-  });
+  try {
+    // Get refresh token from cookies
+    const refreshToken = req.cookies?.refresh_token;
 
-  return res.status(200).json({ message: "Sesión cerrada." });
+    // Revoke refresh token if exists
+    if (refreshToken) {
+      revokeRefreshToken(refreshToken);
+    }
+
+    // Clear both cookies
+    res.clearCookie("session_token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+
+    res.clearCookie("refresh_token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+
+    return res.status(200).json({ message: "Sesión cerrada." });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Error al cerrar sesión." });
+  }
+};
+
+const refreshAccessToken = async (req, res) => {
+  try {
+    const refreshToken = req.cookies?.refresh_token;
+
+    if (!refreshToken) {
+      return res.status(401).json({ message: "Token de refresco no encontrado." });
+    }
+
+    // Verify refresh token
+    try {
+      jwt.verify(refreshToken, process.env.JWT_SECRET + "_refresh");
+    } catch (error) {
+      return res.status(401).json({ message: "Token de refresco inválido o expirado." });
+    }
+
+    // Check if token is stored
+    const tokenData = verifyRefreshToken(refreshToken);
+    if (!tokenData) {
+      return res.status(401).json({ message: "Token de refresco revocado." });
+    }
+
+    // Get user data
+    const usuario = await Usuario.findByPk(tokenData.userId);
+    if (!usuario) {
+      return res.status(404).json({ message: "Usuario no encontrado." });
+    }
+
+    // Generate new access token
+    const newAccessToken = jwt.sign(
+      { id: usuario.id, rol: usuario.rol },
+      process.env.JWT_SECRET,
+      { expiresIn: "15m" }
+    );
+
+    // Set new access token cookie
+    res.cookie("session_token", newAccessToken, cookieOptions);
+
+    res.status(200).json({
+      message: "Token renovado.",
+      accessToken: newAccessToken,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Error al renovar el token." });
+  }
 };
 
 const deleteUser = async (req, res) => {
@@ -123,6 +213,11 @@ const deleteUser = async (req, res) => {
 
     if (isOwner) {
       res.clearCookie("session_token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+      });
+      res.clearCookie("refresh_token", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "strict",
@@ -170,4 +265,4 @@ const getUsers = async (req, res) => {
   }
 };
 
-module.exports = { register, login, logout, deleteUser, getUsers };
+module.exports = { register, login, logout, refreshAccessToken, deleteUser, getUsers };

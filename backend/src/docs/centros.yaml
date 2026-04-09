@@ -3,10 +3,10 @@
     summary: Crea un nuevo centro de trabajo.
     description: Registra un centro con sus coordenadas geográficas y radio de acción. Solo accesible para administradores.
     tags:
-      - Centros de Trabajo
       - Admin
+      - Centros de Trabajo
     security:
-      - basicAuth: []
+      - cookieAuth: []
     requestBody:
       required: true
       content:
@@ -60,7 +60,7 @@
       - Centros de Trabajo
       - Admin
     security:
-      - basicAuth: []
+      - cookieAuth: []
     parameters:
       - in: query
         name: id

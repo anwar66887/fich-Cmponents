@@ -6,7 +6,7 @@
  * in Expo projects. Update .env file with actual values.
  */
 
-export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.XX:3000';
+export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
 export const APP_NAME = process.env.EXPO_PUBLIC_APP_NAME || 'fichYa';
 export const APP_VERSION = process.env.EXPO_PUBLIC_APP_VERSION || '1.0.0';
 export const DEBUG_MODE = process.env.EXPO_PUBLIC_DEBUG_MODE === 'true';

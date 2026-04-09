@@ -14,12 +14,13 @@ const cookieOptions = {
 const authCookie = async (app, userCredentials, role = "user") => {
   const { email, password } = userCredentials;
 
+  // DON'T hash here - Usuario model beforeCreate hook handles hashing
   const [user] = await Usuario.findOrCreate({
     where: { email },
     defaults: {
       nombre: "Test User",
-      password: password,
-      nif_nie: `TEST${Math.random().toString(36).substring(2, 5)}`,
+      password: password, // Plain password - will be hashed by beforeCreate hook
+      nif_nie: `TEST${Math.random().toString(36).substring(2, 5).toUpperCase()}`,
       rol: role,
     },
   });
