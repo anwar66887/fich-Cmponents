@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const { Usuario } = require("../models/index");
 
 const protect = (req, res, next) => {
-  const token = req.cookies?.session_token;
+  let token = null;
 
   if (token) {
     try {
@@ -23,7 +23,7 @@ const protect = (req, res, next) => {
 };
 
 const isAdmin = (req, res, next) => {
-  const user = req.usuario;
+  const user = req.user || req.usuario;
 
   if (!user) {
     return res.status(401).json({ message: "No autenticado." });
@@ -34,6 +34,7 @@ const isAdmin = (req, res, next) => {
       message: "Acceso denegado: Se requieren permisos de administrador.",
     });
   }
+
   next();
 };
 
