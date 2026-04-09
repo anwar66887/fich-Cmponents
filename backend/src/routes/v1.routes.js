@@ -12,8 +12,8 @@ const limiter = require("../middlewares/rateLimit.middleware");
 
 const router = express.Router();
 
-router.use(apiKeyGuard);
 router.use(limiter);
+router.use(apiKeyGuard);
 
 //--Usuarios --//
 router.post(

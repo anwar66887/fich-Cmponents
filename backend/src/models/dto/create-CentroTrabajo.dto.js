@@ -1,7 +1,7 @@
 const Joi = require("joi");
 
 const createCentroDto = Joi.object({
-  id: Joi.uuid(),
+  id: Joi.string().uuid(),
 
   nombre: Joi.string().required(),
 
