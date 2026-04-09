@@ -3,24 +3,6 @@ const app = require("./app");
 const sequelize = require("./config/db");
 const PORT = process.env.PORT || 3000;
 
-/* // Middleware
-app.use(cors());
-app.use(express.json());
-app.use(cookieParser());
-
-// Ruta de prueba
-app.get("/", (req, res) => {
-  res.send("🚀 API de Fichajes funcionando");
-});
-
-// Aquí irán tus rutas más adelante
-// app.use('/api/fichajes', require('./routes/fichajes'));
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-console.log("Swagger disponible en http://localhost:3000/api-docs");
-
-app.use("/", require("./routes/index"));
-
-*/
 async function startServer() {
   try {
     // Probamos la conexión

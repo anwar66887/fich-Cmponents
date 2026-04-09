@@ -2,6 +2,8 @@ import { API_URL } from '../config/environment';
 
 // Función que realiza la petición de login al backend
 export async function loginRequest(identifier, password) {
+
+  // Realiza una peticion HTTP al endpoint /login
   const response = await fetch(`${API_URL}/login`, {
     method: 'POST',
     headers: {
