@@ -3,9 +3,7 @@ import { View, FlatList, Alert } from 'react-native';
 import { Card, Button, List, Text, ActivityIndicator } from 'react-native-paper';
 import { styles } from './HomeScreen.styles';
 import { AuthContext } from '../context/AuthContext';
-
-// Cambia esta IP por la IP real de tu backend
-const BASE_URL = 'http://localhost:3000';
+import { API_URL } from '../config/environment';
 
 export default function HomeScreen() {
   const { token } = useContext(AuthContext);
@@ -30,7 +28,7 @@ const loadHistory = async () => {
       return;
     }
 
-    const response = await fetch(`${BASE_URL}/fichaje/historial`, {
+    const response = await fetch(`${API_URL}/fichajes/historial`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -76,7 +74,7 @@ const loadHistory = async () => {
         throw new Error('No se encontró el token de autenticación.');
       }
 
-      const response = await fetch(`${BASE_URL}/fichaje`, {
+      const response = await fetch(`${API_URL}/fichajes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

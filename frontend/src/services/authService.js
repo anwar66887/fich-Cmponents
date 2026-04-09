@@ -4,7 +4,7 @@ import { API_URL } from '../config/environment';
 export async function loginRequest(identifier, password) {
 
   // Realiza una peticion HTTP al endpoint /login
-  const response = await fetch(`${API_URL}/login`, {
+  const response = await fetch(`${API_URL}/users/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -26,7 +26,7 @@ export async function loginRequest(identifier, password) {
 
 // Función que realiza la petición de registro al backend
 export async function registerRequest(nombre, email, password, nifNie) {
-  const response = await fetch(`${API_URL}/register`, {
+  const response = await fetch(`${API_URL}/users/register`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
