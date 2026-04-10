@@ -6,9 +6,11 @@ const validateDto = (schema) => {
     });
 
     if (error) {
-      const errorMessage = error.details
-        .map((detail) => detail.message)
-        .join(", ");
+      const errorMessage = error.details.map((detail) => ({
+        campo: detail.context.key,
+        mensaje: detail.message,
+      }));
+
       return res.status(400).json({
         message: "Error de validación de datos.",
         errors: errorMessage,
