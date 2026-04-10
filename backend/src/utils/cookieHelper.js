@@ -5,7 +5,17 @@ const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "strict",
-  maxAge: 24 * 60 * 60 * 1000,
+};
+
+// Cambia la duración de las cookies según su token
+const accessCookieOptions = {
+  ...cookieOptions,
+  maxAge: 15 * 60 * 1000, // 15 minutos
+};
+
+const refreshCookieOptions = {
+  ...cookieOptions,
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
 };
 
 /**
@@ -49,4 +59,4 @@ const authCookie = async (app, userCredentials, role = "user") => {
   return cookie;
 };
 
-module.exports = { cookieOptions, authCookie };
+module.exports = { accessCookieOptions, refreshCookieOptions, authCookie };
