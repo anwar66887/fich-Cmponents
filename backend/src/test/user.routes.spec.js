@@ -20,8 +20,12 @@ const { authCookie } = require("../utils/cookieHelper");
 
 //─── Datos de ejemplo─────────────────────────────────────────────────
 // Generate unique identifiers for each test run to avoid conflicts
-const generateUniqueEmail = () => `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
-const generateUniqueNif = () => `${Math.floor(Math.random() * 100000000).toString().padStart(8, '0')}A`;
+const generateUniqueEmail = () =>
+  `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
+const generateUniqueNif = () =>
+  `${Math.floor(Math.random() * 100000000)
+    .toString()
+    .padStart(8, "0")}A`;
 
 const usuarioEjemplo1 = {
   nombre: "Juan",
@@ -62,7 +66,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       let nuevoUsuario = { ...usuarioEjemplo1 };
 
       // Get CSRF token
-      const csrfRes = await request(app).get("/users").set("Cookie", adminCookie);
+      const csrfRes = await request(app)
+        .get("/users")
+        .set("Cookie", adminCookie);
       const csrfToken = csrfRes.get("X-CSRF-Token");
 
       const resultado = await request(app)
@@ -71,7 +77,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
         .set("Cookie", adminCookie)
         .send(nuevoUsuario);
       expect(resultado.status).toBe(201);
-      expect(resultado.body).toHaveProperty("token");
+      expect(resultado.body).toHaveProperty("accessToken");
       expect(resultado.body.message).toBe("Registro exitoso.");
       expect(resultado.body.usuario).not.toHaveProperty("password");
       const cookieHeader = resultado.get("Set-Cookie").join(",");
@@ -82,7 +88,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       let nuevoUsuario = { ...usuarioEjemplo1 };
 
       // Get CSRF token
-      const csrfRes = await request(app).get("/users").set("Cookie", adminCookie);
+      const csrfRes = await request(app)
+        .get("/users")
+        .set("Cookie", adminCookie);
       const csrfToken = csrfRes.get("X-CSRF-Token");
 
       const resultado = await request(app)
@@ -102,7 +110,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       };
 
       // Get CSRF token
-      const csrfRes = await request(app).get("/users").set("Cookie", adminCookie);
+      const csrfRes = await request(app)
+        .get("/users")
+        .set("Cookie", adminCookie);
       const csrfToken = csrfRes.get("X-CSRF-Token");
 
       const resultado = await request(app)
@@ -131,7 +141,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       let usuario = usuarioEjemplo1;
 
       // Get CSRF token
-      const csrfRes = await request(app).get("/users").set("Cookie", adminCookie);
+      const csrfRes = await request(app)
+        .get("/users")
+        .set("Cookie", adminCookie);
       const csrfToken = csrfRes.get("X-CSRF-Token");
 
       const resultado = await request(app)
@@ -154,7 +166,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       };
 
       // Get CSRF token
-      const csrfRes = await request(app).get("/users").set("Cookie", adminCookie);
+      const csrfRes = await request(app)
+        .get("/users")
+        .set("Cookie", adminCookie);
       const csrfToken = csrfRes.get("X-CSRF-Token");
 
       const resultado = await request(app)
@@ -254,7 +268,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
 
       // Create usuario1
       await Usuario.create(usuario1Data);
-      
+
       // Register usuario2
       const registro2 = await request(app)
         .post("/users/register")
@@ -263,9 +277,7 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
       let usuario2ID = registro2.body.usuario.id;
 
       // Login as usuario1
-      const login1 = await request(app)
-        .post("/users/login")
-        .send(usuario1Data);
+      const login1 = await request(app).post("/users/login").send(usuario1Data);
       expect(login1.status).toBe(200);
       const cookie = login1.get("Set-Cookie");
 
@@ -303,11 +315,11 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
         .delete(`/users/delete/user/${usuarioID}`)
         .set("Cookie", cookie);
       expect(resultado.status).toBe(200);
-      
+
       // Verify user is deleted
       const usuarioEnBD = await Usuario.findByPk(usuarioID);
       expect(usuarioEnBD).toBeNull();
-      
+
       // Verify cookies are cleared
       const cookieHeader = resultado.get("Set-Cookie").join(",");
       expect(cookieHeader).toMatch(/session_token=;?/);
@@ -320,15 +332,21 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   // ─────────────────────────────────────────────────────────────────────────────
   describe("Cierre de sesión POST /logout", () => {
     it("\x1b[1;32mÉxito:\x1b[0mDebe limpiar las cookies session_token y refresh_token con opciones de seguridad y devolver status 200.", async () => {
-      const csrfToken = (await request(app).get("/users").set("Cookie", adminCookie)).get("X-CSRF-Token");
+      const csrfToken = (
+        await request(app).get("/users").set("Cookie", adminCookie)
+      ).get("X-CSRF-Token");
       const resultado = await request(app)
         .post("/users/logout")
         .set("X-CSRF-Token", csrfToken);
       expect(resultado.status).toBe(200);
       const cookies = resultado.get("Set-Cookie");
       expect(cookies).toBeDefined();
-      const logoutSessionCookie = cookies.find((c) => c.includes("session_token="));
-      const logoutRefreshCookie = cookies.find((c) => c.includes("refresh_token="));
+      const logoutSessionCookie = cookies.find((c) =>
+        c.includes("session_token="),
+      );
+      const logoutRefreshCookie = cookies.find((c) =>
+        c.includes("refresh_token="),
+      );
       expect(logoutSessionCookie).toMatch(/session_token=;?/);
       expect(logoutRefreshCookie).toMatch(/refresh_token=;?/);
     });
@@ -340,7 +358,9 @@ describe("Suite de Pruebas de Integración para Usuarios y Autenticación.", () 
   describe("Renovación de token POST /refresh", () => {
     it("\x1b[1;32mÉxito:\x1b[0mDebe devolver un nuevo access token usando el refresh token.", async () => {
       // Login para obtener refresh token
-      const csrfLogin = (await request(app).get("/users").set("Cookie", adminCookie)).get("X-CSRF-Token");
+      const csrfLogin = (
+        await request(app).get("/users").set("Cookie", adminCookie)
+      ).get("X-CSRF-Token");
       const loginRes = await request(app)
         .post("/users/login")
         .set("X-CSRF-Token", csrfLogin)

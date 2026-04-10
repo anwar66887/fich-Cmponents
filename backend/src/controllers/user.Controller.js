@@ -40,7 +40,7 @@ const register = async (req, res) => {
 
     res.status(201).json({
       message: "Registro exitoso.",
-      token: accessToken,
+      accessToken: accessToken,
       usuario: {
         id: newUsuario.id,
         nombre: newUsuario.nombre,
@@ -82,7 +82,7 @@ const login = async (req, res) => {
 
     res.status(200).json({
       message: "Sesión iniciada.",
-      token: accessToken,
+      accessToken: accessToken,
       usuario: {
         id: usuario.id,
         nombre: usuario.nombre,
