@@ -24,7 +24,3 @@ async function startServer() {
 }
 
 startServer();
-
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
