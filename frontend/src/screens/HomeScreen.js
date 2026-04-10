@@ -3,12 +3,10 @@ import { View, FlatList, Alert } from 'react-native';
 import { Card, Button, List, Text, ActivityIndicator } from 'react-native-paper';
 import { styles } from './HomeScreen.styles';
 import { AuthContext } from '../context/AuthContext';
+import { API_URL } from '../config/environment';
 
-// Cambia esta IP por la IP real de tu backend
-const BASE_URL = 'http://localhost:3000';
-
-export default function HomeScreen() {
-  const { token } = useContext(AuthContext);
+export default function HomeScreen({ navigation }) {
+  const { token, logout } = useContext(AuthContext);
   const [isClockedIn, setIsClockedIn] = useState(false);
   const [history, setHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -16,12 +14,36 @@ export default function HomeScreen() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-  if (token) {
-    loadHistory();
-  }
-}, [token]);
+    if (token) {
+      loadHistory();
+    }
+  }, [token]);
+  const handleLogout = async () => {
+      Alert.alert(
+        'Cerrar sesión',
+        '¿Seguro que quieres cerrar sesión?',
+        [
+          {
+            text: 'Cancelar',
+            style: 'cancel',
+          },
+          {
+            text: 'Cerrar sesión',
+            style: 'destructive',
+            onPress: async () => {
+              try {
+                await logout();
+                navigation.replace('Login');
+              } catch (err) {
+                Alert.alert('Error', 'No se pudo cerrar sesión.');
+              }
+            },
+          },
+        ]
+      );
+    };
 
-const loadHistory = async () => {
+ const loadHistory = async () => {
   try {
     setLoadingHistory(true);
     setError('');
@@ -30,7 +52,7 @@ const loadHistory = async () => {
       return;
     }
 
-    const response = await fetch(`${BASE_URL}/fichaje/historial`, {
+    const response = await fetch(`${API_URL}/fichaje/historial`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -65,50 +87,50 @@ const loadHistory = async () => {
   } finally {
     setLoadingHistory(false);
   }
-};
+  };
 
   const handleClockToggle = async () => {
-    try {
-      setLoadingClock(true);
-      setError('');
+  try {
+    setLoadingClock(true);
+    setError('');
 
-      if (!token) {
-        throw new Error('No se encontró el token de autenticación.');
-      }
-
-      const response = await fetch(`${BASE_URL}/fichaje`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({}),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Error al fichar');
-      }
-
-      if (result.action === 'check-in') {
-        setIsClockedIn(true);
-        Alert.alert('Éxito', 'Entrada registrada correctamente');
-      } else if (result.action === 'check-out') {
-        setIsClockedIn(false);
-        Alert.alert('Éxito', 'Salida registrada correctamente');
-      } else {
-        Alert.alert('Éxito', result.message || 'Fichaje registrado correctamente');
-      }
-
-      await loadHistory();
-    } catch (err) {
-      setError(err.message || 'Ha ocurrido un error');
-      Alert.alert('Error', err.message || 'Ha ocurrido un error');
-    } finally {
-      setLoadingClock(false);
+    if (!token) {
+      throw new Error('No se encontró el token de autenticación.');
     }
-  };
+
+    const response = await fetch(`${API_URL}/fichaje`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({}),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Error al fichar');
+    }
+
+    if (result.action === 'check-in') {
+      setIsClockedIn(true);
+      Alert.alert('Éxito', 'Entrada registrada correctamente');
+    } else if (result.action === 'check-out') {
+      setIsClockedIn(false);
+      Alert.alert('Éxito', 'Salida registrada correctamente');
+    } else {
+      Alert.alert('Éxito', result.message || 'Fichaje registrado correctamente');
+    }
+
+    await loadHistory();
+  } catch (err) {
+    setError(err.message || 'Ha ocurrido un error');
+    Alert.alert('Error', err.message || 'Ha ocurrido un error');
+  } finally {
+    setLoadingClock(false);
+  }
+};
 
   const formatFecha = (fecha) => {
     if (!fecha) return 'Sin fecha';
@@ -167,12 +189,21 @@ const loadHistory = async () => {
       </Card.Content>
     </Card>
   );
-
+    
   return (
     <View style={styles.container}>
       <Text variant="headlineMedium" style={styles.title}>
         Panel de Fichaje
       </Text>
+      
+     <Button
+        mode="outlined"
+        onPress={handleLogout}
+        style={{ marginBottom: 16, alignSelf: 'center' }}
+        textColor="#F8FAFC"
+      >
+        Cerrar sesión
+      </Button>
 
       <Card style={styles.clockCard}>
         <Card.Content>
