@@ -208,7 +208,7 @@ const getUsers = async (req, res) => {
 
     const whereCondition = {};
 
-    if (rolBuscador !== "admin") {
+    if (!["admin", "superadmin"].includes(rolBuscador)) {
       whereCondition.id = idBuscador;
     } else {
       if (idBuscada) {

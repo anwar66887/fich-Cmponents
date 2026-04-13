@@ -19,8 +19,12 @@ const { date } = require("joi");
 
 //─── Datos de ejemplo─────────────────────────────────────────────────
 // Generate unique data for each test run
-const generateUniqueEmail = () => `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
-const generateUniqueNif = () => `${Math.floor(Math.random() * 100000000).toString().padStart(8, '0')}A`;
+const generateUniqueEmail = () =>
+  `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
+const generateUniqueNif = () =>
+  `${Math.floor(Math.random() * 100000000)
+    .toString()
+    .padStart(8, "0")}A`;
 
 const usuarioEjemplo1 = {
   nombre: "Juan",
@@ -169,7 +173,7 @@ describe("Suite de pruebas de integración para Fichajes.", () => {
         .set("Cookie", userCookie);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(
-        "Acceso denegado: Se requieren permisos de administrador.",
+        "Acceso denegado: Se requieren permisos de nivel admin o superadmin.",
       );
     });
   });

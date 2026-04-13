@@ -85,7 +85,7 @@ describe("Suite de Pruebas de Integración para Centros.", () => {
         .send(nuevoCentro);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(
-        "Acceso denegado: Se requieren permisos de administrador.",
+        "Acceso denegado: Se requieren permisos de nivel admin o superadmin.",
       );
     });
   });

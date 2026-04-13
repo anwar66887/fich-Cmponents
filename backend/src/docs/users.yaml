@@ -147,7 +147,7 @@
   get:
     summary: Lista todos los usuarios.
     description: |
-      - **Admin:** Puede ver a todos los usuarios o filtrar por ID.
+      - **Admin/ SuperAdmin:** Puede ver a todos los usuarios o filtrar por ID.
       - **User:** Solo recibirá su propia información.
     tags:
       - Usuarios

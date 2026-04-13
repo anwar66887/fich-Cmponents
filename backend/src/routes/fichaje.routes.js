@@ -1,7 +1,10 @@
 const express = require("express");
 const fichajeController = require("../controllers/fichaje.Controller");
-const { protect, isAdmin } = require("../middlewares/auth.middleware");
-const { csrfTokenValidator, csrfTokenGenerator } = require("../middlewares/csrf.middleware");
+const { protect, requireRole } = require("../middlewares/auth.middleware");
+const {
+  csrfTokenValidator,
+  csrfTokenGenerator,
+} = require("../middlewares/csrf.middleware");
 
 const router = express.Router();
 
@@ -15,7 +18,7 @@ router.get("/historial", protect, fichajeController.historialFichajes);
 router.get(
   "/admin/historial/:id",
   protect,
-  isAdmin,
+  requireRole("admin", "superadmin"),
   fichajeController.historialFichajesID,
 );
 
