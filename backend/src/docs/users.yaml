@@ -1,8 +1,10 @@
-/register:
+/users/register:
   post:
     summary: Crea un nuevo usuario.
     description: Verifica mediante el email que el usuario no exista ya en la base de datos, crea el nuevo usuario y genera la sesión.
-    tags: [Usuarios]
+    tags:
+      - Usuarios
+    security: []
     requestBody:
       required: true
       content:
@@ -12,14 +14,18 @@
     responses:
       201:
         description: Registro exitoso.
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
       500:
         description: Error al registrar el usuario.
 
-/login:
+/users/login:
   post:
     summary: Inicia la sesión del usuario.
-    description: Busca al usuario en la base de datos, compara su contraseña encriptada, y genera la sesión.
-    tags: [Autenticación]
+    description: Busca al usuario en la base de datos, compara su contraseña, y genera tokens de sesión. Nota - en Swagger no se requiere token CSRF.
+    tags:
+      - Autenticación
+    security: []
     requestBody:
       required: true
       content:
@@ -33,35 +39,92 @@
               email:
                 type: string
                 format: email
-                example: usuario@correo.com
+                example: juan.garcia@example.com
               password:
                 type: string
                 format: password
                 example: Password123.
     responses:
       200:
-        description: Sesión iniciada.
+        description: Sesión iniciada. Dos cookies son establecidas - session_token (acceso) y refresh_token (refresco).
+        headers:
+          Set-Cookie:
+            schema:
+              type: string
+              example: session_token=eyJ...; Path=/; HttpOnly; Secure; SameSite=Strict
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  example: Sesión iniciada.
+                accessToken:
+                  type: string
+                  description: Token JWT (válido por 15 minutos)
+                usuario:
+                  type: object
       401:
         description: Credenciales inválidas.
+      403:
+        description: Token CSRF inválido o faltante.
       500:
-        description: Error interno del servidor.
+        description: Error al iniciar sesión.
 
-/logout:
+/users/refresh:
   post:
-    summary: Cierra la sesión del usuario.
-    description: Elimina la cookie de la sesión.
-    tags: [Autenticación]
+    summary: Renueva el token de acceso.
+    description: Utiliza el refresh token para obtener un nuevo access token sin necesidad de volver a loguearse.
+    tags:
+      - Autenticación
     responses:
       200:
-        description: Sesión cerrada.
+        description: Token renovado exitosamente.
+        headers:
+          Set-Cookie:
+            schema:
+              type: string
+              example: session_token=eyJ...; Path=/; HttpOnly; Secure; SameSite=Strict
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  example: Token renovado.
+                accessToken:
+                  type: string
+                  description: Nuevo token JWT (válido por 15 minutos)
+      401:
+        description: Token de refresco inválido, expirado o revocado.
+      404:
+        description: Usuario no encontrado.
+      500:
+        description: Error al renovar el token.
 
-/delete/user/{id}:
+/users/logout:
+  post:
+    summary: Cierra la sesión del usuario.
+    description: Revoca el refresh token y elimina ambas cookies de sesión. Nota - en Swagger no se requiere token CSRF.
+    tags:
+      - Autenticación
+    security: []
+    responses:
+      200:
+        description: Sesión cerrada. Las cookies de sesión son eliminadas.
+      500:
+        description: Error al cerrar sesión.
+
+/users/delete/user/{id}:
   delete:
     summary: Elimina un usuario por su ID.
     description: Borra permanentemente un usuario de la base de datos mediante su ID, comprobando que sea él mismo el que hace la operación.
-    tags: [Usuarios]
+    tags:
+      - Usuarios
     security:
-      - bearerAuth: []
+      - cookieAuth: []
     parameters:
       - in: path
         name: id
@@ -80,11 +143,16 @@
       500:
         description: Error al intentar eliminar al usuario.
 
-/users:
+/users/:
   get:
     summary: Lista todos los usuarios.
-    description: Devuelve un JSON con la lista de todos los ususarios guardados en la BD y sus datos, excluyendo la contraseña.
-    tags: [Usuarios]
+    description: |
+      - **Admin:** Puede ver a todos los usuarios o filtrar por ID.
+      - **User:** Solo recibirá su propia información.
+    tags:
+      - Usuarios
+    security:
+      - cookieAuth: []
     parameters:
       - name: id
         in: query
@@ -93,8 +161,6 @@
         schema:
           type: string
           format: uuid
-    security:
-      - cookieAuth: []
     responses:
       200:
         content:
@@ -155,3 +221,9 @@ components:
           type: string
           description: DNI o NIE
           example: 12345678A
+
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+      description: Autentica con email y contraseña.

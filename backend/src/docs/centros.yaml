@@ -1,12 +1,12 @@
-/centros:
+/centros/:
   post:
     summary: Crea un nuevo centro de trabajo.
     description: Registra un centro con sus coordenadas geográficas y radio de acción. Solo accesible para administradores.
     tags:
-      - [Centros de Trabajo]
-      - [Admin]
+      - Admin
+      - Centros de Trabajo
     security:
-      - bearerAuth: []
+      - cookieAuth: []
     requestBody:
       required: true
       content:
@@ -57,10 +57,10 @@
     summary: Obtener centros de trabajo
     description: Lista todos los centros o filtra uno específico por ID mediante query parameter.
     tags:
-      - [Centros de Trabajo]
-      - [Admin]
+      - Centros de Trabajo
+      - Admin
     security:
-      - bearerAuth: []
+      - cookieAuth: []
     parameters:
       - in: query
         name: id
@@ -100,3 +100,6 @@ components:
           type: number
         radio_geofence_metros:
           type: number
+
+security:
+  - basicAuth []
