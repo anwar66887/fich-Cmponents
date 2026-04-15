@@ -54,39 +54,27 @@ export default function LoginScreen({ navigation }) {
 
   // Función que se ejecuta al pulsar el botón "Iniciar sesión"
   const handleLogin = async () => {
-    // Limpia errores anteriores antes de volver a intentar el login
-    setError('');
+  setError('');
 
-    // Validación básica:
-    // si algún campo está vacío o solo tiene espacios -> muestra error
-    if (!identifier.trim() || !password.trim()) {
-      setError('Debes completar todos los campos.');
-      return;
-    }
+  if (!identifier.trim() || !password.trim()) {
+    setError('Debes completar todos los campos.');
+    return;
+  }
 
-    try {
-      // Activa el estado de carga
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      // Llama al backend enviando identifier y password
-      // Espera la respuesta del servidor
-      const data = await loginRequest(identifier, password);
+    const data = await loginRequest(identifier, password);
 
-      // Guardamos en el contexto el usuario y el token
-      await login(data.usuario, data.token);
+    await login(data.usuario, data.token);
 
-      // Redirige a la pantalla Home
-      // replace sustituye Login por Home para que no se vuelva atrás fácilmente
-      navigation.replace('Home');
-    } catch (err) {
-      // Si algo falla (backend, red, credenciales, etc.),
-      // se muestra el mensaje de error
-      setError(err.message || 'No se pudo iniciar sesión.');
-    } finally {
-      // Siempre se ejecuta, haya error o no
-      setLoading(false);
-    }
-  };
+    navigation.replace('Home');
+  } catch (err) {
+    setError(err.message || 'No se pudo iniciar sesión.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     // Este contenedor evita problemas con el teclado en móvil
