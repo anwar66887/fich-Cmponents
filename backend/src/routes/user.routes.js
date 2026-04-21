@@ -7,16 +7,18 @@ const validateDto = require("../middlewares/validation.middleware");
 
 const router = express.Router();
 
-//--Usuarios --//
+// -- Usuarios -- //
 router.post(
   "/register",
   validateDto(registerUsuarioDto),
   userController.register,
 );
-router.get("/", userController.getAllUsers);
-router.delete("/delete/user/:id", protect, userController.deleteUser);
 
-//--Autenticación--/
+router.get("/users", protect, userController.getAllUsers);
+
+router.delete("/users/delete/user/:id", protect, userController.deleteUser);
+
+// -- Autenticación -- //
 router.post("/login", validateDto(loginUsuarioDto), userController.login);
 router.post("/logout", userController.logout);
 

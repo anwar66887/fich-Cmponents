@@ -9,24 +9,27 @@ const register = async (req, res) => {
     const { email } = req.body;
 
     // Verificación de existencia del usuario
-
     const existingUsuario = await Usuario.findOne({ where: { email: email } });
-    if (existingUsuario)
+    if (existingUsuario) {
       return res
         .status(400)
         .json({ message: "Este email ya está registrado." });
+    }
 
     // Creación del nuevo usuario
-
     const newUsuario = await Usuario.create(req.body);
     await newUsuario.save();
 
-    const token = jwt.sign({ id: newUsuario.id }, process.env.JWT_SECRET, {
-      expiresIn: "24h",
-    });
+    // JWT con id + rol
+    const token = jwt.sign(
+      { id: newUsuario.id, rol: newUsuario.rol },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "24h",
+      }
+    );
 
     // Se genera una cookie de la sesión y un JWT
-
     res.cookie("session_token", token, cookieOptions);
 
     res.status(201).json({
@@ -36,6 +39,7 @@ const register = async (req, res) => {
         id: newUsuario.id,
         nombre: newUsuario.nombre,
         email: newUsuario.email,
+        rol: newUsuario.rol,
       },
     });
   } catch (err) {
@@ -49,26 +53,27 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     // Busca el usuario en la bd
-
     const usuario = await Usuario.findOne({ where: { email: email } });
-    if (!usuario)
+    if (!usuario) {
       return res.status(401).json({ message: "Credenciales inválidas." });
+    }
 
     // Encripta la contraseña y la compara con la de la bd
-
     const isMatch = await bcrypt.compare(password, usuario.password);
     if (!isMatch) {
       return res.status(401).json({ message: "Credenciales inválidas." });
     }
 
+    // JWT con id + rol
+    const token = jwt.sign(
+      { id: usuario.id, rol: usuario.rol },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "24h",
+      }
+    );
+
     // Se genera una cookie de la sesión y un JWT
-
-    const token = jwt.sign({ id: usuario.id }, process.env.JWT_SECRET, {
-      expiresIn: "24h",
-    });
-
-    // Se genera una cookie de la sesión y un JWT
-
     res.cookie("session_token", token, cookieOptions);
 
     res.status(200).json({
@@ -78,6 +83,7 @@ const login = async (req, res) => {
         id: usuario.id,
         nombre: usuario.nombre,
         email: usuario.email,
+        rol: usuario.rol,
       },
     });
   } catch (err) {
@@ -100,11 +106,10 @@ const deleteUser = async (req, res) => {
     const { id } = req.params;
 
     // Verifica que el usuario invocando sea el mismo que va a ser borrado
-
-    if (req.usuario.id !== id) {
-      return res
-        .status(403)
-        .json({ message: "No tienes permiso para borrar este usuario." });
+    if (req.usuario.rol !== "admin" && req.usuario.id !== id) {
+    return res.status(403).json({
+    message: "No tienes permiso para borrar este usuario."
+    });
     }
 
     const usuarioEliminado = await Usuario.destroy({
