@@ -6,7 +6,12 @@ const { csrfTokenValidator, csrfTokenGenerator } = require("../middlewares/csrf.
 const validateDto = require("../middlewares/validation.middleware");
 
 const router = express.Router();
-
+console.log("🕵️ DEBUG CENTROS:", { 
+  protect: typeof protect, 
+  isAdmin: typeof isAdmin, 
+  validateDto: typeof validateDto, 
+  createController: typeof centroController.create 
+});
 //--Centros--//
 router.post(
   "/",

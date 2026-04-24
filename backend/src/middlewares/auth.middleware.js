@@ -42,4 +42,20 @@ const requireRole = (...rolesPermitidos) => {
   };
 };
 
-module.exports = { protect, requireRole };
+const isAdmin = (req, res, next) => {
+  const user = req.user || req.usuario;
+
+  if (!user) {
+    return res.status(401).json({ message: "No autenticado." });
+  }
+
+  if (user.rol !== "admin") {
+    return res.status(403).json({
+      message: "Acceso denegado: Se requieren permisos de administrador.",
+    });
+  }
+
+  next();
+};
+
+module.exports = { protect, requireRole, isAdmin };
