@@ -7,9 +7,7 @@ const validateDto = require("../middlewares/validation.middleware");
 
 const router = express.Router();
 
-// Apply CSRF generation to all routes
-router.use(csrfTokenGenerator);
-
+//--Centros--//
 router.post(
   "/",
   protect,

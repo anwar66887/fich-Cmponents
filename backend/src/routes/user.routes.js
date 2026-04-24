@@ -21,12 +21,7 @@ router.post(
 );
 
 router.get("/", protect, userController.getUsers);
-
-router.delete(
-  "/delete/user/:id",
-  protect,
-  userController.deleteUser
-);
+router.delete("/user/:id", protect, isAdmin, userController.deleteUser);
 
 //--Autenticación--//
 // Public endpoints - no CSRF required

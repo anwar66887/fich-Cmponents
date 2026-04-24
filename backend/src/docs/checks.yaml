@@ -44,7 +44,7 @@
       500:
         description: Error al obtener el historial de fichajes.
 
-/fichajes/admin/historial/{id}:
+/fichajes/historial/{id}:
   get:
     summary: Obtiene el historial de un usuario específico.
     description: Permite a un administrador ver el historial de un empleado mediante su ID.

@@ -32,6 +32,6 @@ app.use(
 );
 //console.log("Swagger disponible en http://localhost:3000/api-docs");
 
-app.use("/", require("./routes/index"));
-
+app.use("/", require("./routes/user.routes"));
+app.use("/api/v1", require("./routes/v1.routes"));
 module.exports = app;
