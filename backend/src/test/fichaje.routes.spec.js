@@ -149,13 +149,13 @@ describe("Suite de pruebas de integración para Fichajes.", () => {
     });
   });
   // ─────────────────────────────────────────────────────────────────────────────
-  // GET /fichajes/admin/historial/:id
+  // GET /fichajes/historial/:id
   // ─────────────────────────────────────────────────────────────────────────────
-  describe("Listado total de fichajes con búsqueda por ID GET /admin/historial/", () => {
+  describe("Listado total de fichajes con búsqueda por ID GET /historial/", () => {
     it("\x1b[1;32mBúsqueda por ID:\x1b[0mUn admin debe poder ver el historial de un usuario específico usando su ID, status 200.", async () => {
       const id = usuarioID;
       const resultado = await request(app)
-        .get(`/fichajes/admin/historial/${id}`)
+        .get(`/fichajes/historial/${id}`)
         .set("Cookie", adminCookie);
       expect(resultado.status).toBe(200);
       expect(resultado.body.message).toBe("Historial del usuario obtenido.");
@@ -165,7 +165,7 @@ describe("Suite de pruebas de integración para Fichajes.", () => {
     it("\x1b[1;32mAutorización:\x1b[0mUn usuario normal debe recibir un status 403, acceso denegado.", async () => {
       const id = usuarioID;
       const resultado = await request(app)
-        .get(`/fichajes/admin/historial/${id}`)
+        .get(`/fichajes/historial/${id}`)
         .set("Cookie", userCookie);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(

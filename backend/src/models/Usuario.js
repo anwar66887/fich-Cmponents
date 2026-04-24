@@ -44,7 +44,7 @@ module.exports = (sequelize) => {
         allowNull: false,
       },
       rol: {
-        type: DataTypes.ENUM("user", "admin"),
+        type: DataTypes.ENUM("user", "admin", "superadmin"),
         defaultValue: "user",
       },
     },
