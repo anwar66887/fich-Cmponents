@@ -19,12 +19,8 @@ const { date } = require("joi");
 
 //─── Datos de ejemplo─────────────────────────────────────────────────
 // Generate unique data for each test run
-const generateUniqueEmail = () =>
-  `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
-const generateUniqueNif = () =>
-  `${Math.floor(Math.random() * 100000000)
-    .toString()
-    .padStart(8, "0")}A`;
+const generateUniqueEmail = () => `test-${Date.now()}-${Math.random().toString(36).substr(2, 9)}@test.com`;
+const generateUniqueNif = () => `${Math.floor(Math.random() * 100000000).toString().padStart(8, '0')}A`;
 
 const usuarioEjemplo1 = {
   nombre: "Juan",
@@ -153,13 +149,13 @@ describe("Suite de pruebas de integración para Fichajes.", () => {
     });
   });
   // ─────────────────────────────────────────────────────────────────────────────
-  // GET /fichajes/admin/historial/:id
+  // GET /fichajes/historial/:id
   // ─────────────────────────────────────────────────────────────────────────────
-  describe("Listado total de fichajes con búsqueda por ID GET /admin/historial/", () => {
+  describe("Listado total de fichajes con búsqueda por ID GET /historial/", () => {
     it("\x1b[1;32mBúsqueda por ID:\x1b[0mUn admin debe poder ver el historial de un usuario específico usando su ID, status 200.", async () => {
       const id = usuarioID;
       const resultado = await request(app)
-        .get(`/fichajes/admin/historial/${id}`)
+        .get(`/fichajes/historial/${id}`)
         .set("Cookie", adminCookie);
       expect(resultado.status).toBe(200);
       expect(resultado.body.message).toBe("Historial del usuario obtenido.");
@@ -169,11 +165,11 @@ describe("Suite de pruebas de integración para Fichajes.", () => {
     it("\x1b[1;32mAutorización:\x1b[0mUn usuario normal debe recibir un status 403, acceso denegado.", async () => {
       const id = usuarioID;
       const resultado = await request(app)
-        .get(`/fichajes/admin/historial/${id}`)
+        .get(`/fichajes/historial/${id}`)
         .set("Cookie", userCookie);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(
-        "Acceso denegado: Se requieren permisos de nivel admin o superadmin.",
+        "Acceso denegado: Se requieren permisos de administrador.",
       );
     });
   });

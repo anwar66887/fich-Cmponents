@@ -1,6 +1,6 @@
 import { API_URL } from '../config/environment';
 
-// Función que realiza la petición de login al backend
+// LOGIN
 export async function loginRequest(identifier, password) {
 
   // Realiza una peticion HTTP al endpoint /login
@@ -24,7 +24,7 @@ export async function loginRequest(identifier, password) {
   return data;
 }
 
-// Función que realiza la petición de registro al backend
+// REGISTER
 export async function registerRequest(nombre, email, password, nifNie) {
   const response = await fetch(`${API_URL}/users/register`, {
     method: 'POST',
@@ -32,9 +32,9 @@ export async function registerRequest(nombre, email, password, nifNie) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      nombre: nombre,
-      email: email,
-      password: password,
+      nombre,
+      email,
+      password,
       nif_nie: nifNie,
     }),
   });
