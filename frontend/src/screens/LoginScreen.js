@@ -31,9 +31,8 @@ import { loginRequest } from '../services/authService';
 // Componente principal de la pantalla de login
 // navigation llega automáticamente porque esta pantalla está dentro del navigator
 export default function LoginScreen({ navigation }) {
-
   // Extraemos la función login del contexto global
-  // Esto permite guardar el usuario cuando el backend responda correctamente
+  // Esto permite guardar el usuario y el token cuando el backend responda correctamente
   const { login } = useContext(AuthContext);
 
   // Guardamos lo que el usuario escribe en el campo email/usuario
@@ -55,42 +54,27 @@ export default function LoginScreen({ navigation }) {
 
   // Función que se ejecuta al pulsar el botón "Iniciar sesión"
   const handleLogin = async () => {
+  setError('');
 
-    // Limpia errores anteriores antes de volver a intentar el login
-    setError('');
+  if (!identifier.trim() || !password.trim()) {
+    setError('Debes completar todos los campos.');
+    return;
+  }
 
-    // Validación básica:
-    // si algún campo está vacío o solo tiene espacios -> muestra error
-    if (!identifier.trim() || !password.trim()) {
-      setError('Debes completar todos los campos.');
-      return; // se corta la ejecución aquí
-    }
+  try {
+    setLoading(true);
 
-    try {
-      // Activa el estado de carga
-      setLoading(true);
+    const data = await loginRequest(identifier, password);
 
-      // Llama al backend enviando identifier y password
-      // Espera la respuesta del servidor
-      const data = await loginRequest(identifier, password);
+    await login(data.usuario, data.token);
 
-      // Guarda en los datos devueltos por el backend
-      login(data);
-
-      // Redirige a la pantalla Home
-      // replace sustituye Login por Home para que no se vuelva atrás fácilmente
-      navigation.replace('Home');
-
-    } catch (err) {
-      // Si algo falla (backend, red, credenciales, etc.),
-      // se muestra el mensaje de error
-      setError(err.message || 'No se pudo iniciar sesión.');
-
-    } finally {
-      // Siempre se ejecuta, haya error o no
-      setLoading(false);
-    }
-  };
+    navigation.replace('Home');
+  } catch (err) {
+    setError(err.message || 'No se pudo iniciar sesión.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     // Este contenedor evita problemas con el teclado en móvil
@@ -100,11 +84,9 @@ export default function LoginScreen({ navigation }) {
     >
       {/* Contenedor principal */}
       <View style={styles.container}>
-
         {/* Tarjeta visual donde está metido el formulario */}
         <Card style={styles.card}>
           <Card.Content>
-
             {/* Título principal */}
             <Text variant="headlineMedium" style={styles.title}>
               Sistema de Fichaje Legal
@@ -115,16 +97,25 @@ export default function LoginScreen({ navigation }) {
               Accede con tu cuenta de empleado
             </Text>
 
+            <Button
+              mode="text"
+              onPress={() => navigation.navigate('Register')}
+              style={styles.textButton}
+              labelStyle={styles.textButtonLabel}
+            >
+              ¿No tienes cuenta? Regístrate aquí
+            </Button>
+
             {/* Input para email o usuario */}
             <TextInput
               label="Email o usuario"
-              value={identifier} // valor actual del input
-              onChangeText={setIdentifier} // actualiza el estado al escribir
+              value={identifier}
+              onChangeText={setIdentifier}
               mode="outlined"
-              autoCapitalize="none" // evita mayúsculas automáticas
+              autoCapitalize="none"
               style={styles.input}
               textColor="#1E293B"
-              left={<TextInput.Icon icon="account-outline" />} // icono a la izquierda
+              left={<TextInput.Icon icon="account-outline" />}
             />
 
             {/* Input para contraseña */}
@@ -133,54 +124,50 @@ export default function LoginScreen({ navigation }) {
               value={password}
               onChangeText={setPassword}
               mode="outlined"
-              secureTextEntry={secureText} // true = oculta la contraseña
+              secureTextEntry={secureText}
               style={styles.input}
               textColor="#1E293B"
-              left={<TextInput.Icon icon="lock-outline" />} // icono de candado
+              left={<TextInput.Icon icon="lock-outline" />}
               right={
                 <TextInput.Icon
-                  // Si secureText es true, muestra ojo tachado
-                  // si es false, muestra ojo normal
                   icon={secureText ? 'eye-off' : 'eye'}
-
-                  // Al pulsar el icono, alterna mostrar/ocultar contraseña
                   onPress={() => setSecureText(!secureText)}
                 />
               }
             />
 
-            {/* Botón de contraseña olvidada */}
-            <Button
-              mode="text"
-              onPress={() => navigation.navigate('ForgotPassword')}
-              style={styles.textButton}
-              labelStyle={styles.textButtonLabel}
-            >
-              ¿Olvidaste tu contraseña?
-            </Button>
-
             {/* Si existe error, se muestra debajo de los inputs */}
-            {!!error && <HelperText type="error" visible={true}>{error}</HelperText>}
+            {!!error && (
+              <HelperText type="error" visible={true}>
+                {error}
+              </HelperText>
+            )}
 
             {/* Si loading es true, se muestra spinner.
                 Si no, se muestra el botón */}
             {loading ? (
               <ActivityIndicator animating={true} size="large" style={styles.loader} />
             ) : (
-              <Button
-                mode="contained"
-                onPress={handleLogin} // ejecuta la función de login
-                style={styles.button}
-                contentStyle={styles.buttonContent}
+              <>
+                <Button
+                  mode="contained"
+                  onPress={handleLogin}
+                  style={styles.button}
+                  contentStyle={styles.buttonContent}
+                  disabled={loading || !identifier.trim() || !password.trim()}
+                >
+                  Iniciar sesión
+                </Button>
 
-                // El botón se desactiva si:
-                // - está cargando
-                // - identifier está vacío
-                // - password está vacía
-                disabled={loading || !identifier.trim() || !password.trim()}
-              >
-                Iniciar sesión
-              </Button>
+                <Button
+                  mode="text"
+                  onPress={() => navigation.navigate('ForgotPassword')}
+                  style={styles.textButton}
+                  labelStyle={styles.textButtonLabel}
+                >
+                  ¿Olvidaste tu contraseña?
+                </Button>
+              </>
             )}
           </Card.Content>
         </Card>

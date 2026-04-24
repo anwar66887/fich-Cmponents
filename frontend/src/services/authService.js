@@ -1,34 +1,49 @@
 import { API_URL } from '../config/environment';
 
-// Función que realiza la petición de login al backend
-// async permite usar await
+// LOGIN
 export async function loginRequest(identifier, password) {
 
-  // Realiza una petición HTTP al endpoint /login
-  const response = await fetch(`${API_URL}/login`, {
-
+  // Realiza una peticion HTTP al endpoint /login
+  const response = await fetch(`${API_URL}/users/login`, {
     method: 'POST',
-
     headers: {
-      'Content-Type': 'application/json', 
+      'Content-Type': 'application/json',
     },
-
-    // Convertimos el objeto JS a JSON 
     body: JSON.stringify({
-      email: identifier, // lo que el usuario escribe
+      email: identifier,
       password: password,
     }),
   });
 
-  // Convertimos la respuesta del servidor a JSON
   const data = await response.json();
 
-  // Si el servidor devuelve error (ej: 401, 500...)
   if (!response.ok) {
-    // Lanzamos un error para que lo capture el catch del LoginScreen
     throw new Error(data.message || 'Error al iniciar sesión');
   }
 
-  // Si todo va bien, devolvemos los datos (usuario, token, etc.)
+  return data;
+}
+
+// REGISTER
+export async function registerRequest(nombre, email, password, nifNie) {
+  const response = await fetch(`${API_URL}/users/register`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      nombre,
+      email,
+      password,
+      nif_nie: nifNie,
+    }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Error al registrarse');
+  }
+
   return data;
 }

@@ -1,0 +1,24 @@
+FROM node:18-alpine
+
+WORKDIR /app/backend
+
+# Install PostgreSQL client tools
+RUN apk add --no-cache postgresql-client
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code (includes wait-for-db.sh)
+COPY . .
+RUN ls -la /app/backend/wait-for-db.sh && chmod +x /app/backend/wait-for-db.sh && ls -la /app/backend/wait-for-db.sh
+
+# Expose port
+EXPOSE 3000
+
+# Run in development mode with nodemon for hot reload
+# Wait for database before starting
+ENTRYPOINT []
+CMD ["/bin/sh", "-c", "/app/backend/wait-for-db.sh db 5432 npm run dev"]
