@@ -16,7 +16,8 @@ const { Usuario } = require("../models/index");
 
 const register = async (req, res) => {
   try {
-    const { email } = req.body;
+    const { email, rol, centro_id } = req.body;
+    const operador = req.usuario;
 
     // Verificación de existencia del usuario
     const existingUsuario = await Usuario.findOne({ where: { email: email } });
@@ -25,29 +26,35 @@ const register = async (req, res) => {
         .status(400)
         .json({ message: "Este email ya está registrado." });
 
-    // Creación del nuevo usuario
-    const newUsuario = await Usuario.create(req.body);
+    if (operador.rol === "superadmin") {
+      // El superadmin puede elegir el rol y el centro libremente
+      finalRol = rol || "user";
+      finalCentroId = centro_id;
+    } else if (operador.rol === "admin") {
+      // El admin está restringido
+      finalRol = "user"; // Siempre crea usuarios nivel 'user'
+      finalCentroId = operador.centro_id; // Forzamos el centro del propio admin
 
-    //Genera ambos tokens (short-lived y long-lived)
-    const { accessToken, refreshToken } = generateTokens(newUsuario);
+      // Creación del nuevo usuario
+      const newUsuario = await Usuario.create({
+        ...req.body,
+        rol: finalRol,
+        centro_id: finalCentroId,
+      });
 
-    storeRefreshToken(newUsuario.id, refreshToken, 7 * 24 * 60 * 60 * 1000);
+      // No se generan los tokens ni cookies de sesión
 
-    // Se genera una cookie de la sesión y un JWT
-    res.cookie("session_token", accessToken, accessCookieOptions);
-
-    res.cookie("refresh_token", refreshToken, refreshCookieOptions);
-
-    res.status(201).json({
-      message: "Registro exitoso.",
-      accessToken: accessToken,
-      usuario: {
-        id: newUsuario.id,
-        nombre: newUsuario.nombre,
-        email: newUsuario.email,
-        rol: newUsuario.rol,
-      },
-    });
+      res.status(201).json({
+        message: "Registro exitoso.",
+        accessToken: accessToken,
+        usuario: {
+          id: newUsuario.id,
+          nombre: newUsuario.nombre,
+          email: newUsuario.email,
+          rol: newUsuario.rol,
+        },
+      });
+    }
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Error al registrar el usuario." });
@@ -203,17 +210,26 @@ const deleteUser = async (req, res) => {
 
 const getUsers = async (req, res) => {
   try {
-    const { id: idBuscador, rol: rolBuscador } = req.usuario;
+    const operador = req.usuario;
     const { id: idBuscada } = req.query;
 
     const whereCondition = {};
 
-    if (!["admin", "superadmin"].includes(rolBuscador)) {
-      whereCondition.id = idBuscador;
-    } else {
+    // El superadmin tiene acceso a todo
+    if (operador.rol === "superadmin") {
+      if (idBuscada) whereCondition.id = idBuscada;
+
+      // El admin tiene acceso solo a su centro_id
+    } else if (operador.rol === "admin") {
+      whereCondition.centro_id = operador.centro_id;
+
       if (idBuscada) {
         whereCondition.id = idBuscada;
       }
+
+      // User solo se puede ver a sí mismo
+    } else {
+      whereCondition.id = operador.id;
     }
     const usuarios = await Usuario.findAll({
       where: whereCondition,

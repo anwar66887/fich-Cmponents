@@ -5,7 +5,7 @@ const fichajeController = require("../controllers/fichaje.Controller");
 const registerUsuarioDto = require("../models/dto/register-Usuario.dto");
 const loginUsuarioDto = require("../models/dto/login-Usuario.dto");
 const createCentroDto = require("../models/dto/create-CentroTrabajo.dto");
-const { protect, isAdmin } = require("../middlewares/auth.middleware");
+const { protect, requireRole } = require("../middlewares/auth.middleware");
 const validateDto = require("../middlewares/validation.middleware");
 const apiKeyGuard = require("../middlewares/apiKey.middleware");
 const limiter = require("../middlewares/rateLimit.middleware");
@@ -19,12 +19,17 @@ router.use(apiKeyGuard);
 router.post(
   "/users/register",
   protect,
-  isAdmin,
+  requireRole("admin", "superadmin"),
   validateDto(registerUsuarioDto),
   userController.register,
 );
 router.get("/users", protect, userController.getUsers);
-router.delete("/users/:id", protect, isAdmin, userController.deleteUser);
+router.delete(
+  "/users/:id",
+  protect,
+  requireRole("admin", "superadmin"),
+  userController.deleteUser,
+);
 
 //--Autenticación--/
 router.post("/auth/login", validateDto(loginUsuarioDto), userController.login);
@@ -34,11 +39,16 @@ router.post("/auth/logout", userController.logout);
 router.post(
   "/centros",
   protect,
-  isAdmin,
+  requireRole("superadmin"),
   validateDto(createCentroDto),
   centroController.create,
 );
-router.get("/centros", protect, isAdmin, centroController.getAllCentros);
+router.get(
+  "/centros",
+  protect,
+  requireRole("admin", "superadmin"),
+  centroController.getAllCentros,
+);
 
 //--Fichajes--//
 router.post("/fichajes", protect, fichajeController.fichaje);
@@ -46,7 +56,7 @@ router.get("/fichajes/historial", protect, fichajeController.historialFichajes);
 router.get(
   "/fichajes/historial/:id",
   protect,
-  isAdmin,
+  requireRole("admin", "superadmin"),
   fichajeController.historialFichajesID,
 );
 

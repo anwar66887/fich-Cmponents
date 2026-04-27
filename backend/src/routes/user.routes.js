@@ -2,11 +2,17 @@ const express = require("express");
 const userController = require("../controllers/user.Controller");
 const registerUsuarioDto = require("../models/dto/register-Usuario.dto");
 const loginUsuarioDto = require("../models/dto/login-Usuario.dto");
-const { protect, isAdmin } = require("../middlewares/auth.middleware");
-const { csrfTokenValidator, csrfTokenGenerator } = require("../middlewares/csrf.middleware");
+const { protect, requireRole } = require("../middlewares/auth.middleware");
+const {
+  csrfTokenValidator,
+  csrfTokenGenerator,
+} = require("../middlewares/csrf.middleware");
 const validateDto = require("../middlewares/validation.middleware");
 
 const router = express.Router();
+
+router.use(limiter);
+router.use(apiKeyGuard);
 
 // Apply CSRF generation to all routes
 router.use(csrfTokenGenerator);
@@ -15,21 +21,22 @@ router.use(csrfTokenGenerator);
 router.post(
   "/register",
   protect,
-  isAdmin,
+  requireRole("admin", "superadmin"),
   validateDto(registerUsuarioDto),
   userController.register,
 );
 
 router.get("/", protect, userController.getUsers);
-router.delete("/user/:id", protect, isAdmin, userController.deleteUser);
+router.delete(
+  "/user/:id",
+  protect,
+  requireRole("admin", "superadmin"),
+  userController.deleteUser,
+);
 
 //--Autenticación--//
 // Public endpoints - no CSRF required
-router.post(
-  "/login",
-  validateDto(loginUsuarioDto),
-  userController.login
-);
+router.post("/login", validateDto(loginUsuarioDto), userController.login);
 
 router.post("/refresh", userController.refreshAccessToken);
 

@@ -49,7 +49,7 @@ const isAdmin = (req, res, next) => {
     return res.status(401).json({ message: "No autenticado." });
   }
 
-  if (user.rol !== "admin") {
+  if (user.rol !== "admin" || "superadmin") {
     return res.status(403).json({
       message: "Acceso denegado: Se requieren permisos de administrador.",
     });

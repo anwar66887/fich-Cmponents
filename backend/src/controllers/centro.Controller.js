@@ -41,10 +41,21 @@ const create = async (req, res) => {
 const getAllCentros = async (req, res) => {
   try {
     const { id } = req.query;
+    const operador = req.usuario;
 
     const whereCondition = {};
-    if (id) {
-      whereCondition.id = id;
+
+    if (operador.rol !== "superadmin") {
+      if (id && id != operador.centro_id) {
+        return res.status(403).json({
+          message: "Acceso denegado: No tienes permiso para ver otros centros.",
+        });
+      }
+      whereCondition.id = operador.centro_id;
+    } else {
+      if (id) {
+        whereCondition.id = id;
+      }
     }
 
     const centros = await CentroTrabajo.findAll({
@@ -62,7 +73,7 @@ const getAllCentros = async (req, res) => {
       data: centros,
     });
   } catch (error) {
-    console.error("Error al obtener centros de trabajo.");
+    console.error("Error al obtener centros de trabajo: ", error);
     return res.status(500).json({
       message: "Error al obtener la lista de centros.",
       error: error.message,
