@@ -1,4 +1,4 @@
-const { sequelize } = require("../models/index");
+const { sequelize, Usuario } = require("../models/index");
 
 const cleanDatabase = async () => {
   try {

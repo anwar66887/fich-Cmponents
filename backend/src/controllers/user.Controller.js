@@ -1,7 +1,17 @@
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 
-const cookieOptions = require("../utils/cookieHelper");
+const { generateTokens } = require("../utils/tokenManager");
+const {
+  accessCookieOptions,
+  refreshCookieOptions,
+} = require("../utils/cookieHelper");
+const {
+  storeRefreshToken,
+  revokeRefreshToken,
+  revokeAllUserTokens,
+  verifyRefreshToken,
+} = require("../utils/tokenStore");
 const { Usuario } = require("../models/index");
 
 const register = async (req, res) => {
@@ -10,31 +20,27 @@ const register = async (req, res) => {
 
     // Verificación de existencia del usuario
     const existingUsuario = await Usuario.findOne({ where: { email: email } });
-    if (existingUsuario) {
+    if (existingUsuario)
       return res
         .status(400)
         .json({ message: "Este email ya está registrado." });
-    }
 
     // Creación del nuevo usuario
     const newUsuario = await Usuario.create(req.body);
-    await newUsuario.save();
 
-    // JWT con id + rol
-    const token = jwt.sign(
-      { id: newUsuario.id, rol: newUsuario.rol },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: "24h",
-      }
-    );
+    //Genera ambos tokens (short-lived y long-lived)
+    const { accessToken, refreshToken } = generateTokens(newUsuario);
+
+    storeRefreshToken(newUsuario.id, refreshToken, 7 * 24 * 60 * 60 * 1000);
 
     // Se genera una cookie de la sesión y un JWT
-    res.cookie("session_token", token, cookieOptions);
+    res.cookie("session_token", accessToken, accessCookieOptions);
+
+    res.cookie("refresh_token", refreshToken, refreshCookieOptions);
 
     res.status(201).json({
-      token,
       message: "Registro exitoso.",
+      accessToken: accessToken,
       usuario: {
         id: newUsuario.id,
         nombre: newUsuario.nombre,
@@ -54,31 +60,29 @@ const login = async (req, res) => {
 
     // Busca el usuario en la bd
     const usuario = await Usuario.findOne({ where: { email: email } });
-    if (!usuario) {
+    if (!usuario)
       return res.status(401).json({ message: "Credenciales inválidas." });
-    }
 
-    // Encripta la contraseña y la compara con la de la bd
+    // Compara la contraseña encriptada con la de la bd
     const isMatch = await bcrypt.compare(password, usuario.password);
     if (!isMatch) {
       return res.status(401).json({ message: "Credenciales inválidas." });
     }
 
-    // JWT con id + rol
-    const token = jwt.sign(
-      { id: usuario.id, rol: usuario.rol },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: "24h",
-      }
-    );
+    //Genera ambos tokens (short-lived y long-lived)
+    const { accessToken, refreshToken } = generateTokens(usuario);
 
-    // Se genera una cookie de la sesión y un JWT
-    res.cookie("session_token", token, cookieOptions);
+    // Almacena el refresh token
+    storeRefreshToken(usuario.id, refreshToken, 7 * 24 * 60 * 60 * 1000);
+
+    // Set access token cookie
+    res.cookie("session_token", accessToken, accessCookieOptions);
+
+    res.cookie("refresh_token", refreshToken, refreshCookieOptions);
 
     res.status(200).json({
-      token,
       message: "Sesión iniciada.",
+      accessToken: accessToken,
       usuario: {
         id: usuario.id,
         nombre: usuario.nombre,
@@ -87,29 +91,95 @@ const login = async (req, res) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ error: "Error interno del servidor." });
+    console.error(err);
+    res.status(500).json({ error: "Error al iniciar sesión." });
   }
 };
 
 const logout = async (req, res) => {
-  res.clearCookie("session_token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-  });
+  try {
+    // Get refresh token from cookies
+    const refreshToken = req.cookies?.refresh_token;
 
-  return res.status(200).json({ message: "Sesión cerrada." });
+    // Revoke refresh token if exists
+    if (refreshToken) {
+      revokeRefreshToken(refreshToken);
+    }
+
+    // Clear both cookies
+    res.clearCookie("session_token", accessCookieOptions);
+    res.clearCookie("refresh_token", refreshCookieOptions);
+
+    return res.status(200).json({ message: "Sesión cerrada." });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Error al cerrar sesión." });
+  }
+};
+
+const refreshAccessToken = async (req, res) => {
+  try {
+    const refreshToken = req.cookies?.refresh_token;
+
+    if (!refreshToken) {
+      return res
+        .status(401)
+        .json({ message: "Token de refresco no encontrado." });
+    }
+
+    // Verify refresh token
+    try {
+      jwt.verify(refreshToken, process.env.JWT_SECRET + "_refresh");
+    } catch (error) {
+      return res
+        .status(401)
+        .json({ message: "Token de refresco inválido o expirado." });
+    }
+
+    // Check if token is stored
+    const tokenData = verifyRefreshToken(refreshToken);
+    if (!tokenData) {
+      return res.status(401).json({ message: "Token de refresco revocado." });
+    }
+
+    // Get user data
+    const usuario = await Usuario.findByPk(tokenData.userId);
+    if (!usuario) {
+      return res.status(404).json({ message: "Usuario no encontrado." });
+    }
+
+    // Generate new access token
+    const newAccessToken = jwt.sign(
+      { id: usuario.id, rol: usuario.rol },
+      process.env.JWT_SECRET,
+      { expiresIn: "15m" },
+    );
+
+    // Set new access token cookie
+    res.cookie("session_token", newAccessToken, accessCookieOptions);
+
+    res.status(200).json({
+      message: "Token renovado.",
+      accessToken: newAccessToken,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Error al renovar el token." });
+  }
 };
 
 const deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
+    const user = req.usuario;
 
-    // Verifica que el usuario invocando sea el mismo que va a ser borrado
-    if (req.usuario.rol !== "admin" && req.usuario.id !== id) {
-    return res.status(403).json({
-    message: "No tienes permiso para borrar este usuario."
-    });
+    const isOwner = user.id === id;
+    const isAdmin = user.rol === "admin";
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({
+        message: "Acceso denegado: No tienes permiso para borrar este usuario.",
+      });
     }
 
     const usuarioEliminado = await Usuario.destroy({
@@ -120,11 +190,10 @@ const deleteUser = async (req, res) => {
       return res.status(404).json({ message: "Usuario no encontrado." });
     }
 
-    res.clearCookie("session_token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-    });
+    if (isOwner) {
+      res.clearCookie("session_token", accessCookieOptions);
+      res.clearCookie("refresh_token", refreshCookieOptions);
+    }
 
     return res.status(200).json({ message: "Usuario eliminado." });
   } catch (err) {
@@ -132,22 +201,29 @@ const deleteUser = async (req, res) => {
   }
 };
 
-const getAllUsers = async (req, res) => {
+const getUsers = async (req, res) => {
   try {
-    const { id } = req.query;
+    const { id: idBuscador, rol: rolBuscador } = req.usuario;
+    const { id: idBuscada } = req.query;
 
     const whereCondition = {};
-    if (id) {
-      whereCondition.id = id;
-    }
 
+    if (!["admin", "superadmin"].includes(rolBuscador)) {
+      whereCondition.id = idBuscador;
+    } else {
+      if (idBuscada) {
+        whereCondition.id = idBuscada;
+      }
+    }
     const usuarios = await Usuario.findAll({
       where: whereCondition,
       attributes: { exclude: ["password"] },
     });
 
-    if (id && usuarios.length === 0) {
-      return res.status(404).json({ message: "Usuario no encontrado." });
+    if (idBuscada && usuarios.length === 0) {
+      return res
+        .status(404)
+        .json({ message: "Usuario no encontrado o sin permiso." });
     }
 
     return res.status(200).json(usuarios);
@@ -160,4 +236,11 @@ const getAllUsers = async (req, res) => {
   }
 };
 
-module.exports = { register, login, logout, deleteUser, getAllUsers };
+module.exports = {
+  register,
+  login,
+  logout,
+  refreshAccessToken,
+  deleteUser,
+  getUsers,
+};
