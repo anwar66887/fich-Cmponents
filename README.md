@@ -28,7 +28,7 @@ El backend y la base de datos PostgreSQL corren dentro de contenedores para evit
 ```sh
 cd frontend
 npm install
-npx expo start
+npx run web
 ```
 
 ## Usa android studio para el front
