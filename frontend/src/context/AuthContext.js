@@ -1,7 +1,7 @@
 // Importamos React y hooks necesarios
 import React, { createContext, useState, useEffect } from 'react';
 
-// (Opcional pero MUY recomendable para proyecto real)
+// Almacenamiento local para persistir sesión
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Creamos el contexto de autenticación
@@ -9,7 +9,6 @@ export const AuthContext = createContext();
 
 // Componente proveedor que envuelve la app
 export function AuthProvider({ children }) {
-
   // Estado del usuario logueado
   const [user, setUser] = useState(null);
 
@@ -19,7 +18,7 @@ export function AuthProvider({ children }) {
   // Estado para saber si estamos cargando datos iniciales
   const [loading, setLoading] = useState(true);
 
-  // 🔥 Cargar sesión guardada al iniciar la app
+  // Cargar sesión guardada al iniciar la app
   useEffect(() => {
     const loadStoredSession = async () => {
       try {
@@ -46,10 +45,8 @@ export function AuthProvider({ children }) {
       setUser(userData);
       setToken(tokenData);
 
-      // Guardamos en almacenamiento local
       await AsyncStorage.setItem('user', JSON.stringify(userData));
       await AsyncStorage.setItem('token', tokenData);
-
     } catch (error) {
       console.log('Error guardando sesión:', error);
     }
@@ -61,17 +58,24 @@ export function AuthProvider({ children }) {
       setUser(null);
       setToken(null);
 
-      // Eliminamos del almacenamiento
       await AsyncStorage.removeItem('user');
       await AsyncStorage.removeItem('token');
-
     } catch (error) {
       console.log('Error al cerrar sesión:', error);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        token,
+        rol: user?.rol || null,
+        login,
+        logout,
+        loading,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
