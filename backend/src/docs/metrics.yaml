@@ -1,0 +1,106 @@
+/metrics/centros:
+  get:
+    summary: Obtiene métricas de centros de trabajo.
+    description: Devuelve las métricas de usuarios totales, promedio de horas semanales y fichajes sin cerrar. Superadmin puede filtrar por centro, y admin solo verá los datos del centro/s que tiene asignado/s.
+    tags:
+      - Métricas
+      - Admin
+      - Centros de Trabajo
+    security:
+      - cookieAuth: []
+    parameters:
+      - in: query
+        name: centro_id
+        schema:
+          type: string
+          format: uuid
+        description: ID del centro
+    responses:
+      200:
+        description: Métricas obtenidas correctamente.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $red: "#component/schemas/CentroMetricas"
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
+      404:
+        description: "No se encontraron centros o no tienes permisos."
+      500:
+        description: "Error al procesar las métricas de los centros."
+
+/metrics/users:
+  get:
+    summary: Obtiene métricas de centros de usuario.
+    description: Devuelve las métricas de jornadas laborales completadas, promedio de horas semanales y ausencias en el último año. Superadmin puede filtrar por centro, y admin solo verá los datos del centro/s que tiene asignado/s.
+    tags:
+      - Métricas
+      - Admin
+      - Usuarios
+    security:
+      - cookieAuth: []
+    parameters:
+      - in: query
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        description: ID del usuario específico.
+      - in: query
+        name: centro_id
+        schema:
+          type: string
+          format: uuid
+        description: ID del centro (solo superadmin)
+    responses:
+      200:
+        description: Métricas obtenidas correctamente.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $red: "#component/schemas/UserMetricas"
+      403:
+        description: "Acceso denegado: Se requieren permisos de administrador."
+      404:
+        description: "No se encontraron usuarios o no tienes permisos."
+      500:
+        description: "Error al procesar las métricas de los usuarios."
+
+components:
+  schemas:
+    CentroMetricas:
+      type: object
+      properties:
+        centro_id:
+          type: string
+          format: uuid
+        nombre_centro:
+          type: string
+        total_usuarios:
+          type: integer
+        promedio_horas_semanales:
+          type: number
+        fichajes_sin_cierre_hot:
+          type: integer
+    UserMetricas:
+      type: object
+      properties:
+        usuario_id:
+          type: string
+          format: uuid
+        nombre_usuario:
+          type: string
+        jornadas_completadas:
+          type: integer
+        promedio_horas_semanales:
+          type: number
+        ausencias_ultimo_año:
+          type: integer
+
+security:
+  - basicAuth: []
+  - apiKeyAuth: []

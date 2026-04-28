@@ -2,6 +2,7 @@ const express = require("express");
 const centroController = require("../controllers/centro.Controller");
 const userController = require("../controllers/user.Controller");
 const fichajeController = require("../controllers/fichaje.Controller");
+const metricController = require("../controllers/metric.controller");
 const registerUsuarioDto = require("../models/dto/register-Usuario.dto");
 const loginUsuarioDto = require("../models/dto/login-Usuario.dto");
 const createCentroDto = require("../models/dto/create-CentroTrabajo.dto");
@@ -60,4 +61,18 @@ router.get(
   fichajeController.historialFichajesID,
 );
 
+//--Métricas--//
+router.get;
+router.get(
+  "/metrics/centros",
+  protect,
+  requireRole("admin", "superadmin"),
+  metricController.centrosMetrics,
+);
+router.get(
+  "/metrics/users",
+  protect,
+  requireRole("admin", "superadmin"),
+  metricController.usersMetrics,
+);
 module.exports = router;

@@ -227,3 +227,7 @@ components:
       type: http
       scheme: basic
       description: Autentica con email y contraseña.
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

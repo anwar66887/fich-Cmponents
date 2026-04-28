@@ -1,5 +1,5 @@
-import { Sequelize } from "sequelize";
-const { CentroTrabajo } = require("../models/CentroTrabajo");
+const { Sequelize } = require("sequelize");
+const { CentroTrabajo, Usuario } = require("../models/index");
 
 const centrosMetrics = async (req, res) => {
   try {
@@ -23,7 +23,7 @@ const centrosMetrics = async (req, res) => {
           Sequelize.literal(`(
           SELECT COUNT(*)
           FROM Usuarios AS u
-          WHERE u.centro_id = "CentroTrabajo".id
+          WHERE u.centro_id = "centros_trabajo".id
         )`),
           "total_usuarios",
         ],
@@ -35,9 +35,9 @@ const centrosMetrics = async (req, res) => {
           )
           FROM Fichajes AS f
           INNER JOIN Usuarios AS u ON f.usuario_id = u.id
-          WHERE u.centro_id = "CentroTrabajo".id
-            AND f.fecha_hora_salida US NOT NULL
-            AND f.fecha_hora_entrada >= (NOW(), INTERVAL '7 days'
+          WHERE u.centro_id = "centros_trabajo".id
+            AND f.fecha_hora_salida IS NOT NULL
+            AND f.fecha_hora_entrada >= (NOW() - INTERVAL '7 days'
           )`),
           "promedio_horas_semanales",
         ],
@@ -46,9 +46,9 @@ const centrosMetrics = async (req, res) => {
           SELECT COUNT(*)
           FROM Fichajes AS f
           INNER JOIN Usuarios AS u ON f.usuario_id = u.id
-          WHERE u.centro_id = "CentroTrabajo".id
+          WHERE u.centro_id = "centros_trabajo".id
             AND f.fecha_hora_entrada >= CURRENT_DATE
-            AND f.fecha_hora_entrada >= CURRENT_DATE + INTERVAL '1 day'
+            AND f.fecha_hora_entrada < CURRENT_DATE + INTERVAL '1 day'
         )`),
           "fichajes_sin_cierre_hoy",
         ],
@@ -63,11 +63,11 @@ const centrosMetrics = async (req, res) => {
     }
 
     const data = metricas.map((m) => ({
-      id: m.id,
-      nombre: m.nombre,
+      centro_id: m.id,
+      nombre_centro: m.nombre,
       total_usuarios: parseInt(m.getDataValue("total_usuarios") || 0),
       promedio_horas_semanales: parseFloat(
-        m.getDataValue("promedio_horas_semanal"),
+        m.getDataValue("promedio_horas_semanales"),
       ),
       fichajes_sin_cierre_hoy: parseInt(
         m.getDataValue("fichajes_sin_cierre_hoy"),
@@ -79,7 +79,7 @@ const centrosMetrics = async (req, res) => {
       data: data,
     });
   } catch (error) {
-    console.error("Error al obtener métricas:", error);
+    console.error("Error al obtener métricas de centro:", error);
     return res.status(500).json({
       message: "Error al procesar las métricas de los centros.",
       error: error.message,
@@ -89,7 +89,96 @@ const centrosMetrics = async (req, res) => {
 
 const usersMetrics = async (req, res) => {
   try {
-  } catch {}
+    const operador = req.usuario;
+    const { user_id, centro_id: idBuscada } = req.query;
+
+    const whereCondition = {};
+
+    if (operador.rol === "superadmin") {
+      if (idBuscada) whereCondition.centro_id = idBuscada;
+    } else {
+      whereCondition.centro_id = operador.centro_id;
+    }
+    if (user_id) {
+      whereCondition.id = user_id;
+    }
+
+    const metricas = await Usuario.findAll({
+      where: whereCondition,
+      attributes: [
+        "id",
+        "nombre",
+        [
+          Sequelize.literal(`(
+            SELECT COUNT(*)
+            FROM fichajes AS f
+            WHERE f.usuario_id = "usuarios".id
+              AND f.fecha_hora_salida IS NOT NULL
+          )`),
+          "jornadas_completadas",
+        ],
+        [
+          Sequelize.literal(`(
+            SELECT COUNT(dias)::integer
+            FROM generate_series(
+              GREATEST(CURRENT_DATE - INTERVAL '1 year', "usuarios"."createdAt")::date,
+              (CURRENT_DATE - INTERVAL '1 day')::date,
+              INTERVAL '1 day'
+            ) AS dias
+            WHERE EXTRACT(ISODOW FROM dias) < 6
+              AND NOT EXISTS (
+                SELECT 1 FROM fichajes AS f
+                WHERE f.usuario_id = "usuarios".id
+                AND f.fecha_hora_entrada::date = dias::date
+              )
+          )`),
+          "ausencias_ultimo_año",
+        ],
+        [
+          Sequelize.literal(`(
+          SELECT ROUND(AVG(
+            EXTRACT(
+              EPOCH FROM (f.fecha_hora_salida - f.fecha_hora_entrada)) / 3600)::numeric, 2
+          )
+          FROM Fichajes AS f
+          WHERE f.usuario_id = "usuarios".id
+            AND f.fecha_hora_salida IS NOT NULL
+            AND f.fecha_hora_entrada >= (NOW() - INTERVAL '7 days'
+          )`),
+          "promedio_horas_semanales",
+        ],
+      ],
+    });
+
+    if (metricas.length === 0) {
+      return res.status(404).json({
+        message: "No se encontraron usuarios o no tienes permisos.",
+      });
+    }
+
+    const data = metricas.map((m) => ({
+      usuario_id: m.id,
+      nombre_usuario: m.nombre,
+      jornadas_completadas: parseInt(
+        m.getDataValue("jornadas_completadas") || 0,
+      ),
+      promedio_horas_semanales: parseFloat(
+        m.getDataValue("promedio_horas_semanales"),
+      ),
+      ausencias_ultimo_año: parseInt(m.getDataValue("ausencias_ultimo_año")),
+    }));
+
+    return res.status(200).json({
+      message: "Métricas obtenidas correctamente.",
+      data: data,
+    });
+  } catch (error) {
+    console.error("Error al obtener las métricas de usuario: ", error);
+    res.status(500).json({
+      message: "Error al procesar las métricas de los usuarios.",
+      error: error.message,
+    });
+  }
 };
 
 module.exports = { centrosMetrics, usersMetrics };

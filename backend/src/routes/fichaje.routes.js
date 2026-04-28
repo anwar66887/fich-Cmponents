@@ -5,11 +5,13 @@ const {
   csrfTokenValidator,
   csrfTokenGenerator,
 } = require("../middlewares/csrf.middleware");
+const apiKeyGuard = require("../middlewares/apiKey.middleware");
+const limiter = require("../middlewares/rateLimit.middleware");
 
 const router = express.Router();
 
 router.use(limiter);
-router.use(apiKeyGuard);
+// router.use(apiKeyGuard);
 
 //--Fichajes--//
 router.post("/", protect, fichajeController.fichaje);

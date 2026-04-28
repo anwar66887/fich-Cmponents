@@ -8,11 +8,13 @@ const {
   csrfTokenGenerator,
 } = require("../middlewares/csrf.middleware");
 const validateDto = require("../middlewares/validation.middleware");
+const apiKeyGuard = require("../middlewares/apiKey.middleware");
+const limiter = require("../middlewares/rateLimit.middleware");
 
 const router = express.Router();
 
 router.use(limiter);
-router.use(apiKeyGuard);
+// router.use(apiKeyGuard);
 
 // Apply CSRF generation to all routes
 router.use(csrfTokenGenerator);

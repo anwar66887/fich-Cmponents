@@ -7,15 +7,17 @@ const {
   csrfTokenGenerator,
 } = require("../middlewares/csrf.middleware");
 const validateDto = require("../middlewares/validation.middleware");
+const apiKeyGuard = require("../middlewares/apiKey.middleware");
+const limiter = require("../middlewares/rateLimit.middleware");
 
 const router = express.Router();
 
 router.use(limiter);
-router.use(apiKeyGuard);
+// router.use(apiKeyGuard);
 
 console.log("🕵️ DEBUG CENTROS:", {
   protect: typeof protect,
-  isAdmin: typeof isAdmin,
+  requireRole: typeof requireRole,
   validateDto: typeof validateDto,
   createController: typeof centroController.create,
 });

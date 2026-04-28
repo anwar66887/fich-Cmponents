@@ -102,4 +102,5 @@ components:
           type: number
 
 security:
-  - basicAuth []
+  - basicAuth: []
+  - apiKeyAuth: []
