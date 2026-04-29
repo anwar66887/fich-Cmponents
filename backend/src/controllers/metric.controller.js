@@ -1,5 +1,10 @@
-const { Sequelize } = require("sequelize");
-const { CentroTrabajo, Usuario } = require("../models/index");
+const { Sequelize, Model } = require("sequelize");
+const {
+  CentroTrabajo,
+  Usuario,
+  Fichaje,
+  sequelize,
+} = require("../models/index");
 
 const centrosMetrics = async (req, res) => {
   try {
@@ -23,7 +28,7 @@ const centrosMetrics = async (req, res) => {
           Sequelize.literal(`(
           SELECT COUNT(*)
           FROM Usuarios AS u
-          WHERE u.centro_id = "centros_trabajo".id
+          WHERE u.centro_id = "CentroTrabajo".id
         )`),
           "total_usuarios",
         ],
@@ -35,9 +40,9 @@ const centrosMetrics = async (req, res) => {
           )
           FROM Fichajes AS f
           INNER JOIN Usuarios AS u ON f.usuario_id = u.id
-          WHERE u.centro_id = "centros_trabajo".id
+          WHERE u.centro_id = "CentroTrabajo".id
             AND f.fecha_hora_salida IS NOT NULL
-            AND f.fecha_hora_entrada >= (NOW() - INTERVAL '7 days'
+            AND f.fecha_hora_entrada >= NOW() - INTERVAL '7 days'
           )`),
           "promedio_horas_semanales",
         ],
@@ -46,7 +51,7 @@ const centrosMetrics = async (req, res) => {
           SELECT COUNT(*)
           FROM Fichajes AS f
           INNER JOIN Usuarios AS u ON f.usuario_id = u.id
-          WHERE u.centro_id = "centros_trabajo".id
+          WHERE u.centro_id = "CentroTrabajo".id
             AND f.fecha_hora_entrada >= CURRENT_DATE
             AND f.fecha_hora_entrada < CURRENT_DATE + INTERVAL '1 day'
         )`),
@@ -112,7 +117,7 @@ const usersMetrics = async (req, res) => {
           Sequelize.literal(`(
             SELECT COUNT(*)
             FROM fichajes AS f
-            WHERE f.usuario_id = "usuarios".id
+            WHERE f.usuario_id = "Usuario".id
               AND f.fecha_hora_salida IS NOT NULL
           )`),
           "jornadas_completadas",
@@ -121,14 +126,14 @@ const usersMetrics = async (req, res) => {
           Sequelize.literal(`(
             SELECT COUNT(dias)::integer
             FROM generate_series(
-              GREATEST(CURRENT_DATE - INTERVAL '1 year', "usuarios"."createdAt")::date,
+              GREATEST(CURRENT_DATE - INTERVAL '1 year', "Usuario"."createdAt")::date,
               (CURRENT_DATE - INTERVAL '1 day')::date,
               INTERVAL '1 day'
             ) AS dias
             WHERE EXTRACT(ISODOW FROM dias) < 6
               AND NOT EXISTS (
                 SELECT 1 FROM fichajes AS f
-                WHERE f.usuario_id = "usuarios".id
+                WHERE f.usuario_id = "Usuario".id
                 AND f.fecha_hora_entrada::date = dias::date
               )
           )`),
@@ -141,12 +146,18 @@ const usersMetrics = async (req, res) => {
               EPOCH FROM (f.fecha_hora_salida - f.fecha_hora_entrada)) / 3600)::numeric, 2
           )
           FROM Fichajes AS f
-          WHERE f.usuario_id = "usuarios".id
+          WHERE f.usuario_id = "Usuario".id
             AND f.fecha_hora_salida IS NOT NULL
-            AND f.fecha_hora_entrada >= (NOW() - INTERVAL '7 days'
+            AND f.fecha_hora_entrada >= (NOW() - INTERVAL '7 days')
           )`),
           "promedio_horas_semanales",
         ],
+      ],
+      include: [
+        {
+          model: CentroTrabajo,
+          attributes: ["nombre"],
+        },
       ],
     });
 
