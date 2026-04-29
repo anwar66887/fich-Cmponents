@@ -123,7 +123,9 @@ const seedDatabase = async () => {
 
     console.log("\n✅ Base de datos poblada exitosamente:\n");
     console.log("Usuarios creados:");
-    console.log("  - juan.garcia@example.com (Admin) - Password: Password123.");
+    console.log(
+      "  - juan.garcia@example.com (Superadmin) - Password: Password123.",
+    );
     console.log("  - maria.lopez@example.com - Password: Password123.");
     console.log("  - carlos.rodriguez@example.com - Password: Password123.");
     console.log("  - ana.martinez@example.com - Password: Password123.");

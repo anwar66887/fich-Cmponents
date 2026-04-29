@@ -33,10 +33,10 @@ describe("Suite de Pruebas de Integración para Centros.", () => {
     adminCookie = await authCookie(
       app,
       {
-        email: "admin@test.com",
+        email: "superadmin@test.com",
         password: "Password123.",
       },
-      "admin",
+      "superadmin",
     );
     userCookie = await authCookie(
       app,
@@ -85,7 +85,7 @@ describe("Suite de Pruebas de Integración para Centros.", () => {
         .send(nuevoCentro);
       expect(resultado.status).toBe(403);
       expect(resultado.body.message).toBe(
-        "Acceso denegado: Se requieren permisos de nivel admin o superadmin.",
+        "Acceso denegado: Se requieren permisos de nivel superadmin.",
       );
     });
   });

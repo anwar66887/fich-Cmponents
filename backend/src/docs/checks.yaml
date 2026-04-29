@@ -106,4 +106,5 @@ components:
           description: Calculado dinámicamente (salida - entrada).
 
 security:
-  - basicAuth []
+  - basicAuth: []
+  - apiKeyAuth: []
