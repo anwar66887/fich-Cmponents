@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const { Usuario } = require("../models/index");
 
-const protect = (req, res, next) => {
+const protect = async (req, res, next) => {
   let token = req.headers.authorization?.startsWith("Bearer ")
     ? req.headers.authorization.substring(7)
     : req.cookies?.session_token;
@@ -16,7 +16,12 @@ const protect = (req, res, next) => {
       return res.status(500).json({ message: "Error interno del servidor." });
     }
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.usuario = decoded;
+    const usuario = await Usuario.findByPk(decoded.id);
+
+    if (!usuario)
+      return res.status(401).json({ message: "Usuario no existe." });
+
+    req.usuario = usuario;
     return next();
   } catch (error) {
     console.error("Error JWT:", error.message);

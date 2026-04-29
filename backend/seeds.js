@@ -68,7 +68,7 @@ const seedDatabase = async () => {
           email: "juan.garcia@example.com",
           nif_nie: "12345678A",
           password: "Password123.",
-          rol: "superadmin",
+          rol: "admin",
           centro_id: centros[0]?.id,
         },
         {

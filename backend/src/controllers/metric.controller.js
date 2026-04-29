@@ -16,7 +16,14 @@ const centrosMetrics = async (req, res) => {
     if (operador.rol === "superadmin") {
       if (idBuscada) whereCondition.id = idBuscada;
     } else {
-      whereCondition.centro_id = operador.centro_id;
+      const centroAdmin = operador.centro_id;
+
+      if (!centroAdmin) {
+        return res.status(403).json({
+          message: "Tu admin no tiene un centro de trabajo asignado.",
+        });
+      }
+      whereCondition.id = centroAdmin;
     }
 
     const metricas = await CentroTrabajo.findAll({

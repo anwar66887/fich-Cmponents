@@ -12,7 +12,7 @@ const {
   revokeAllUserTokens,
   verifyRefreshToken,
 } = require("../utils/tokenStore");
-const { Usuario } = require("../models/index");
+const { Usuario, CentroTrabajo } = require("../models/index");
 
 const register = async (req, res) => {
   try {
