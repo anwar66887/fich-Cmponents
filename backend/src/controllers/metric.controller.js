@@ -120,6 +120,7 @@ const usersMetrics = async (req, res) => {
       attributes: [
         "id",
         "nombre",
+        "centro_id",
         [
           Sequelize.literal(`(
             SELECT COUNT(*)
@@ -177,6 +178,7 @@ const usersMetrics = async (req, res) => {
     const data = metricas.map((m) => ({
       usuario_id: m.id,
       nombre_usuario: m.nombre,
+      centro_id: m.centro_id,
       jornadas_completadas: parseInt(
         m.getDataValue("jornadas_completadas") || 0,
       ),
