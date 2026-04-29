@@ -34,27 +34,25 @@ const register = async (req, res) => {
       // El admin está restringido
       finalRol = "user"; // Siempre crea usuarios nivel 'user'
       finalCentroId = operador.centro_id; // Forzamos el centro del propio admin
-
-      // Creación del nuevo usuario
-      const newUsuario = await Usuario.create({
-        ...req.body,
-        rol: finalRol,
-        centro_id: finalCentroId,
-      });
-
-      // No se generan los tokens ni cookies de sesión
-
-      res.status(201).json({
-        message: "Registro exitoso.",
-        accessToken: accessToken,
-        usuario: {
-          id: newUsuario.id,
-          nombre: newUsuario.nombre,
-          email: newUsuario.email,
-          rol: newUsuario.rol,
-        },
-      });
     }
+    // Creación del nuevo usuario
+    const newUsuario = await Usuario.create({
+      ...req.body,
+      rol: finalRol,
+      centro_id: finalCentroId,
+    });
+
+    // No se generan los tokens ni cookies de sesión
+
+    res.status(201).json({
+      message: "Registro exitoso.",
+      usuario: {
+        id: newUsuario.id,
+        nombre: newUsuario.nombre,
+        email: newUsuario.email,
+        rol: newUsuario.rol,
+      },
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Error al registrar el usuario." });
@@ -181,7 +179,7 @@ const deleteUser = async (req, res) => {
     const user = req.usuario;
 
     const isOwner = user.id === id;
-    const isAdmin = user.rol === "admin";
+    const isAdmin = user.rol === "superadmin";
 
     if (!isOwner && !isAdmin) {
       return res.status(403).json({

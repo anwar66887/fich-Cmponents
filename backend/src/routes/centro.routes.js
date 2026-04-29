@@ -15,12 +15,12 @@ const router = express.Router();
 router.use(limiter);
 // router.use(apiKeyGuard);
 
-console.log("🕵️ DEBUG CENTROS:", {
-  protect: typeof protect,
-  requireRole: typeof requireRole,
-  validateDto: typeof validateDto,
-  createController: typeof centroController.create,
-});
+// console.log("🕵️ DEBUG CENTROS:", {
+//   protect: typeof protect,
+//   requireRole: typeof requireRole,
+//   validateDto: typeof validateDto,
+//   createController: typeof centroController.create,
+// });
 //--Centros--//
 router.post(
   "/",
