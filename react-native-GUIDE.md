@@ -5,11 +5,13 @@
 ## 📺 Paso 0: Prerrequisito Obligatorio
 
 Antes de escribir una sola línea de código, **es obligatorio** que veáis este video para entender los fundamentos de cómo funciona React Native bajo el capó:
+
 👉 **[Ver Video Introductorio de React Native](https://www.youtube.com/watch?v=XCifkDC0yXA)**
 
-👉 **[Documentación NativeWind](nativewind.dev)
+👉 **[Documentación NativeWind](nativewind.dev)**
 
-👉 **[Documentación GlueStack](gluestack.io)
+👉 **[Documentación GlueStack](gluestack.io)**
+
 ---
 
 ## 🎨 Parte 1: Cómo extraer diseños de Figma (Versión Gratuita)
