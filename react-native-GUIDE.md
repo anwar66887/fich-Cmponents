@@ -8,9 +8,9 @@ Antes de escribir una sola línea de código, **es obligatorio** que veáis este
 
 👉 **[Ver Video Introductorio de React Native](https://www.youtube.com/watch?v=XCifkDC0yXA)**
 
-👉 **[Documentación NativeWind](nativewind.dev)**
+👉 **[Documentación NativeWind](https://www.youtube.com/watch?v=RnLBIahi86U)**
 
-👉 **[Documentación GlueStack](gluestack.io)**
+👉 **[Documentación GlueStack](https://gluestack.io/blogs/build-a-simple-ui-with-gluestack-ui-and-expo)**
 
 ---
 
