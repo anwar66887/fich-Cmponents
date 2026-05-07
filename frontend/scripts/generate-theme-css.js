@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const themePath = path.resolve('../constants/theme.ts');
+const themePath = path.resolve('./src/constants/theme.ts');
 const themeContent = fs.readFileSync(themePath, 'utf8');
 
 // ============================================

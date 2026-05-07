@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ============================================
+   TYPOGRAPHY VARIABLES (Modern Outdoor Premium)
+   ============================================ */
+:root {
+  /* Primary: Inter (Web/Android), SF Pro Display (iOS) */
+  --font-inter: 'Inter';
+  --font-sf-pro: 'SF Pro Display';
+  --font-roboto: 'Roboto';
+  
+  /* Monospace: JetBrains Mono, Berkeley Mono */
+  --font-jetbrains: 'JetBrains Mono';
+  --font-berkeley: 'Berkeley Mono';
+  
+  /* Typography weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+
+
+:root {
+  /* ============================================
+     OPENCODE OUTDOOR PREMIUM - LIGHT THEME
+     Generated from src/constants/theme.ts
+     ============================================ */
+
+  /* 1st - Emerald (Primary) */
+  --color-1st-50: 230 255 245;
+  --color-1st-100: 179 255 222;
+  --color-1st-200: 128 255 199;
+  --color-1st-300: 77 255 176;
+  --color-1st-400: 26 250 153;
+  --color-1st-500: 0 255 148;
+  --color-1st-600: 0 214 123;
+  --color-1st-700: 0 173 99;
+  --color-1st-800: 0 133 76;
+  --color-1st-900: 0 92 53;
+  --color-1st-950: 0 51 29;
+
+  /* 2nd - Amber (Secondary) */
+
+
+  /* 3rd - Violet (Tertiary) */
+
+
+  /* 4th - Brown (Earth) */
+
+
+  /* 5th - Stone (Neutral) */
+
+
+  /* Semantic Colors */
+  --color-success-50: 230 255 245;
+  --color-success-100: 179 255 222;
+  --color-success-200: 128 255 199;
+  --color-success-300: 77 255 176;
+  --color-success-400: 26 250 153;
+  --color-success-500: 0 255 148;
+  --color-success-600: 0 214 123;
+  --color-success-700: 0 173 99;
+  --color-success-800: 0 133 76;
+  --color-success-900: 0 92 53;
+  --color-success-950: 0 51 29;
+
+
+
+  /* Background System */
+
+
+
+
+
+  /* Typography */
+
+
+
+
+
+  /* Borders */
+
+
+
+
+  /* Shadows */
+
+}
+
+
+.dark {
+  /* ============================================
+     OPENCODE OUTDOOR PREMIUM - DARK THEME
+     Generated from src/constants/theme.ts
+     ============================================ */
+
+  /* 1st - Emerald (Vibrant for dark) */
+  --color-1st-50: 230 255 245;
+  --color-1st-100: 179 255 222;
+  --color-1st-200: 128 255 199;
+  --color-1st-300: 77 255 176;
+  --color-1st-400: 26 250 153;
+  --color-1st-500: 0 255 148;
+  --color-1st-600: 0 214 123;
+  --color-1st-700: 0 173 99;
+  --color-1st-800: 0 133 76;
+  --color-1st-900: 0 92 53;
+  --color-1st-950: 0 51 29;
+
+  /* 2nd - Amber (Vibrant) */
+
+
+  /* 3rd - Violet */
+
+
+  /* 4th - Brown */
+
+
+  /* 5th - Stone */
+
+
+  /* Semantic Colors */
+  --color-success-50: 230 255 245;
+  --color-success-100: 179 255 222;
+  --color-success-200: 128 255 199;
+  --color-success-300: 77 255 176;
+  --color-success-400: 26 250 153;
+  --color-success-500: 0 255 148;
+  --color-success-600: 0 214 123;
+  --color-success-700: 0 173 99;
+  --color-success-800: 0 133 76;
+  --color-success-900: 0 92 53;
+  --color-success-950: 0 51 29;
+
+
+
+  /* Background System - Gemini Neutrals */
+
+
+
+
+
+
+  /* Typography - Off-white, no pure white */
+
+
+
+
+
+  /* Borders */
+
+
+
+
+  /* Shadows */
+
+}
+
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+
+@layer utilities {
+  /* Background Utilities */
+  .bg-base {
+    background-color: rgb(var(--color-background-base) / 1);
+  }
+  .bg-surface {
+    background-color: rgb(var(--color-background-surface) / 1);
+  }
+  .bg-elevated {
+    background-color: rgb(var(--color-background-elevated) / 1);
+  }
+
+  /* Border Utilities */
+  .border-subtle {
+    border-color: rgb(var(--color-border-subtle) / 1);
+  }
+  .border-default {
+    border-color: rgb(var(--color-border-default) / 1);
+  }
+  .border-strong {
+    border-color: rgb(var(--color-border-strong) / 1);
+  }
+}
