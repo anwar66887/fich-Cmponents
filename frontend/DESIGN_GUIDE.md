@@ -12,6 +12,7 @@ Un estilo en este proyecto no se escribe directamente en el componente; viaja a 
 Aquí es donde definimos los colores reales usando códigos Hexadecimales. 
 * **Qué haces aquí:** Defines las paletas (`first`, `second`, `neutralsDark`, etc.).
 * **Por qué:** Centralizar los colores permite cambiarlos en toda la app en un solo lugar. Este archivo también contiene funciones para convertir estos colores a formato RGB (números separados por espacios) necesarios para Tailwind.
+
 ### Paso 1.5: El Robot Traductor (`generate-theme-css.js`) 🤖 (¡La magia automática!)
 ¿Recuerdas que los navegadores y Tailwind necesitan los colores en formato RGB (`0 255 148`) para poder calcular las transparencias? Convertir cada hexadecimal de `theme.ts` a mano sería un infierno.
 * **Qué es:** Es un script de Node.js que lee tu archivo `theme.ts`, extrae las variables, convierte los colores Hexadecimales a RGB, y **escribe y sobrescribe automáticamente el archivo `global.css`**.
