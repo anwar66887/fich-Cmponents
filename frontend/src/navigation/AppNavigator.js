@@ -8,12 +8,19 @@ import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import RegisterScreen from '../screens/RegisterScreen';
 import UsersScreen from '../screens/UsersScreen';
 import CreateUserScreen from '../screens/CreateUserScreen';
+import ComponentsShowcaseScreen from '../screens/components'
 
 const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
   return (
-    <Stack.Navigator initialRouteName="Login">
+    <Stack.Navigator initialRouteName="Components">
+      <Stack.Screen
+        name="Components"
+        component={ComponentsShowcaseScreen}
+        options={{ headerShown: false }}
+      />
+
       <Stack.Screen
         name="Login"
         component={LoginScreen}

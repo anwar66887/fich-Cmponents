@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import AppNavigator from '../navigation/AppNavigator';
 import { AuthProvider } from '../context/AuthContext';
 import { View, Text } from 'react-native';
+import '../../global.css';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
