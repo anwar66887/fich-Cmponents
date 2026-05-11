@@ -24,7 +24,7 @@ export function AppText({
     body: 'text-base font-normal',
     bodySM: 'text-sm font-normal',
     caption: 'text-xs font-medium',
-    button: 'text-base font-semibold', // Perfecto para tu botón de Figma
+    button: 'text-base font-semibold',
   };
 
   // 2. Mapeo de Tonos (Colores)
