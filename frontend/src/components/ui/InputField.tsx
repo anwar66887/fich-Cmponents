@@ -20,11 +20,14 @@ export function InputField({
   keyboardType = 'default',
 }: InputFieldProps) {
   return (
-    <View className="w-full mb-4">
-      <AppText variant="bodySM" tone="muted" className="mb-1">
+    <View className="w-full gap-1 mb-4">
+      
+      {/* Label */}
+      <AppText variant="bodySM" tone="muted">
         {label}
       </AppText>
 
+      {/* Input */}
       <TextInput
         value={value}
         onChangeText={onChangeText}

@@ -7,6 +7,9 @@ import { AppText } from '../components/ui/AppText';
 import { Ionicons } from '@expo/vector-icons';
 import { InputField } from '../components/ui/InputField'; // <-- IMPORTANTE
 import { SaveButton } from "../components/ui/SaveButton";
+import { UserDisplayRow } from "../components/ui/UserDisplayRow";
+import { UserSelectButton } from '../components/ui/UserSelectButton';
+
 
 
 export default function ComponentsShowcaseScreen() {
@@ -99,6 +102,57 @@ export default function ComponentsShowcaseScreen() {
         </View>
       </View>
 
+      {/* ========================================================
+          SECCIÓN: UserDisplayRow
+          ======================================================== */}
+      <View className="mb-12">
+        <View className="mb-4">
+          <AppText variant="titleMD" tone="default">
+            UserDisplayRow
+          </AppText>
+          <AppText variant="bodySM" tone="muted" className="mt-1">
+            Ubicación: src/components/ui/UserDisplayRow.tsx
+          </AppText>
+        </View>
+
+        <View className="p-4 bg-background-surface rounded-xl border border-border-default gap-y-4">
+
+          {/* Usuario de ejemplo */}
+          <View>
+            <AppText variant="bodySM" tone="muted" className="font-semibold mb-2 uppercase">
+              Ejemplo
+            </AppText>
+
+            <UserDisplayRow
+              name="Herland Antezana"
+              avatar="https://i.pravatar.cc/300"
+              onPress={() => { }}
+            />
+          </View>
+
+        </View>
+      </View>
+
+      {/*========================================================
+         SECCIÓN: UserSelectButton
+         ======================================================== */}
+      <View className="mb-12">
+        <View className="mb-4">
+          <AppText variant="titleMD" tone="default">
+            UserSelectButton
+          </AppText>
+          <AppText variant="bodySM" tone="muted" className="mt-1">
+            Ubicación: src/components/ui/UserSelectButton.tsx
+          </AppText>
+        </View>
+
+        <View className="p-4 bg-background-surface rounded-xl border border-border-default gap-y-4">
+          <UserSelectButton onPress={() => { }} />
+        </View>
+      </View>
+
+
+
 
 
 
@@ -124,7 +178,7 @@ export default function ComponentsShowcaseScreen() {
       </View>
 
       {/* ========================================================
-        SECCIÓN: InputField (AÑADIDO POR COPILOT)
+        SECCIÓN: InputField 
       ======================================================== */}
       <View className="mb-12">
         <View className="mb-4">
@@ -137,6 +191,20 @@ export default function ComponentsShowcaseScreen() {
         </View>
 
         <View className="p-6 bg-background-surface rounded-xl border border-border-default gap-y-6">
+
+          {/* Campo usuario */}
+          <View>
+            <AppText variant="bodySM" tone="muted" className="font-semibold mb-2 uppercase">
+              Nombre de usuario
+            </AppText>
+
+            <InputField
+              label="Nombre de usuario"
+              placeholder="Tu nombre de usuario"
+              value=""
+              onChangeText={() => { }}
+            />
+          </View>
 
           {/* Campo estándar */}
           <View>
@@ -185,6 +253,9 @@ export default function ComponentsShowcaseScreen() {
         </View>
       </View>
 
-    </ScrollView>
+
+
+
+    </ScrollView >
   );
 }
