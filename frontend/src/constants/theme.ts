@@ -1,37 +1,76 @@
 /**
- * dCaravaning Theme: "Obsidian & Electric Forest"
- * 
- * Estética: Automovilismo de alta gama (Tesla/Audi/Porsche).
- * Contraste: Alto, nítido y vivido.
- * 1st: Electric Emerald (#00FF94) - El verde "LED" de alto impacto.
- * 2nd: Safety Yellow/Amber (#FACC15) - Contraste de alta visibilidad.
- * Neutrals: Obsidian Glass - Negros profundos y neutros con bordes definidos.
- * 
- * Usage:
- *   import { colors, colorsDark, cssVars, cssVarsDark } from '@/constants/theme';
- *   import { Colors } from '@/constants/theme'; // RN backwards compatibility
+ * FichYa Theme
+ * Generado para NativeWind v4
  */
 
 import { Platform } from 'react-native';
 
 // ============================
-// COLOR SCALES (Vivid Edition)
+// COLOR SCALES
 // ============================
 
 /**
- * 1st Color: Electric Emerald (#00FF94)
- * Un verde más saturado que se siente "tecnológico" y vivido.
+ * 1st Color: Primary Orange (#E89851)
+ * Extraído directamente del botón de Figma.
  */
 export const first = {
-  50:  '#E6FFF5',
-  100: '#B3FFDE',
-  200: '#80FFC7',
-  300: '#4DFFB0',
-  400: '#1AFA99',
-  500: '#00FF94', // Electric Vibrant (Base Dark)
-  600: '#00D67B', // Base Light
-  700: '#00AD63',
-  800: '#00854C',
-  900: '#005C35',
-  950: '#00331D',
+  50:  '#FDF8F3',
+  100: '#FAEFE3',
+  200: '#F5DAC0',
+  300: '#EFBD95',
+  400: '#EBAB74',
+  500: '#E89851', // <-- Color exacto de Figma
+  600: '#D97A2E',
+  700: '#B65D20',
+  800: '#924A1D',
+  900: '#753E1A',
+  950: '#401F0B',
+};
+
+// Puedes rellenar el second, third, etc., según tus necesidades
+export const second = first; 
+export const error = { 500: '#EF4444' };
+
+// ============================
+// NEUTRALS & TYPOGRAPHY
+// ============================
+
+export const neutralsLight = {
+  background: {
+    base: '#FFFFFF',
+    surface: '#F8FAFC',
+    subtle: '#F1F5F9',
+    elevated: '#FFFFFF',
+  },
+  text: {
+    primary: '#0F172A', // typography-0 (Texto normal)
+    secondary: '#475569', // typography-50
+    muted: '#64748B', // typography-100
+    inverse: '#FFFFFF', // typography-900 (Texto blanco para dentro del botón)
+  },
+  border: {
+    subtle: '#F1F5F9',
+    default: '#E2E8F0',
+    strong: '#CBD5E1',
+  }
+};
+
+export const neutralsDark = {
+  background: {
+    base: '#0F172A',
+    surface: '#1E293B',
+    subtle: '#334155',
+    elevated: '#1E293B',
+  },
+  text: {
+    primary: '#F8FAFC', // typography-0 (Blanco en modo oscuro)
+    secondary: '#CBD5E1', 
+    muted: '#94A3B8',
+    inverse: '#0F172A', // typography-900 (Negro para dentro del botón)
+  },
+  border: {
+    subtle: '#1E293B',
+    default: '#334155',
+    strong: '#475569',
+  }
 };

@@ -1,7 +1,11 @@
 import React from 'react';
-import { ScrollView, View, Text } from 'react-native';
-// Asumiendo que sigues usando tu hook de tema para manejar colores globales
+import { ScrollView, View } from 'react-native';
 import { useAppTheme } from '../theme/ThemeContext';
+import { PrimaryButton } from '../components/ui/PrimaryButton';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppText } from '../components/ui/AppText';
+import { Ionicons } from '@expo/vector-icons'; // Iconos nativos de Expo
+
 /**
  * 🎨 PANTALLA DE SHOWCASE DE COMPONENTES (Design System)
  * * Propósito:
@@ -20,12 +24,19 @@ export default function ComponentsShowcaseScreen() {
   // aunque delegaremos la mayoría del estilo a las clases de NativeWind (Tailwind).
   const { theme } = useAppTheme();
 
+  // Obtenemos los insets (espacios seguros)
+  const insets = useSafeAreaInsets();
+
   return (
     <ScrollView 
       // Usamos los colores semánticos del tema para el fondo de toda la pantalla
       className="flex-1 bg-background-base"
       // Espaciado interior para que no pegue a los bordes del móvil
-      contentContainerStyle={{ padding: 24, paddingBottom: 80 }}
+      contentContainerStyle={{ 
+        paddingTop: insets.top + 24, 
+        paddingHorizontal: 24, 
+        paddingBottom: 80 
+      }}
       showsVerticalScrollIndicator={false}
     >
       {/* ========================================================
@@ -33,14 +44,16 @@ export default function ComponentsShowcaseScreen() {
         ======================================================== 
       */}
       <View className="mb-10 border-b border-border-subtle pb-6">
-        <Text className="text-3xl font-bold text-typography-0 mb-2">
+        {/* Utilizamos AppText con la variante de título grande. 
+            pt-20 añade 80px de padding top (5rem) en Tailwind */}
+        <AppText variant="displayXL" tone="default" className="mb-2">
           Design System
-        </Text>
-        <Text className="text-typography-100 text-base leading-relaxed">
+        </AppText>
+        <AppText variant="body" tone="muted" className="leading-relaxed">
           Catálogo interactivo de componentes base. Utiliza esta pantalla 
           para verificar que los estilos, colores y comportamientos 
           funcionan correctamente en Modo Claro y Oscuro.
-        </Text>
+        </AppText>
       </View>
 
       {/* ========================================================
@@ -51,34 +64,32 @@ export default function ComponentsShowcaseScreen() {
       <View className="mb-12">
         {/* 1. Título de la sección indicando qué componente es */}
         <View className="mb-4">
-          <Text className="text-xl font-semibold text-typography-0">
+          <AppText variant="titleMD" tone="default" className="mb-4">
             Botones (Ejemplo)
-          </Text>
-          <Text className="text-typography-100 text-sm mt-1">
+          </AppText>
+          {/* <PrimaryButton 
+            label="Continuar" 
+            onPress={() => console.log('Botón pulsado')} 
+            icon={<Ionicons name="arrow-forward" size={18} color="white" />}
+          /> */}
+          <AppText variant="bodySM" tone="muted" className="mt-4">
             Ubicación: src/components/ui/PrimaryButton.tsx
-          </Text>
+          </AppText>
         </View>
         
         {/* 2. Contenedor "Canvas" donde se expone el componente */}
         <View className="p-6 bg-background-surface rounded-xl border border-border-default gap-y-4">
           
-          {/* Instrucción visual (Bórrala cuando añadas tu componente) */}
-          <Text className="text-typography-100 italic text-center py-4">
-            Renderiza aquí las instancias de tu componente...
-          </Text>
-
-          {/* EJEMPLO DE CÓMO SE VERÍA:
-            
-            <Text className="text-typography-100 text-sm font-semibold mb-2 uppercase">
+            <AppText variant="bodySM" tone="muted" className="font-semibold mb-2 uppercase">
               Estado por defecto
-            </Text>
-            <PrimaryButton title="Continuar" onPress={() => {}} />
+            </AppText>
+            <PrimaryButton label="Continuar" onPress={() => {}} />
 
-            <Text className="text-typography-100 text-sm font-semibold mt-4 mb-2 uppercase">
+            <AppText variant="bodySM" tone="muted" className="font-semibold mt-4 mb-2 uppercase">
               Estado Deshabilitado
-            </Text>
-            <PrimaryButton title="No disponible" disabled onPress={() => {}} />
-          */}
+            </AppText>
+            <PrimaryButton label="No disponible" disabled onPress={() => {}} />
+         
 
         </View>
       </View>
@@ -89,18 +100,18 @@ export default function ComponentsShowcaseScreen() {
       */}
       <View className="mb-12">
         <View className="mb-4">
-          <Text className="text-xl font-semibold text-typography-0">
+          <AppText variant="titleMD" tone="default">
             Tarjetas (Ejemplo)
-          </Text>
-          <Text className="text-typography-100 text-sm mt-1">
+          </AppText>
+          <AppText variant="bodySM" tone="muted" className="mt-1">
             Ubicación: src/components/ui/Card.tsx
-          </Text>
+          </AppText>
         </View>
         
         <View className="p-6 bg-background-surface rounded-xl border border-border-default gap-y-4">
-          <Text className="text-typography-100 italic text-center py-4">
+          <AppText variant="body" tone="muted" className="italic text-center py-4">
             Renderiza aquí las instancias de tu componente...
-          </Text>
+          </AppText>
         </View>
       </View>
 

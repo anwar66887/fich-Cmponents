@@ -3,6 +3,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import AppNavigator from '../navigation/AppNavigator';
 import { AuthProvider } from '../context/AuthContext';
 import { View, Text } from 'react-native';
+import { useFonts, Inter_400Regular, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+import * as SplashScreen from 'expo-splash-screen';
 import '../../global.css';
 
 class ErrorBoundary extends React.Component {
@@ -32,7 +34,25 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+SplashScreen.preventAutoHideAsync();
+
 export default function App() {
+
+  const [fontsLoaded] = useFonts({
+    'Inter': Inter_400Regular,
+    'Inter-SemiBold': Inter_600SemiBold,
+    'Inter-Bold': Inter_700Bold,
+  });
+
+  // Ocultar splash screen cuando las fuentes estén listas
+  React.useEffect(() => {
+    if (fontsLoaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded]);
+
+  if (!fontsLoaded) return null;
+  
   return (
     <ErrorBoundary>
       <AuthProvider>

@@ -32,17 +32,17 @@
      ============================================ */
 
   /* 1st - Emerald (Primary) */
-  --color-1st-50: 230 255 245;
-  --color-1st-100: 179 255 222;
-  --color-1st-200: 128 255 199;
-  --color-1st-300: 77 255 176;
-  --color-1st-400: 26 250 153;
-  --color-1st-500: 0 255 148;
-  --color-1st-600: 0 214 123;
-  --color-1st-700: 0 173 99;
-  --color-1st-800: 0 133 76;
-  --color-1st-900: 0 92 53;
-  --color-1st-950: 0 51 29;
+  --color-1st-50: 253 248 243;
+  --color-1st-100: 250 239 227;
+  --color-1st-200: 245 218 192;
+  --color-1st-300: 239 189 149;
+  --color-1st-400: 235 171 116;
+  --color-1st-500: 232 152 81;
+  --color-1st-600: 217 122 46;
+  --color-1st-700: 182 93 32;
+  --color-1st-800: 146 74 29;
+  --color-1st-900: 117 62 26;
+  --color-1st-950: 64 31 11;
 
   /* 2nd - Amber (Secondary) */
 
@@ -57,36 +57,36 @@
 
 
   /* Semantic Colors */
-  --color-success-50: 230 255 245;
-  --color-success-100: 179 255 222;
-  --color-success-200: 128 255 199;
-  --color-success-300: 77 255 176;
-  --color-success-400: 26 250 153;
-  --color-success-500: 0 255 148;
-  --color-success-600: 0 214 123;
-  --color-success-700: 0 173 99;
-  --color-success-800: 0 133 76;
-  --color-success-900: 0 92 53;
-  --color-success-950: 0 51 29;
+  --color-success-50: 253 248 243;
+  --color-success-100: 250 239 227;
+  --color-success-200: 245 218 192;
+  --color-success-300: 239 189 149;
+  --color-success-400: 235 171 116;
+  --color-success-500: 232 152 81;
+  --color-success-600: 217 122 46;
+  --color-success-700: 182 93 32;
+  --color-success-800: 146 74 29;
+  --color-success-900: 117 62 26;
+  --color-success-950: 64 31 11;
 
-
+  --color-error-500: 239 68 68;
 
   /* Background System */
-
-
-
-
+  --color-background-base: 255 255 255;
+  --color-background-subtle: 241 245 249;
+  --color-background-surface: 248 250 252;
+  --color-background-elevated: 255 255 255;
 
   /* Typography */
-
-
-
-
+  --color-typography-0: 15 23 42;
+  --color-typography-50: 71 85 105;
+  --color-typography-100: 100 116 139;
+  --color-typography-900: 255 255 255;
 
   /* Borders */
-
-
-
+  --color-border-subtle: 241 245 249;
+  --color-border-default: 226 232 240;
+  --color-border-strong: 203 213 225;
 
   /* Shadows */
 
@@ -100,17 +100,17 @@
      ============================================ */
 
   /* 1st - Emerald (Vibrant for dark) */
-  --color-1st-50: 230 255 245;
-  --color-1st-100: 179 255 222;
-  --color-1st-200: 128 255 199;
-  --color-1st-300: 77 255 176;
-  --color-1st-400: 26 250 153;
-  --color-1st-500: 0 255 148;
-  --color-1st-600: 0 214 123;
-  --color-1st-700: 0 173 99;
-  --color-1st-800: 0 133 76;
-  --color-1st-900: 0 92 53;
-  --color-1st-950: 0 51 29;
+  --color-1st-50: 253 248 243;
+  --color-1st-100: 250 239 227;
+  --color-1st-200: 245 218 192;
+  --color-1st-300: 239 189 149;
+  --color-1st-400: 235 171 116;
+  --color-1st-500: 232 152 81;
+  --color-1st-600: 217 122 46;
+  --color-1st-700: 182 93 32;
+  --color-1st-800: 146 74 29;
+  --color-1st-900: 117 62 26;
+  --color-1st-950: 64 31 11;
 
   /* 2nd - Amber (Vibrant) */
 
@@ -125,19 +125,19 @@
 
 
   /* Semantic Colors */
-  --color-success-50: 230 255 245;
-  --color-success-100: 179 255 222;
-  --color-success-200: 128 255 199;
-  --color-success-300: 77 255 176;
-  --color-success-400: 26 250 153;
-  --color-success-500: 0 255 148;
-  --color-success-600: 0 214 123;
-  --color-success-700: 0 173 99;
-  --color-success-800: 0 133 76;
-  --color-success-900: 0 92 53;
-  --color-success-950: 0 51 29;
+  --color-success-50: 253 248 243;
+  --color-success-100: 250 239 227;
+  --color-success-200: 245 218 192;
+  --color-success-300: 239 189 149;
+  --color-success-400: 235 171 116;
+  --color-success-500: 232 152 81;
+  --color-success-600: 217 122 46;
+  --color-success-700: 182 93 32;
+  --color-success-800: 146 74 29;
+  --color-success-900: 117 62 26;
+  --color-success-950: 64 31 11;
 
-
+  --color-error-500: 239 68 68;
 
   /* Background System - Gemini Neutrals */
 

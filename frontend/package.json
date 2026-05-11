@@ -20,6 +20,7 @@
     "generate:theme": "node scripts/generate-theme-css.js"
   },
   "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.2",
     "@expo/vector-icons": "^15.0.3",
     "@gluestack-ui/core": "^3.0.19",
     "@gluestack-ui/utils": "^3.0.21",
