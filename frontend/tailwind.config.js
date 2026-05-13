@@ -68,14 +68,13 @@ module.exports = {
       },
       
       // 4. Mapeo de tipografías (Las definimos en global.css directamente)
-      fontFamily: {
-        // Añadimos sans-serif como respaldo para la web
-        inter: ['var(--font-inter)', 'sans-serif'],
-        sfpro: ['var(--font-sf-pro)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        roboto: ['var(--font-roboto)', 'sans-serif'],
-        jetbrains: ['var(--font-jetbrains)'],
-        berkeley: ['var(--font-berkeley)'],
-      },
+     fontFamily: {
+  inter: ['Inter'],
+  sfpro: ['SF Pro Display'],
+  roboto: ['Roboto'],
+  jetbrains: ['JetBrains Mono'],
+  berkeley: ['Berkeley Mono'],
+},
     },
   },
   plugins: [],

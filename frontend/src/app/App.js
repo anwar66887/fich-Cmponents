@@ -1,4 +1,5 @@
 import React from 'react';
+import { AppThemeProvider } from "../theme/ThemeContext";
 import { NavigationContainer } from '@react-navigation/native';
 import AppNavigator from '../navigation/AppNavigator';
 import { AuthProvider } from '../context/AuthContext';
@@ -54,12 +55,14 @@ export default function App() {
   if (!fontsLoaded) return null;
   
   return (
-    <ErrorBoundary>
-      <AuthProvider>
-        <NavigationContainer>
-          <AppNavigator />
-        </NavigationContainer>
-      </AuthProvider>
-    </ErrorBoundary>
-  );
+  <ErrorBoundary>
+   <AppThemeProvider>
+  <AuthProvider>
+    <NavigationContainer>
+      <AppNavigator />
+    </NavigationContainer>
+  </AuthProvider>
+</AppThemeProvider>
+  </ErrorBoundary>
+);
 }

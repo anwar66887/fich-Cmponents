@@ -1,33 +1,59 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
-import { AppText } from './AppText'; // Importamos tu nuevo componente
+import { ActivityIndicator, Pressable, View } from 'react-native';
+import { AppText } from './AppText';
+
+type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface PrimaryButtonProps {
   label: string;
   onPress: () => void;
-  icon?: React.ReactNode;
   disabled?: boolean;
+  loading?: boolean;
+  size?: ButtonSize;
+  icon?: React.ReactNode;
+  iconPosition?: 'left' | 'right';
 }
 
-export function PrimaryButton({ label, onPress, icon, disabled = false }: PrimaryButtonProps) {
+export function PrimaryButton({
+  label,
+  onPress,
+  disabled = false,
+  loading = false,
+  size = 'md',
+  icon,
+  iconPosition = 'right',
+}: PrimaryButtonProps) {
+  const isDisabled = disabled || loading;
+
+  // NativeWind necesita clases estáticas — no interpolación dinámica
+  const sizeStyle =
+    size === 'sm' ? 'h-10 px-4 rounded-lg' :
+    size === 'lg' ? 'h-14 px-8 rounded-2xl' :
+                    'h-12 px-6 rounded-xl';
+
+  const textSize =
+    size === 'sm' ? 'text-sm' :
+    size === 'lg' ? 'text-lg' :
+                    'text-base';
+
   return (
     <Pressable
       onPress={onPress}
-      disabled={disabled}
-      className={`
-        h-10 w-[327px] rounded-lg px-4 gap-2 
-        flex-row items-center justify-center 
-        bg-1st-500
-        active:opacity-80
-        ${disabled ? 'opacity-50' : 'opacity-100'}
-      `}
+      disabled={isDisabled}
+      style={({ pressed }) => ({ opacity: pressed ? 0.75 : isDisabled ? 0.5 : 1 })}
+      className={`${sizeStyle} flex-row items-center justify-center gap-x-2 bg-1st-500`}
     >
-      {icon && <View>{icon}</View>}
-      
-      {/* Usamos AppText con las variantes que creamos */}
-      <AppText variant="button" tone="inverse">
-        {label}
-      </AppText>
+      {loading ? (
+        <ActivityIndicator size="small" color="#fff" />
+      ) : (
+        <>
+          {icon && iconPosition === 'left' && <View>{icon}</View>}
+          <AppText variant="button" tone="inverse" className={`${textSize} font-bold`}>
+            {label}
+          </AppText>
+          {icon && iconPosition === 'right' && <View>{icon}</View>}
+        </>
+      )}
     </Pressable>
   );
 }
