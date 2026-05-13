@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Image, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useAppTheme } from '../theme/ThemeContext';
-import { Card, CardFooter } from '../components/ui/Card';
 import { AppText } from '../components/ui/AppText';
+import { Card, CardFooter } from '../components/ui/Card';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { SecondaryButton } from '../components/ui/SecondaryButton';
 import { Badge } from '../components/ui/Badge';
@@ -55,6 +55,23 @@ function SubLabel({ children }: { children: React.ReactNode }) {
     <AppText variant="caption" tone="muted" className="uppercase font-semibold tracking-wider mb-1">
       {children}
     </AppText>
+  );
+}
+function NotificationToggleRow({ icon, label, defaultOn }: { icon: string; label: string; defaultOn: boolean }) {
+  const [on, setOn] = useState(defaultOn);
+  return (
+    <View className="flex-row items-center gap-x-4 py-3.5">
+      <View className="w-9 h-9 rounded-xl bg-1st-100 items-center justify-center">
+        <Ionicons name={icon as any} size={17} color="#E89851" />
+      </View>
+      <AppText variant="body" tone="default" className="flex-1 font-medium">{label}</AppText>
+      <Switch
+        value={on}
+        onValueChange={setOn}
+        trackColor={{ false: '#E2E8F0', true: '#E89851' }}
+        thumbColor="#fff"
+      />
+    </View>
   );
 }
 
@@ -192,18 +209,46 @@ export default function ComponentsShowcaseScreen() {
       {/* ══════════════════════════════════════
           6. LINK
       ══════════════════════════════════════ */}
-      <View className="mb-10">
-        <SectionHeader title="Link" path="src/components/ui/Link.tsx" />
-        <Canvas>
-          <SubLabel>Tonos</SubLabel>
-          <Link label="Enlace primario"   tone="primary" onPress={() => {}} />
-          <Link label="Enlace muted"      tone="muted"   onPress={() => {}} />
-          <Link label="Enlace peligroso"  tone="danger"  onPress={() => {}} />
+    {/* ══════════════════════════════════════
+    LINK 
+══════════════════════════════════════ */}
+<View className="mb-10">
+  <SectionHeader title="Link" path="src/components/ui/Link.tsx" />
+  <Canvas>
 
-          <SubLabel>Sin subrayado</SubLabel>
-          <Link label="Sin subrayado" underline={false} onPress={() => {}} />
-        </Canvas>
-      </View>
+    <SubLabel>Tonos</SubLabel>
+    <Link label="Enlace primario"  tone="primary" onPress={() => {}} />
+    <Link label="Enlace secundario" tone="muted"  onPress={() => {}} />
+    <Link label="Eliminar cuenta"  tone="danger"  onPress={() => {}} />
+
+    <SubLabel>Tamaños</SubLabel>
+    <Link label="Small (sm)"  size="sm" onPress={() => {}} />
+    <Link label="Medium (md)" size="md" onPress={() => {}} />
+
+    <SubLabel>Sin subrayado</SubLabel>
+    <Link label="Ver política de privacidad" underline={false} onPress={() => {}} />
+
+    <SubLabel>Con icono externo</SubLabel>
+    <Link label="Abrir en navegador" externalIcon onPress={() => {}} />
+    <Link label="Documentación oficial" externalIcon tone="muted" onPress={() => {}} />
+
+    <SubLabel>Estado deshabilitado</SubLabel>
+    <Link label="No disponible ahora" disabled onPress={() => {}} />
+
+    <SubLabel>En contexto real</SubLabel>
+    <View className="flex-row gap-x-1 flex-wrap">
+      <AppText variant="bodySM" tone="muted">¿Ya tienes cuenta?</AppText>
+      <Link label="Inicia sesión" size="sm" onPress={() => {}} />
+    </View>
+    <View className="flex-row gap-x-1 flex-wrap">
+      <AppText variant="caption" tone="muted">Al continuar aceptas los</AppText>
+      <Link label="Términos de uso" size="sm" tone="muted" onPress={() => {}} />
+      <AppText variant="caption" tone="muted">y la</AppText>
+      <Link label="Privacidad" size="sm" tone="muted" onPress={() => {}} />
+    </View>
+
+  </Canvas>
+</View>
 
       {/* ══════════════════════════════════════
           7. INPUTS (FormInput & InputField)
@@ -245,6 +290,133 @@ export default function ComponentsShowcaseScreen() {
           />
         </Canvas>
       </View>
+
+   {/* ══════════════════════════════════════
+    PROFILE SCREEN PREVIEW
+══════════════════════════════════════ */}
+<View className="mb-10">
+  <SectionHeader title="Profile Screen" path="src/components/ui/ProfileScreen.tsx" />
+
+  {/* Simula la pantalla completa */}
+  <View className="rounded-3xl bg-background-base border border-border-default overflow-hidden">
+
+    {/* Top bar */}
+    <View className="px-5 pt-5 pb-3 flex-row items-center justify-between">
+      <View>
+        <AppText variant="titleMD" tone="default" className="font-bold">Mi perfil</AppText>
+        <AppText variant="caption" tone="muted">FichYa · Mayo 2026</AppText>
+      </View>
+      <View className="flex-row items-center gap-x-2">
+      <Badge label="Supervisora" variant="neutral" />
+        <Pressable className="flex-row items-center gap-x-1.5 px-3 py-1.5 rounded-full bg-1st-500">
+          <Ionicons name="pencil" size={13} color="white" />
+          <AppText variant="caption" tone="inverse" className="font-semibold">Editar</AppText>
+        </Pressable>
+      </View>
+    </View>
+
+    {/* Avatar + info */}
+    <View className="items-center py-5 gap-y-2">
+      <View style={{ position: 'relative' }}>
+        <Image
+          source={{ uri: 'https://i.pravatar.cc/200?img=47' }}
+          style={{ width: 88, height: 88, borderRadius: 44 }}
+        />
+        <Pressable className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-1st-500 border-2 border-background-base items-center justify-center">
+          <Ionicons name="camera" size={12} color="white" />
+        </Pressable>
+      </View>
+      <AppText variant="titleMD" tone="default" className="font-bold mt-1">Ana García</AppText>
+      <AppText variant="bodySM" tone="muted">ana@fichya.com</AppText>
+      <Pressable className="flex-row items-center gap-x-1.5 px-4 py-1.5 rounded-full border border-1st-300 bg-1st-50 mt-1">
+        <Ionicons name="image-outline" size={13} color="#E89851" />
+        <AppText variant="caption" tone="primary" className="font-semibold">Añadir foto</AppText>
+      </Pressable>
+    </View>
+
+    {/* Stats */}
+    <View className="mx-4 mb-5 rounded-2xl bg-background-surface border border-border-default flex-row">
+      {[
+        { label: 'Fichajes',   value: '22',  color: 'text-1st-500'     },
+        { label: 'Pendientes', value: '1',   color: 'text-error-500'   },
+        { label: 'Horas',      value: '176', color: 'text-typography-0'},
+        { label: 'Extras',     value: '4h',  color: 'text-green-600'   },
+      ].map((s, i) => (
+        <View key={s.label} className={`flex-1 items-center py-3 ${i < 3 ? 'border-r border-border-subtle' : ''}`}>
+          <AppText variant="titleMD" className={`font-bold ${s.color}`}>{s.value}</AppText>
+          <AppText variant="caption" tone="muted" className="mt-0.5">{s.label}</AppText>
+        </View>
+      ))}
+    </View>
+
+    {/* Info rows */}
+    <View className="mx-4 mb-4 rounded-2xl bg-background-surface border border-border-default py-1">
+      {[
+        { icon: 'person-outline',   bg: 'bg-1st-100',   color: '#E89851', label: 'Nombre',    value: 'Ana García'      },
+        { icon: 'briefcase-outline',bg: 'bg-slate-100', color: '#64748b', label: 'Cargo',     value: 'Supervisora'     },
+        { icon: 'mail-outline',     bg: 'bg-blue-100',  color: '#3b82f6', label: 'Email',     value: 'ana@fichya.com'  },
+        { icon: 'calendar-outline', bg: 'bg-amber-100', color: '#f59e0b', label: 'Nacimiento',value: '15/04/1992'      },
+        { icon: 'shield-checkmark-outline', bg: 'bg-green-100', color: '#16a34a', label: '2FA', value: 'Activado'      },
+      ].map((row, i, arr) => (
+        <View key={row.label}>
+          <View className="flex-row items-center gap-x-3 px-4 py-3">
+            <View className={`w-8 h-8 rounded-xl ${row.bg} items-center justify-center`}>
+              <Ionicons name={row.icon as any} size={15} color={row.color} />
+            </View>
+            <AppText variant="bodySM" tone="default" className="flex-1 font-medium">{row.label}</AppText>
+            <View className="flex-row items-center gap-x-1">
+              <AppText variant="caption" tone="muted">{row.value}</AppText>
+              <Ionicons name="chevron-forward" size={13} color="#94A3B8" />
+            </View>
+          </View>
+          {i < arr.length - 1 && <View className="h-px bg-border-subtle ml-14" />}
+        </View>
+      ))}
+    </View>
+
+    {/* Notificaciones */}
+    <View className="mx-4 mb-4 rounded-2xl bg-background-surface border border-border-default py-1">
+      <View className="px-4 pt-2 pb-1">
+        <AppText variant="caption" tone="muted" className="uppercase tracking-widest font-semibold">Notificaciones</AppText>
+      </View>
+      {[
+        { icon: 'document-text-outline', bg: 'bg-1st-100',    color: '#E89851', label: 'Fichajes', on: true  },
+        { icon: 'mail-outline',          bg: 'bg-blue-100',   color: '#3b82f6', label: 'Email',    on: false },
+        { icon: 'chatbubble-outline',    bg: 'bg-purple-100', color: '#8b5cf6', label: 'SMS',      on: false },
+      ].map((item, i, arr) => {
+        const [on, setOn] = useState(item.on);
+        return (
+          <View key={item.label}>
+            <View className="flex-row items-center gap-x-3 px-4 py-3">
+              <View className={`w-8 h-8 rounded-xl ${item.bg} items-center justify-center`}>
+                <Ionicons name={item.icon as any} size={15} color={item.color} />
+              </View>
+              <AppText variant="bodySM" tone="default" className="flex-1 font-medium">{item.label}</AppText>
+              <Switch value={on} onValueChange={setOn}
+                trackColor={{ false: '#E2E8F0', true: '#E89851' }} thumbColor="#fff" />
+            </View>
+            {i < arr.length - 1 && <View className="h-px bg-border-subtle ml-14" />}
+          </View>
+        );
+      })}
+    </View>
+
+    {/* Acciones */}
+    <View className="mx-4 mb-5 gap-y-3">
+      <PrimaryButton label="Guardar cambios" onPress={() => {}} size="lg" />
+      <Pressable
+        style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+        className="h-14 rounded-2xl border-2 border-error-500 items-center justify-center"
+      >
+        <View className="flex-row items-center gap-x-2">
+          <Ionicons name="log-out-outline" size={18} color="#EF4444" />
+          <AppText variant="button" tone="danger" className="font-bold">Cerrar sesión</AppText>
+        </View>
+      </Pressable>
+    </View>
+
+  </View>
+</View>
 
       {/* ══════════════════════════════════════
           8. CARDS
