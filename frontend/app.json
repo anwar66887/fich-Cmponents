@@ -1,9 +1,10 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "fichYa",
+"slug": "fichYa",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./src/assets/logo.png",
     "scheme": "frontend",
     "userInterfaceStyle": "automatic",
 
@@ -11,14 +12,36 @@
       "supportsTablet": true
     },
 
-    "android": {},
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./src/assets/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
 
     "web": {
-      "output": "static"
+      "output": "static",
+      "favicon": "./src/assets/favicon.png"
     },
 
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/assets/splash.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#000000"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-web-browser"
     ],
 
     "experiments": {

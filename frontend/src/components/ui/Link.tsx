@@ -44,7 +44,7 @@ export function Link({
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      accessibilityRole="link"
+      accessibilityRole="button"
       accessibilityLabel={label}
       style={({ pressed }) => ({
         opacity: disabled ? 0.4 : pressed ? 0.55 : 1,

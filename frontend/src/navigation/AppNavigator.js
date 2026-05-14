@@ -15,7 +15,7 @@ const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
   return (
-    <Stack.Navigator iinitialRouteName="Profile">
+<Stack.Navigator initialRouteName="Components">
       <Stack.Screen
         name="Components"
         component={ComponentsShowcaseScreen}

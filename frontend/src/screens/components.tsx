@@ -16,28 +16,22 @@ import { SaveButton } from '../components/ui/SaveButton';
 import { UserDisplayRow } from '../components/ui/UserDisplayRow';
 import { UserSelectButton } from '../components/ui/UserSelectButton';
 import { Heading1, Heading2, Heading3, Body, Caption, Label } from '../components/ui/Typography';
-// ─────────────────────────────────────────────
 import { EmployeeCard } from '../components/ui/EmployeeCard';
 import { FichajeRow } from '../components/ui/FichajeRow';
 import { CentroCard } from '../components/ui/CentroCard';
 import { StatsBar } from '../components/ui/StatsBar';
 import { TabBar } from '../components/ui/TabBar';
 import { SearchBar } from '../components/ui/SearchBar';
- 
+
 // ─────────────────────────────────────────────
-// ─────────────────────────────────────────────
-// Helpers de layout del catálogo
+// Helpers
 // ─────────────────────────────────────────────
 
 function SectionHeader({ title, path }: { title: string; path: string }) {
   return (
     <View className="mb-4">
-      <AppText variant="titleMD" tone="default" className="font-bold">
-        {title}
-      </AppText>
-      <AppText variant="caption" tone="muted" className="mt-0.5">
-        {path}
-      </AppText>
+      <AppText variant="titleMD" tone="default" className="font-bold">{title}</AppText>
+      <AppText variant="caption" tone="muted" className="mt-0.5">{path}</AppText>
     </View>
   );
 }
@@ -65,6 +59,7 @@ function SubLabel({ children }: { children: React.ReactNode }) {
     </AppText>
   );
 }
+
 function NotificationToggleRow({ icon, label, defaultOn }: { icon: string; label: string; defaultOn: boolean }) {
   const [on, setOn] = useState(defaultOn);
   return (
@@ -84,17 +79,17 @@ function NotificationToggleRow({ icon, label, defaultOn }: { icon: string; label
 }
 
 // ─────────────────────────────────────────────
-// Pantalla principal
+// Main Screen
 // ─────────────────────────────────────────────
 
 export default function ComponentsShowcaseScreen() {
   const { theme } = useAppTheme();
   const insets = useSafeAreaInsets();
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue]   = useState('');
   const [passwordValue, setPasswordValue] = useState('');
-  const [phoneValue, setPhoneValue] = useState('');
+  const [phoneValue, setPhoneValue]   = useState('');
   const [searchValue, setSearchValue] = useState('');
-const [activeTab, setActiveTab] = useState('empleados');
+  const [activeTab, setActiveTab] = useState('empleados');
 
   return (
     <ScrollView
@@ -108,12 +103,9 @@ const [activeTab, setActiveTab] = useState('empleados');
     >
       {/* ── CABECERA ── */}
       <View className="mb-10 pb-6 border-b border-border-subtle">
-        <AppText variant="displayXL" tone="default" className="font-bold mb-2">
-          Design System
-        </AppText>
+        <AppText variant="displayXL" tone="default" className="font-bold mb-2">Design System</AppText>
         <AppText variant="body" tone="muted" className="leading-relaxed">
-          Catálogo interactivo de componentes. Verifica estilos, estados y 
-          dark mode desde aquí.
+          Catálogo interactivo de componentes. Verifica estilos, estados y dark mode desde aquí.
         </AppText>
       </View>
 
@@ -142,14 +134,8 @@ const [activeTab, setActiveTab] = useState('empleados');
           <PrimaryButton label="Small" size="sm" onPress={() => {}} />
           <PrimaryButton label="Medium (default)" size="md" onPress={() => {}} />
           <PrimaryButton label="Large" size="lg" onPress={() => {}} />
-
           <SubLabel>Con icono</SubLabel>
-          <PrimaryButton
-            label="Continuar"
-            onPress={() => {}}
-            icon={<Ionicons name="arrow-forward" size={18} color="white" />}
-          />
-
+          <PrimaryButton label="Continuar" onPress={() => {}} icon={<Ionicons name="arrow-forward" size={18} color="white" />} />
           <SubLabel>Estados</SubLabel>
           <PrimaryButton label="Loading..." loading onPress={() => {}} />
           <PrimaryButton label="Disabled" disabled onPress={() => {}} />
@@ -166,15 +152,9 @@ const [activeTab, setActiveTab] = useState('empleados');
           <SecondaryButton label="Small" size="sm" onPress={() => {}} />
           <SecondaryButton label="Medium (default)" size="md" onPress={() => {}} />
           <SecondaryButton label="Large" size="lg" onPress={() => {}} />
-
           <SubLabel>Con icono</SubLabel>
-          <SecondaryButton
-            label="Ver más"
-            onPress={() => {}}
-            icon={<Ionicons name="chevron-forward" size={18} color="#E89851" />}
-          />
-
-          <SubLabel>Estado deshabilitado</SubLabel>
+          <SecondaryButton label="Ver más" onPress={() => {}} icon={<Ionicons name="chevron-forward" size={18} color="#E89851" />} />
+          <SubLabel>Deshabilitado</SubLabel>
           <SecondaryButton label="No disponible" disabled onPress={() => {}} />
         </Canvas>
       </View>
@@ -185,11 +165,10 @@ const [activeTab, setActiveTab] = useState('empleados');
       <View className="mb-10">
         <SectionHeader title="SaveButton" path="src/components/ui/SaveButton.tsx" />
         <Canvas>
-          <SubLabel>Estado por defecto</SubLabel>
-          <SaveButton onPress={() => { }} />
-
-          <SubLabel>Estado deshabilitado</SubLabel>
-          <SaveButton disabled onPress={() => { }} />
+          <SubLabel>Por defecto</SubLabel>
+          <SaveButton onPress={() => {}} />
+          <SubLabel>Deshabilitado</SubLabel>
+          <SaveButton disabled onPress={() => {}} />
         </Canvas>
       </View>
 
@@ -207,10 +186,9 @@ const [activeTab, setActiveTab] = useState('empleados');
             <Badge label="Neutral" variant="neutral" />
             <Badge label="Primary" variant="primary" />
           </Row>
-
           <SubLabel>Uppercase</SubLabel>
           <Row>
-            <Badge label="activo"   variant="success" uppercase />
+            <Badge label="activo"    variant="success" uppercase />
             <Badge label="pendiente" variant="warning" uppercase />
             <Badge label="rechazado" variant="danger"  uppercase />
           </Row>
@@ -220,385 +198,336 @@ const [activeTab, setActiveTab] = useState('empleados');
       {/* ══════════════════════════════════════
           6. LINK
       ══════════════════════════════════════ */}
-    {/* ══════════════════════════════════════
-    LINK 
-══════════════════════════════════════ */}
-<View className="mb-10">
-  <SectionHeader title="Link" path="src/components/ui/Link.tsx" />
-  <Canvas>
-
-    <SubLabel>Tonos</SubLabel>
-    <Link label="Enlace primario"  tone="primary" onPress={() => {}} />
-    <Link label="Enlace secundario" tone="muted"  onPress={() => {}} />
-    <Link label="Eliminar cuenta"  tone="danger"  onPress={() => {}} />
-
-    <SubLabel>Tamaños</SubLabel>
-    <Link label="Small (sm)"  size="sm" onPress={() => {}} />
-    <Link label="Medium (md)" size="md" onPress={() => {}} />
-
-    <SubLabel>Sin subrayado</SubLabel>
-    <Link label="Ver política de privacidad" underline={false} onPress={() => {}} />
-
-    <SubLabel>Con icono externo</SubLabel>
-    <Link label="Abrir en navegador" externalIcon onPress={() => {}} />
-    <Link label="Documentación oficial" externalIcon tone="muted" onPress={() => {}} />
-
-    <SubLabel>Estado deshabilitado</SubLabel>
-    <Link label="No disponible ahora" disabled onPress={() => {}} />
-
-    <SubLabel>En contexto real</SubLabel>
-    <View className="flex-row gap-x-1 flex-wrap">
-      <AppText variant="bodySM" tone="muted">¿Ya tienes cuenta?</AppText>
-      <Link label="Inicia sesión" size="sm" onPress={() => {}} />
-    </View>
-    <View className="flex-row gap-x-1 flex-wrap">
-      <AppText variant="caption" tone="muted">Al continuar aceptas los</AppText>
-      <Link label="Términos de uso" size="sm" tone="muted" onPress={() => {}} />
-      <AppText variant="caption" tone="muted">y la</AppText>
-      <Link label="Privacidad" size="sm" tone="muted" onPress={() => {}} />
-    </View>
-
-  </Canvas>
-</View>
-
-     {/* ══════════════════════════════════════
-    7. INPUTS
-══════════════════════════════════════ */}
-<View className="mb-10">
-  <SectionHeader title="Inputs" path="src/components/ui/FormInput.tsx" />
-  <Canvas>
-
-    <SubLabel>Básico</SubLabel>
-    <FormInput
-      label="Nombre completo"
-      placeholder="Ej. Ana García"
-      value={inputValue}
-      onChangeText={setInputValue}
-      leftIcon={<Ionicons name="person-outline" size={17} color="#94A3B8" />}
-    />
-<SubLabel>Buscador</SubLabel>
-<FormInput
-  label="Buscar"
-  placeholder="Buscar fichaje, empleado..."
-  value={inputValue}
-  onChangeText={setInputValue}
-  leftIcon={<Ionicons name="search-outline" size={17} color="#94A3B8" />}
-  rightIcon={
-    inputValue.length > 0
-      ? <Pressable onPress={() => setInputValue('')}>
-          <Ionicons name="close-circle" size={18} color="#94A3B8" />
-        </Pressable>
-      : undefined
-  }
-/>
-    <SubLabel>Con estado éxito ✓</SubLabel>
-    <FormInput
-      label="Email"
-      placeholder="tu@correo.com"
-      value="ana@fichya.com"
-      onChangeText={() => {}}
-      leftIcon={<Ionicons name="mail-outline" size={17} color="#94A3B8" />}
-      successText="Email verificado correctamente"
-    />
-
-    <SubLabel>Con error</SubLabel>
-    <FormInput
-      label="Email"
-      placeholder="tu@correo.com"
-      value="ana@"
-      onChangeText={() => {}}
-      leftIcon={<Ionicons name="mail-outline" size={17} color="#94A3B8" />}
-      errorText="El email no tiene un formato válido"
-    />
-
-    <SubLabel>Contraseña con ojo</SubLabel>
-    <FormInput
-      label="Contraseña"
-      placeholder="Mínimo 8 caracteres"
-      value={passwordValue}
-      onChangeText={setPasswordValue}
-      isPassword
-      leftIcon={<Ionicons name="lock-closed-outline" size={17} color="#94A3B8" />}
-      helperText="Usa letras, números y símbolos."
-    />
-
-    <SubLabel>Confirmar contraseña</SubLabel>
-    <ConfirmPasswordInput password={passwordValue} />
-
-    <SubLabel>Teléfono (+34)</SubLabel>
-    <PhoneInput
-      value={phoneValue}
-      onChangeText={setPhoneValue}
-    />
-
-    <SubLabel>Código de verificación OTP</SubLabel>
-    <OtpInput
-      onComplete={(code) => console.log('Código:', code)}
-    />
-
-    <SubLabel>OTP con error</SubLabel>
-    <OtpInput
-      errorText="Código incorrecto. Inténtalo de nuevo."
-    />
-
-  </Canvas>
-</View>
-   {/* ══════════════════════════════════════
-    PROFILE SCREEN PREVIEW
-══════════════════════════════════════ */}
-<View className="mb-10">
-  <SectionHeader title="Profile Screen" path="src/components/ui/ProfileScreen.tsx" />
-
-  {/* Simula la pantalla completa */}
-  <View className="rounded-3xl bg-background-base border border-border-default overflow-hidden">
-
-    {/* Top bar */}
-    <View className="px-5 pt-5 pb-3 flex-row items-center justify-between">
-      <View>
-        <AppText variant="titleMD" tone="default" className="font-bold">Mi perfil</AppText>
-        <AppText variant="caption" tone="muted">FichYa · Mayo 2026</AppText>
-      </View>
-      <View className="flex-row items-center gap-x-2">
-      <Badge label="Supervisora" variant="neutral" />
-        <Pressable className="flex-row items-center gap-x-1.5 px-3 py-1.5 rounded-full bg-1st-500">
-          <Ionicons name="pencil" size={13} color="white" />
-          <AppText variant="caption" tone="inverse" className="font-semibold">Editar</AppText>
-        </Pressable>
-      </View>
-    </View>
-
-    {/* Avatar + info */}
-    <View className="items-center py-5 gap-y-2">
-      <View style={{ position: 'relative' }}>
-        <Image
-          source={{ uri: 'https://i.pravatar.cc/200?img=47' }}
-          style={{ width: 88, height: 88, borderRadius: 44 }}
-        />
-        <Pressable className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-1st-500 border-2 border-background-base items-center justify-center">
-          <Ionicons name="camera" size={12} color="white" />
-        </Pressable>
-      </View>
-      <AppText variant="titleMD" tone="default" className="font-bold mt-1">Ana García</AppText>
-      <AppText variant="bodySM" tone="muted">ana@fichya.com</AppText>
-      <Pressable className="flex-row items-center gap-x-1.5 px-4 py-1.5 rounded-full border border-1st-300 bg-1st-50 mt-1">
-        <Ionicons name="image-outline" size={13} color="#E89851" />
-        <AppText variant="caption" tone="primary" className="font-semibold">Añadir foto</AppText>
-      </Pressable>
-    </View>
-
-    {/* Stats */}
-    <View className="mx-4 mb-5 rounded-2xl bg-background-surface border border-border-default flex-row">
-      {[
-        { label: 'Fichajes',   value: '22',  color: 'text-1st-500'     },
-        { label: 'Pendientes', value: '1',   color: 'text-error-500'   },
-        { label: 'Horas',      value: '176', color: 'text-typography-0'},
-        { label: 'Extras',     value: '4h',  color: 'text-green-600'   },
-      ].map((s, i) => (
-        <View key={s.label} className={`flex-1 items-center py-3 ${i < 3 ? 'border-r border-border-subtle' : ''}`}>
-          <AppText variant="titleMD" className={`font-bold ${s.color}`}>{s.value}</AppText>
-          <AppText variant="caption" tone="muted" className="mt-0.5">{s.label}</AppText>
-        </View>
-      ))}
-    </View>
-
-    {/* Info rows */}
-    <View className="mx-4 mb-4 rounded-2xl bg-background-surface border border-border-default py-1">
-      {[
-        { icon: 'person-outline',   bg: 'bg-1st-100',   color: '#E89851', label: 'Nombre',    value: 'Ana García'      },
-        { icon: 'briefcase-outline',bg: 'bg-slate-100', color: '#64748b', label: 'Cargo',     value: 'Supervisora'     },
-        { icon: 'mail-outline',     bg: 'bg-blue-100',  color: '#3b82f6', label: 'Email',     value: 'ana@fichya.com'  },
-        { icon: 'calendar-outline', bg: 'bg-amber-100', color: '#f59e0b', label: 'Nacimiento',value: '15/04/1992'      },
-        { icon: 'shield-checkmark-outline', bg: 'bg-green-100', color: '#16a34a', label: '2FA', value: 'Activado'      },
-      ].map((row, i, arr) => (
-        <View key={row.label}>
-          <View className="flex-row items-center gap-x-3 px-4 py-3">
-            <View className={`w-8 h-8 rounded-xl ${row.bg} items-center justify-center`}>
-              <Ionicons name={row.icon as any} size={15} color={row.color} />
-            </View>
-            <AppText variant="bodySM" tone="default" className="flex-1 font-medium">{row.label}</AppText>
-            <View className="flex-row items-center gap-x-1">
-              <AppText variant="caption" tone="muted">{row.value}</AppText>
-              <Ionicons name="chevron-forward" size={13} color="#94A3B8" />
-            </View>
+      <View className="mb-10">
+        <SectionHeader title="Link" path="src/components/ui/Link.tsx" />
+        <Canvas>
+          <SubLabel>Tonos</SubLabel>
+          <Link label="Enlace primario"   tone="primary" onPress={() => {}} />
+          <Link label="Enlace secundario" tone="muted"   onPress={() => {}} />
+          <Link label="Eliminar cuenta"   tone="danger"  onPress={() => {}} />
+          <SubLabel>Tamaños</SubLabel>
+          <Link label="Small (sm)"  size="sm" onPress={() => {}} />
+          <Link label="Medium (md)" size="md" onPress={() => {}} />
+          <SubLabel>Sin subrayado</SubLabel>
+          <Link label="Ver política de privacidad" underline={false} onPress={() => {}} />
+          <SubLabel>Con icono externo</SubLabel>
+          <Link label="Abrir en navegador"    externalIcon onPress={() => {}} />
+          <Link label="Documentación oficial" externalIcon tone="muted" onPress={() => {}} />
+          <SubLabel>Deshabilitado</SubLabel>
+          <Link label="No disponible ahora" disabled onPress={() => {}} />
+          <SubLabel>En contexto real</SubLabel>
+          <View className="flex-row gap-x-1 flex-wrap">
+            <AppText variant="bodySM" tone="muted">¿Ya tienes cuenta?</AppText>
+            <Link label="Inicia sesión" size="sm" onPress={() => {}} />
           </View>
-          {i < arr.length - 1 && <View className="h-px bg-border-subtle ml-14" />}
-        </View>
-      ))}
-    </View>
-
-    {/* Notificaciones */}
-    <View className="mx-4 mb-4 rounded-2xl bg-background-surface border border-border-default py-1">
-      <View className="px-4 pt-2 pb-1">
-        <AppText variant="caption" tone="muted" className="uppercase tracking-widest font-semibold">Notificaciones</AppText>
-      </View>
-      {[
-        { icon: 'document-text-outline', bg: 'bg-1st-100',    color: '#E89851', label: 'Fichajes', on: true  },
-        { icon: 'mail-outline',          bg: 'bg-blue-100',   color: '#3b82f6', label: 'Email',    on: false },
-        { icon: 'chatbubble-outline',    bg: 'bg-purple-100', color: '#8b5cf6', label: 'SMS',      on: false },
-      ].map((item, i, arr) => {
-        const [on, setOn] = useState(item.on);
-        return (
-          <View key={item.label}>
-            <View className="flex-row items-center gap-x-3 px-4 py-3">
-              <View className={`w-8 h-8 rounded-xl ${item.bg} items-center justify-center`}>
-                <Ionicons name={item.icon as any} size={15} color={item.color} />
-              </View>
-              <AppText variant="bodySM" tone="default" className="flex-1 font-medium">{item.label}</AppText>
-              <Switch value={on} onValueChange={setOn}
-                trackColor={{ false: '#E2E8F0', true: '#E89851' }} thumbColor="#fff" />
-            </View>
-            {i < arr.length - 1 && <View className="h-px bg-border-subtle ml-14" />}
+          <View className="flex-row gap-x-1 flex-wrap">
+            <AppText variant="caption" tone="muted">Al continuar aceptas los</AppText>
+            <Link label="Términos de uso" size="sm" tone="muted" onPress={() => {}} />
+            <AppText variant="caption" tone="muted">y la</AppText>
+            <Link label="Privacidad" size="sm" tone="muted" onPress={() => {}} />
           </View>
-        );
-      })}
-    </View>
-
-    {/* Acciones */}
-    <View className="mx-4 mb-5 gap-y-3">
-      <PrimaryButton label="Guardar cambios" onPress={() => {}} size="lg" />
-      <Pressable
-        style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-        className="h-14 rounded-2xl border-2 border-error-500 items-center justify-center"
-      >
-        <View className="flex-row items-center gap-x-2">
-          <Ionicons name="log-out-outline" size={18} color="#EF4444" />
-          <AppText variant="button" tone="danger" className="font-bold">Cerrar sesión</AppText>
-        </View>
-      </Pressable>
-    </View>
-
-  </View>
-</View>
-
-    {/* ══════════════════════════════════════
-    8. CARDS — Fichajes
-══════════════════════════════════════ */}
-<View className="mb-10">
-  <SectionHeader title="Card" path="src/components/ui/Card.tsx" />
-  <Canvas>
-
-    {/* ── Tarjeta de fichaje activo ── */}
-    <SubLabel>Fichaje en curso</SubLabel>
-    <Card variant="elevated">
-      <View className="flex-row items-center justify-between mb-3">
-        <View className="flex-row items-center gap-x-2">
-          <View className="w-2 h-2 rounded-full bg-green-500" />
-          <AppText variant="bodySM" tone="muted" className="font-medium">En curso</AppText>
-        </View>
-        <Badge label="Hoy" variant="success" />
+        </Canvas>
       </View>
-      <View className="flex-row items-end justify-between">
-        <View>
-          <AppText variant="caption" tone="muted" className="uppercase tracking-wider mb-1">Tiempo trabajado</AppText>
-          <AppText variant="titleLG" tone="default" className="font-bold text-3xl">07:42:15</AppText>
-        </View>
-        <View className="items-end">
-          <AppText variant="caption" tone="muted">Entrada</AppText>
-          <AppText variant="bodySM" tone="default" className="font-semibold">08:00</AppText>
-        </View>
-      </View>
-    </Card>
-
-    {/* ── Tarjeta de empleado ── */}
-    <SubLabel>Tarjeta de empleado</SubLabel>
-    <Card onPress={() => {}}>
-      <View className="flex-row items-center gap-x-3">
-        <View className="w-11 h-11 rounded-full bg-1st-500 items-center justify-center">
-          <AppText variant="bodySM" tone="inverse" className="font-bold">AG</AppText>
-        </View>
-        <View className="flex-1">
-          <AppText variant="bodySM" tone="default" className="font-semibold">Ana García</AppText>
-          <AppText variant="caption" tone="muted">Supervisora · Turno mañana</AppText>
-        </View>
-        <View className="items-end gap-y-1">
-          <Badge label="Activa" variant="success" />
-          <AppText variant="caption" tone="muted">08:00 - 16:00</AppText>
-        </View>
-      </View>
-    </Card>
-
-    {/* ── Resumen del día ── */}
-    <SubLabel>Resumen del día</SubLabel>
-    <Card variant="elevated">
-      <View className="flex-row items-center justify-between mb-4">
-        <AppText variant="titleMD" tone="default" className="font-bold">Hoy</AppText>
-        <AppText variant="caption" tone="muted">Miércoles, 14 May</AppText>
-      </View>
-      <View className="flex-row justify-between">
-        {[
-          { label: 'Entrada',  value: '08:00', icon: 'log-in-outline',  color: '#22c55e' },
-          { label: 'Salida',   value: '—',     icon: 'log-out-outline', color: '#94A3B8' },
-          { label: 'Descanso', value: '30m',   icon: 'cafe-outline',    color: '#E89851' },
-          { label: 'Total',    value: '7h 42m',icon: 'time-outline',    color: '#3b82f6' },
-        ].map((item) => (
-          <View key={item.label} className="items-center gap-y-1">
-            <View className="w-9 h-9 rounded-xl bg-background-subtle items-center justify-center">
-              <Ionicons name={item.icon as any} size={17} color={item.color} />
-            </View>
-            <AppText variant="caption" tone="default" className="font-bold">{item.value}</AppText>
-            <AppText variant="caption" tone="muted">{item.label}</AppText>
-          </View>
-        ))}
-      </View>
-    </Card>
-
-    {/* ── Fichaje pendiente ── */}
-    <SubLabel>Fichaje pendiente / alerta</SubLabel>
-    <Card variant="outlined">
-      <View className="flex-row items-center gap-x-3">
-        <View className="w-9 h-9 rounded-xl bg-amber-100 items-center justify-center">
-          <Ionicons name="warning-outline" size={18} color="#f59e0b" />
-        </View>
-        <View className="flex-1">
-          <AppText variant="bodySM" tone="default" className="font-semibold">Fichaje incompleto</AppText>
-          <AppText variant="caption" tone="muted">Ayer no registraste la salida.</AppText>
-        </View>
-        <Link label="Corregir" tone="primary" size="sm" onPress={() => {}} />
-      </View>
-    </Card>
-
-    {/* ── Resumen mensual ── */}
-    <SubLabel>Resumen mensual</SubLabel>
-    <Card variant="elevated">
-      <View className="flex-row items-center justify-between mb-3">
-        <AppText variant="titleMD" tone="default" className="font-bold">Mayo 2026</AppText>
-        <Badge label="En curso" variant="primary" />
-      </View>
-      <View className="flex-row gap-x-4">
-        {[
-          { label: 'Días',      value: '14',   color: 'text-typography-0' },
-          { label: 'Horas',     value: '109h', color: 'text-1st-500'      },
-          { label: 'Extras',    value: '+3h',  color: 'text-green-600'    },
-          { label: 'Ausencias', value: '0',    color: 'text-typography-0' },
-        ].map((s) => (
-          <View key={s.label} className="flex-1 items-center">
-            <AppText variant="titleMD" className={`font-bold ${s.color}`}>{s.value}</AppText>
-            <AppText variant="caption" tone="muted" className="mt-0.5 text-center">{s.label}</AppText>
-          </View>
-        ))}
-      </View>
-    </Card>
-
-    {/* ── Turno programado ── */}
-    <SubLabel>Turno programado</SubLabel>
-    <Card onPress={() => {}}>
-      <View className="flex-row items-center gap-x-3">
-        <View className="w-10 h-10 rounded-xl bg-blue-100 items-center justify-center">
-          <Ionicons name="calendar-outline" size={19} color="#3b82f6" />
-        </View>
-        <View className="flex-1">
-          <AppText variant="bodySM" tone="default" className="font-semibold">Turno de mañana</AppText>
-          <AppText variant="caption" tone="muted">Jueves 15 May · 08:00 — 16:00</AppText>
-        </View>
-        <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
-      </View>
-    </Card>
-
-  </Canvas>
-</View>
 
       {/* ══════════════════════════════════════
-          9. USUARIOS (Display & Select)
+          7. INPUTS
+      ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader title="Inputs" path="src/components/ui/FormInput.tsx" />
+        <Canvas>
+          <SubLabel>Básico</SubLabel>
+          <FormInput
+            label="Nombre completo"
+            placeholder="Ej. Ana García"
+            value={inputValue}
+            onChangeText={setInputValue}
+            leftIcon={<Ionicons name="person-outline" size={17} color="#94A3B8" />}
+          />
+          <SubLabel>Buscador</SubLabel>
+          <FormInput
+            label="Buscar"
+            placeholder="Buscar fichaje, empleado..."
+            value={inputValue}
+            onChangeText={setInputValue}
+            leftIcon={<Ionicons name="search-outline" size={17} color="#94A3B8" />}
+            rightIcon={
+              inputValue.length > 0
+                ? <Pressable onPress={() => setInputValue('')}>
+                    <Ionicons name="close-circle" size={18} color="#94A3B8" />
+                  </Pressable>
+                : undefined
+            }
+          />
+          <SubLabel>Con éxito ✓</SubLabel>
+          <FormInput
+            label="Email"
+            placeholder="tu@correo.com"
+            value="ana@fichya.com"
+            onChangeText={() => {}}
+            leftIcon={<Ionicons name="mail-outline" size={17} color="#94A3B8" />}
+            successText="Email verificado correctamente"
+          />
+          <SubLabel>Con error</SubLabel>
+          <FormInput
+            label="Email"
+            placeholder="tu@correo.com"
+            value="ana@"
+            onChangeText={() => {}}
+            leftIcon={<Ionicons name="mail-outline" size={17} color="#94A3B8" />}
+            errorText="El email no tiene un formato válido"
+          />
+          <SubLabel>Contraseña con ojo</SubLabel>
+          <FormInput
+            label="Contraseña"
+            placeholder="Mínimo 8 caracteres"
+            value={passwordValue}
+            onChangeText={setPasswordValue}
+            isPassword
+            leftIcon={<Ionicons name="lock-closed-outline" size={17} color="#94A3B8" />}
+            helperText="Usa letras, números y símbolos."
+          />
+          <SubLabel>Confirmar contraseña</SubLabel>
+          <ConfirmPasswordInput password={passwordValue} />
+          <SubLabel>Teléfono (+34)</SubLabel>
+          <PhoneInput value={phoneValue} onChangeText={setPhoneValue} />
+          <SubLabel>Código OTP</SubLabel>
+          <OtpInput onComplete={(code) => console.log('Código:', code)} />
+          <SubLabel>OTP con error</SubLabel>
+          <OtpInput errorText="Código incorrecto. Inténtalo de nuevo." />
+        </Canvas>
+      </View>
+
+      {/* ══════════════════════════════════════
+          8. PROFILE SCREEN PREVIEW
+      ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader title="Profile Screen" path="src/components/ui/ProfileScreen.tsx" />
+        <View className="rounded-3xl bg-background-base border border-border-default overflow-hidden">
+
+          {/* Top bar */}
+          <View className="px-5 pt-5 pb-3 flex-row items-center justify-between">
+            <View>
+              <AppText variant="titleMD" tone="default" className="font-bold">Mi perfil</AppText>
+              <AppText variant="caption" tone="muted">FichYa · Mayo 2026</AppText>
+            </View>
+            <View className="flex-row items-center gap-x-2">
+              <Badge label="Supervisora" variant="neutral" />
+              <Pressable className="flex-row items-center gap-x-1.5 px-3 py-1.5 rounded-full bg-1st-500">
+                <Ionicons name="pencil" size={13} color="white" />
+                <AppText variant="caption" tone="inverse" className="font-semibold">Editar</AppText>
+              </Pressable>
+            </View>
+          </View>
+
+          {/* Avatar */}
+          <View className="items-center py-5 gap-y-2">
+            <View style={{ position: 'relative' }}>
+              <Image
+                source={{ uri: 'https://i.pravatar.cc/200?img=47' }}
+                style={{ width: 88, height: 88, borderRadius: 44 }}
+              />
+              <Pressable className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-1st-500 border-2 border-background-base items-center justify-center">
+                <Ionicons name="camera" size={12} color="white" />
+              </Pressable>
+            </View>
+            <AppText variant="titleMD" tone="default" className="font-bold mt-1">Ana García</AppText>
+            <AppText variant="bodySM" tone="muted">ana@fichya.com</AppText>
+            <Pressable className="flex-row items-center gap-x-1.5 px-4 py-1.5 rounded-full border border-1st-300 bg-1st-50 mt-1">
+              <Ionicons name="image-outline" size={13} color="#E89851" />
+              <AppText variant="caption" tone="primary" className="font-semibold">Añadir foto</AppText>
+            </Pressable>
+          </View>
+
+          {/* Stats */}
+          <View className="mx-4 mb-5 rounded-2xl bg-background-surface border border-border-default flex-row">
+            {[
+              { label: 'Fichajes',   value: '22',  color: 'text-1st-500'     },
+              { label: 'Pendientes', value: '1',   color: 'text-error-500'   },
+              { label: 'Horas',      value: '176', color: 'text-typography-0'},
+              { label: 'Extras',     value: '4h',  color: 'text-green-600'   },
+            ].map((s, i) => (
+              <View key={s.label} className={`flex-1 items-center py-3 ${i < 3 ? 'border-r border-border-subtle' : ''}`}>
+                <AppText variant="titleMD" className={`font-bold ${s.color}`}>{s.value}</AppText>
+                <AppText variant="caption" tone="muted" className="mt-0.5">{s.label}</AppText>
+              </View>
+            ))}
+          </View>
+
+          {/* Info rows */}
+          <View className="mx-4 mb-4 rounded-2xl bg-background-surface border border-border-default py-1">
+            {[
+              { icon: 'person-outline',           bg: 'bg-1st-100',   color: '#E89851', label: 'Nombre',     value: 'Ana García'    },
+              { icon: 'briefcase-outline',         bg: 'bg-slate-100', color: '#64748b', label: 'Cargo',      value: 'Supervisora'   },
+              { icon: 'mail-outline',              bg: 'bg-blue-100',  color: '#3b82f6', label: 'Email',      value: 'ana@fichya.com'},
+              { icon: 'calendar-outline',          bg: 'bg-amber-100', color: '#f59e0b', label: 'Nacimiento', value: '15/04/1992'    },
+              { icon: 'shield-checkmark-outline',  bg: 'bg-green-100', color: '#16a34a', label: '2FA',        value: 'Activado'      },
+            ].map((row, i, arr) => (
+              <View key={row.label}>
+                <View className="flex-row items-center gap-x-3 px-4 py-3">
+                  <View className={`w-8 h-8 rounded-xl ${row.bg} items-center justify-center`}>
+                    <Ionicons name={row.icon as any} size={15} color={row.color} />
+                  </View>
+                  <AppText variant="bodySM" tone="default" className="flex-1 font-medium">{row.label}</AppText>
+                  <View className="flex-row items-center gap-x-1">
+                    <AppText variant="caption" tone="muted">{row.value}</AppText>
+                    <Ionicons name="chevron-forward" size={13} color="#94A3B8" />
+                  </View>
+                </View>
+                {i < arr.length - 1 && <View className="h-px bg-border-subtle ml-14" />}
+              </View>
+            ))}
+          </View>
+
+          {/* Notificaciones — SIN useState dentro de map */}
+          <View className="mx-4 mb-4 rounded-2xl bg-background-surface border border-border-default py-1">
+            <View className="px-4 pt-2 pb-1">
+              <AppText variant="caption" tone="muted" className="uppercase tracking-widest font-semibold">Notificaciones</AppText>
+            </View>
+            <NotificationToggleRow icon="document-text-outline" label="Fichajes" defaultOn={true}  />
+            <View className="h-px bg-border-subtle ml-14" />
+            <NotificationToggleRow icon="mail-outline"          label="Email"    defaultOn={false} />
+            <View className="h-px bg-border-subtle ml-14" />
+            <NotificationToggleRow icon="chatbubble-outline"    label="SMS"      defaultOn={false} />
+          </View>
+
+          {/* Acciones */}
+          <View className="mx-4 mb-5 gap-y-3">
+            <PrimaryButton label="Guardar cambios" onPress={() => {}} size="lg" />
+            <Pressable
+              style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+              className="h-14 rounded-2xl border-2 border-error-500 items-center justify-center"
+            >
+              <View className="flex-row items-center gap-x-2">
+                <Ionicons name="log-out-outline" size={18} color="#EF4444" />
+                <AppText variant="button" tone="danger" className="font-bold">Cerrar sesión</AppText>
+              </View>
+            </Pressable>
+          </View>
+
+        </View>
+      </View>
+
+      {/* ══════════════════════════════════════
+          9. CARDS — Fichajes
+      ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader title="Card" path="src/components/ui/Card.tsx" />
+        <Canvas>
+          <SubLabel>Fichaje en curso</SubLabel>
+          <Card variant="elevated">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center gap-x-2">
+                <View className="w-2 h-2 rounded-full bg-green-500" />
+                <AppText variant="bodySM" tone="muted" className="font-medium">En curso</AppText>
+              </View>
+              <Badge label="Hoy" variant="success" />
+            </View>
+            <View className="flex-row items-end justify-between">
+              <View>
+                <AppText variant="caption" tone="muted" className="uppercase tracking-wider mb-1">Tiempo trabajado</AppText>
+                <AppText variant="titleLG" tone="default" className="font-bold text-3xl">07:42:15</AppText>
+              </View>
+              <View className="items-end">
+                <AppText variant="caption" tone="muted">Entrada</AppText>
+                <AppText variant="bodySM" tone="default" className="font-semibold">08:00</AppText>
+              </View>
+            </View>
+          </Card>
+
+          <SubLabel>Tarjeta de empleado</SubLabel>
+          <Card onPress={() => {}}>
+            <View className="flex-row items-center gap-x-3">
+              <View className="w-11 h-11 rounded-full bg-1st-500 items-center justify-center">
+                <AppText variant="bodySM" tone="inverse" className="font-bold">AG</AppText>
+              </View>
+              <View className="flex-1">
+                <AppText variant="bodySM" tone="default" className="font-semibold">Ana García</AppText>
+                <AppText variant="caption" tone="muted">Supervisora · Turno mañana</AppText>
+              </View>
+              <View className="items-end gap-y-1">
+                <Badge label="Activa" variant="success" />
+                <AppText variant="caption" tone="muted">08:00 - 16:00</AppText>
+              </View>
+            </View>
+          </Card>
+
+          <SubLabel>Resumen del día</SubLabel>
+          <Card variant="elevated">
+            <View className="flex-row items-center justify-between mb-4">
+              <AppText variant="titleMD" tone="default" className="font-bold">Hoy</AppText>
+              <AppText variant="caption" tone="muted">Miércoles, 14 May</AppText>
+            </View>
+            <View className="flex-row justify-between">
+              {[
+                { label: 'Entrada',  value: '08:00',  icon: 'log-in-outline',  color: '#22c55e' },
+                { label: 'Salida',   value: '—',      icon: 'log-out-outline', color: '#94A3B8' },
+                { label: 'Descanso', value: '30m',    icon: 'cafe-outline',    color: '#E89851' },
+                { label: 'Total',    value: '7h 42m', icon: 'time-outline',    color: '#3b82f6' },
+              ].map((item) => (
+                <View key={item.label} className="items-center gap-y-1">
+                  <View className="w-9 h-9 rounded-xl bg-background-subtle items-center justify-center">
+                    <Ionicons name={item.icon as any} size={17} color={item.color} />
+                  </View>
+                  <AppText variant="caption" tone="default" className="font-bold">{item.value}</AppText>
+                  <AppText variant="caption" tone="muted">{item.label}</AppText>
+                </View>
+              ))}
+            </View>
+          </Card>
+
+          <SubLabel>Fichaje pendiente</SubLabel>
+          <Card variant="outlined">
+            <View className="flex-row items-center gap-x-3">
+              <View className="w-9 h-9 rounded-xl bg-amber-100 items-center justify-center">
+                <Ionicons name="warning-outline" size={18} color="#f59e0b" />
+              </View>
+              <View className="flex-1">
+                <AppText variant="bodySM" tone="default" className="font-semibold">Fichaje incompleto</AppText>
+                <AppText variant="caption" tone="muted">Ayer no registraste la salida.</AppText>
+              </View>
+              <Link label="Corregir" tone="primary" size="sm" onPress={() => {}} />
+            </View>
+          </Card>
+
+          <SubLabel>Resumen mensual</SubLabel>
+          <Card variant="elevated">
+            <View className="flex-row items-center justify-between mb-3">
+              <AppText variant="titleMD" tone="default" className="font-bold">Mayo 2026</AppText>
+              <Badge label="En curso" variant="primary" />
+            </View>
+            <View className="flex-row gap-x-4">
+              {[
+                { label: 'Días',      value: '14',   color: 'text-typography-0' },
+                { label: 'Horas',     value: '109h', color: 'text-1st-500'      },
+                { label: 'Extras',    value: '+3h',  color: 'text-green-600'    },
+                { label: 'Ausencias', value: '0',    color: 'text-typography-0' },
+              ].map((s) => (
+                <View key={s.label} className="flex-1 items-center">
+                  <AppText variant="titleMD" className={`font-bold ${s.color}`}>{s.value}</AppText>
+                  <AppText variant="caption" tone="muted" className="mt-0.5 text-center">{s.label}</AppText>
+                </View>
+              ))}
+            </View>
+          </Card>
+
+          <SubLabel>Turno programado</SubLabel>
+          <Card onPress={() => {}}>
+            <View className="flex-row items-center gap-x-3">
+              <View className="w-10 h-10 rounded-xl bg-blue-100 items-center justify-center">
+                <Ionicons name="calendar-outline" size={19} color="#3b82f6" />
+              </View>
+              <View className="flex-1">
+                <AppText variant="bodySM" tone="default" className="font-semibold">Turno de mañana</AppText>
+                <AppText variant="caption" tone="muted">Jueves 15 May · 08:00 — 16:00</AppText>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
+            </View>
+          </Card>
+        </Canvas>
+      </View>
+
+      {/* ══════════════════════════════════════
+          10. USUARIOS
       ══════════════════════════════════════ */}
       <View className="mb-10">
         <SectionHeader title="Componentes de Usuario" path="src/components/ui/" />
@@ -607,137 +536,71 @@ const [activeTab, setActiveTab] = useState('empleados');
           <UserDisplayRow
             name="Herland Antezana"
             avatar="https://i.pravatar.cc/300"
-            onPress={() => { }}
+            onPress={() => {}}
           />
-
           <SubLabel>UserSelectButton</SubLabel>
-          <UserSelectButton onPress={() => { }} />
+          <UserSelectButton onPress={() => {}} />
         </Canvas>
       </View>
-{/* ══════════════════════════════════════
-    COMPONENTES ADMIN / SUPERADMIN
-══════════════════════════════════════ */}
-<View className="mb-10">
-  <SectionHeader title="Admin Components" path="src/components/ui/" />
-  <Canvas>
- 
-    {/* ── SearchBar ── */}
-    <SubLabel>SearchBar</SubLabel>
-    <SearchBar
-      value={searchValue}
-      onChangeText={setSearchValue}
-      placeholder="Buscar empleado, fichaje..."
-    />
- 
-    {/* ── StatsBar ── */}
-    <SubLabel>StatsBar</SubLabel>
-    <StatsBar stats={[
-      { label: 'Total',      value: '12', color: 'text-typography-0' },
-      { label: 'En turno',   value: '7',  color: 'text-green-600'    },
-      { label: 'Pendientes', value: '2',  color: 'text-error-500'    },
-      { label: 'Libres',     value: '3',  color: 'text-typography-100'},
-    ]} />
- 
-    {/* ── TabBar ── */}
-    <SubLabel>TabBar</SubLabel>
-    <TabBar
-      tabs={[
-        { key: 'empleados',  label: 'Empleados',  icon: 'people-outline'      },
-        { key: 'fichajes',   label: 'Fichajes',   icon: 'time-outline'        },
-        { key: 'pendientes', label: 'Pendientes', icon: 'alert-circle-outline', badge: 2 },
-      ]}
-      active={activeTab}
-      onChange={setActiveTab}
-    />
- 
-    {/* ── EmployeeCard ── */}
-    <SubLabel>EmployeeCard</SubLabel>
-    <EmployeeCard
-      name="Ana García"
-      role="Supervisora"
-      status="en_turno"
-      entry="08:00"
-      hours="7h 42m"
-      centro="Madrid Norte"
-      onPress={() => {}}
-      onEdit={() => {}}
-    />
-    <EmployeeCard
-      name="Carlos Pérez"
-      role="Empleado"
-      status="activo"
-      entry="09:00"
-      exit="17:00"
-      hours="6h 10m"
-      onPress={() => {}}
-      onEdit={() => {}}
-    />
-    <EmployeeCard
-      name="María López"
-      role="Empleada"
-      status="vacacional"
-      onPress={() => {}}
-    />
-    <EmployeeCard
-      name="Sara Ruiz"
-      role="Empleada"
-      status="pendiente"
-      entry="08:30"
-      onPress={() => {}}
-      onEdit={() => {}}
-    />
- 
-    {/* ── FichajeRow ── */}
-    <SubLabel>FichajeRow</SubLabel>
-    <FichajeRow
-      name="Ana García"
-      date="Hoy, 14 May"
-      entry="08:00"
-      exit="16:02"
-      total="8h 02m"
-      status="completo"
-    />
-    <FichajeRow
-      name="Carlos Pérez"
-      date="Hoy, 14 May"
-      entry="09:00"
-      total="En curso"
-      status="en_curso"
-    />
-    <FichajeRow
-      name="Sara Ruiz"
-      date="Ayer, 13 May"
-      entry="08:30"
-      status="pendiente"
-      issue="Salida no registrada"
-      onApprove={() => {}}
-      onReject={() => {}}
-    />
- 
-    {/* ── CentroCard ── */}
-    <SubLabel>CentroCard</SubLabel>
-    <CentroCard
-      name="Centro Madrid Norte"
-      location="Madrid"
-      employees={24}
-      admins={2}
-      active={true}
-      onManage={() => {}}
-      onEdit={() => {}}
-    />
-    <CentroCard
-      name="Centro Sevilla"
-      location="Sevilla"
-      employees={9}
-      admins={1}
-      active={false}
-      onManage={() => {}}
-      onEdit={() => {}}
-    />
- 
-  </Canvas>
-</View>
- 
+
+      {/* ══════════════════════════════════════
+          11. ADMIN COMPONENTS
+      ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader title="Admin Components" path="src/components/ui/" />
+        <Canvas>
+
+          <SubLabel>SearchBar</SubLabel>
+          <SearchBar
+            value={searchValue}
+            onChangeText={setSearchValue}
+            placeholder="Buscar empleado, fichaje..."
+          />
+
+          <SubLabel>StatsBar</SubLabel>
+          <StatsBar stats={[
+            { label: 'Total',      value: '12', color: 'text-typography-0'  },
+            { label: 'En turno',   value: '7',  color: 'text-green-600'     },
+            { label: 'Pendientes', value: '2',  color: 'text-error-500'     },
+            { label: 'Libres',     value: '3',  color: 'text-typography-100'},
+          ]} />
+
+          <SubLabel>TabBar con contenido</SubLabel>
+          <TabBar
+            tabs={[
+              { key: 'empleados',  label: 'Empleados',  icon: 'people-outline'                 },
+              { key: 'fichajes',   label: 'Fichajes',   icon: 'time-outline'                   },
+              { key: 'pendientes', label: 'Pendientes', icon: 'alert-circle-outline', badge: 2 },
+            ]}
+            active={activeTab}
+            onChange={setActiveTab}
+          />
+
+          {activeTab === 'empleados' && (
+  <View className="gap-y-3">
+    <EmployeeCard name="Ana García" role="Supervisora" status="en_turno" entry="08:00" hours="7h 42m" onPress={() => {}} />
+    <EmployeeCard name="Carlos Pérez" role="Empleado" status="activo" entry="09:00" onPress={() => {}} />
+  </View>
+)}
+
+{activeTab === 'fichajes' && (
+  <View className="p-4 bg-background-surface rounded-2xl border border-border-default">
+    <AppText variant="bodySM" tone="muted">Fichajes del día</AppText>
+  </View>
+)}
+
+{activeTab === 'pendientes' && (
+  <View className="p-4 bg-background-surface rounded-2xl border border-border-default">
+    <AppText variant="bodySM" tone="muted">Pendientes</AppText>
+  </View>
+)}
+          <SubLabel>CentroCard</SubLabel>
+          <CentroCard name="Centro Madrid Norte" location="Madrid"  employees={24} admins={2} active={true}  onManage={() => {}} onEdit={() => {}} />
+          <CentroCard name="Centro Sevilla"       location="Sevilla" employees={9}  admins={1} active={false} onManage={() => {}} onEdit={() => {}} />
+
+        </Canvas>
+      </View>
+
     </ScrollView>
   );
 }
