@@ -16,7 +16,15 @@ import { SaveButton } from '../components/ui/SaveButton';
 import { UserDisplayRow } from '../components/ui/UserDisplayRow';
 import { UserSelectButton } from '../components/ui/UserSelectButton';
 import { Heading1, Heading2, Heading3, Body, Caption, Label } from '../components/ui/Typography';
-
+// ─────────────────────────────────────────────
+import { EmployeeCard } from '../components/ui/EmployeeCard';
+import { FichajeRow } from '../components/ui/FichajeRow';
+import { CentroCard } from '../components/ui/CentroCard';
+import { StatsBar } from '../components/ui/StatsBar';
+import { TabBar } from '../components/ui/TabBar';
+import { SearchBar } from '../components/ui/SearchBar';
+ 
+// ─────────────────────────────────────────────
 // ─────────────────────────────────────────────
 // Helpers de layout del catálogo
 // ─────────────────────────────────────────────
@@ -85,6 +93,8 @@ export default function ComponentsShowcaseScreen() {
   const [inputValue, setInputValue] = useState('');
   const [passwordValue, setPasswordValue] = useState('');
   const [phoneValue, setPhoneValue] = useState('');
+  const [searchValue, setSearchValue] = useState('');
+const [activeTab, setActiveTab] = useState('empleados');
 
   return (
     <ScrollView
@@ -604,7 +614,130 @@ export default function ComponentsShowcaseScreen() {
           <UserSelectButton onPress={() => { }} />
         </Canvas>
       </View>
-
+{/* ══════════════════════════════════════
+    COMPONENTES ADMIN / SUPERADMIN
+══════════════════════════════════════ */}
+<View className="mb-10">
+  <SectionHeader title="Admin Components" path="src/components/ui/" />
+  <Canvas>
+ 
+    {/* ── SearchBar ── */}
+    <SubLabel>SearchBar</SubLabel>
+    <SearchBar
+      value={searchValue}
+      onChangeText={setSearchValue}
+      placeholder="Buscar empleado, fichaje..."
+    />
+ 
+    {/* ── StatsBar ── */}
+    <SubLabel>StatsBar</SubLabel>
+    <StatsBar stats={[
+      { label: 'Total',      value: '12', color: 'text-typography-0' },
+      { label: 'En turno',   value: '7',  color: 'text-green-600'    },
+      { label: 'Pendientes', value: '2',  color: 'text-error-500'    },
+      { label: 'Libres',     value: '3',  color: 'text-typography-100'},
+    ]} />
+ 
+    {/* ── TabBar ── */}
+    <SubLabel>TabBar</SubLabel>
+    <TabBar
+      tabs={[
+        { key: 'empleados',  label: 'Empleados',  icon: 'people-outline'      },
+        { key: 'fichajes',   label: 'Fichajes',   icon: 'time-outline'        },
+        { key: 'pendientes', label: 'Pendientes', icon: 'alert-circle-outline', badge: 2 },
+      ]}
+      active={activeTab}
+      onChange={setActiveTab}
+    />
+ 
+    {/* ── EmployeeCard ── */}
+    <SubLabel>EmployeeCard</SubLabel>
+    <EmployeeCard
+      name="Ana García"
+      role="Supervisora"
+      status="en_turno"
+      entry="08:00"
+      hours="7h 42m"
+      centro="Madrid Norte"
+      onPress={() => {}}
+      onEdit={() => {}}
+    />
+    <EmployeeCard
+      name="Carlos Pérez"
+      role="Empleado"
+      status="activo"
+      entry="09:00"
+      exit="17:00"
+      hours="6h 10m"
+      onPress={() => {}}
+      onEdit={() => {}}
+    />
+    <EmployeeCard
+      name="María López"
+      role="Empleada"
+      status="vacacional"
+      onPress={() => {}}
+    />
+    <EmployeeCard
+      name="Sara Ruiz"
+      role="Empleada"
+      status="pendiente"
+      entry="08:30"
+      onPress={() => {}}
+      onEdit={() => {}}
+    />
+ 
+    {/* ── FichajeRow ── */}
+    <SubLabel>FichajeRow</SubLabel>
+    <FichajeRow
+      name="Ana García"
+      date="Hoy, 14 May"
+      entry="08:00"
+      exit="16:02"
+      total="8h 02m"
+      status="completo"
+    />
+    <FichajeRow
+      name="Carlos Pérez"
+      date="Hoy, 14 May"
+      entry="09:00"
+      total="En curso"
+      status="en_curso"
+    />
+    <FichajeRow
+      name="Sara Ruiz"
+      date="Ayer, 13 May"
+      entry="08:30"
+      status="pendiente"
+      issue="Salida no registrada"
+      onApprove={() => {}}
+      onReject={() => {}}
+    />
+ 
+    {/* ── CentroCard ── */}
+    <SubLabel>CentroCard</SubLabel>
+    <CentroCard
+      name="Centro Madrid Norte"
+      location="Madrid"
+      employees={24}
+      admins={2}
+      active={true}
+      onManage={() => {}}
+      onEdit={() => {}}
+    />
+    <CentroCard
+      name="Centro Sevilla"
+      location="Sevilla"
+      employees={9}
+      admins={1}
+      active={false}
+      onManage={() => {}}
+      onEdit={() => {}}
+    />
+ 
+  </Canvas>
+</View>
+ 
     </ScrollView>
   );
 }
