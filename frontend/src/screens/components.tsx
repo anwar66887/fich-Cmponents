@@ -460,98 +460,132 @@ export default function ComponentsShowcaseScreen() {
   </View>
 </View>
 
-      {/* ══════════════════════════════════════
-          8. CARDS
-      ══════════════════════════════════════ */}
-      <View className="mb-10">
-        <SectionHeader title="Card" path="src/components/ui/Card.tsx" />
-        <Canvas>
+    {/* ══════════════════════════════════════
+    8. CARDS — Fichajes
+══════════════════════════════════════ */}
+<View className="mb-10">
+  <SectionHeader title="Card" path="src/components/ui/Card.tsx" />
+  <Canvas>
 
-          {/* Default */}
-          <SubLabel>Default con Footer</SubLabel>
-          <Card>
-            <View className="flex-row items-center gap-x-3 mb-3">
-              <View className="w-10 h-10 rounded-full bg-1st-100 items-center justify-center">
-                <Ionicons name="location-outline" size={20} color="#E89851" />
-              </View>
-              <View className="flex-1">
-                <AppText variant="titleMD" tone="default">Mountain Adventure</AppText>
-                <AppText variant="caption" tone="muted">Sierra Nevada · 2 días</AppText>
-              </View>
-              <Badge label="Activo" variant="success" uppercase />
-            </View>
-            <AppText variant="bodySM" tone="muted" className="leading-relaxed">
-              Explora experiencias premium al aire libre con guías certificados y equipamiento incluido.
-            </AppText>
-            <CardFooter>
-              <AppText variant="caption" tone="muted">Próximo: 15 Jun</AppText>
-              <Link label="Ver detalles" tone="primary" onPress={() => {}} />
-            </CardFooter>
-          </Card>
-
-          {/* Elevated */}
-          <SubLabel>Elevated</SubLabel>
-          <Card variant="elevated">
-            <View className="flex-row items-start justify-between mb-2">
-              <AppText variant="titleMD" tone="default">Resumen mensual</AppText>
-              <Badge label="Mayo" variant="neutral" />
-            </View>
-            <View className="flex-row gap-x-6 mt-2">
-              <View>
-                <AppText variant="caption" tone="muted" className="uppercase tracking-wider">Fichas</AppText>
-                <AppText variant="titleLG" tone="default" className="font-bold">128</AppText>
-              </View>
-              <View>
-                <AppText variant="caption" tone="muted" className="uppercase tracking-wider">Pendientes</AppText>
-                <AppText variant="titleLG" tone="danger" className="font-bold">4</AppText>
-              </View>
-              <View>
-                <AppText variant="caption" tone="muted" className="uppercase tracking-wider">Completadas</AppText>
-                <AppText variant="titleLG" tone="primary" className="font-bold">124</AppText>
-              </View>
-            </View>
-          </Card>
-
-          {/* Outlined */}
-          <SubLabel>Outlined</SubLabel>
-          <Card variant="outlined">
-            <View className="flex-row items-center gap-x-3">
-              <Ionicons name="alert-circle-outline" size={22} color="#E89851" />
-              <View className="flex-1">
-                <AppText variant="bodySM" tone="default" className="font-semibold">Acción requerida</AppText>
-                <AppText variant="caption" tone="muted">Completa tu perfil para continuar.</AppText>
-              </View>
-            </View>
-          </Card>
-
-          {/* Filled */}
-          <SubLabel>Filled</SubLabel>
-          <Card variant="filled">
-            <View className="flex-row items-center gap-x-3">
-              <Ionicons name="checkmark-circle-outline" size={22} color="#16a34a" />
-              <AppText variant="bodySM" tone="default">Pago procesado correctamente.</AppText>
-            </View>
-          </Card>
-
-          {/* Pressable */}
-          <SubLabel>Pressable (tappable)</SubLabel>
-          <Card onPress={() => {}}>
-            <View className="flex-row items-center justify-between">
-              <View className="flex-row items-center gap-x-3">
-                <View className="w-9 h-9 rounded-xl bg-1st-500 items-center justify-center">
-                  <Ionicons name="document-text-outline" size={18} color="white" />
-                </View>
-                <View>
-                  <AppText variant="bodySM" tone="default" className="font-semibold">Ficha #2024-087</AppText>
-                  <AppText variant="caption" tone="muted">Modificado hace 2h</AppText>
-                </View>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
-            </View>
-          </Card>
-
-        </Canvas>
+    {/* ── Tarjeta de fichaje activo ── */}
+    <SubLabel>Fichaje en curso</SubLabel>
+    <Card variant="elevated">
+      <View className="flex-row items-center justify-between mb-3">
+        <View className="flex-row items-center gap-x-2">
+          <View className="w-2 h-2 rounded-full bg-green-500" />
+          <AppText variant="bodySM" tone="muted" className="font-medium">En curso</AppText>
+        </View>
+        <Badge label="Hoy" variant="success" />
       </View>
+      <View className="flex-row items-end justify-between">
+        <View>
+          <AppText variant="caption" tone="muted" className="uppercase tracking-wider mb-1">Tiempo trabajado</AppText>
+          <AppText variant="titleLG" tone="default" className="font-bold text-3xl">07:42:15</AppText>
+        </View>
+        <View className="items-end">
+          <AppText variant="caption" tone="muted">Entrada</AppText>
+          <AppText variant="bodySM" tone="default" className="font-semibold">08:00</AppText>
+        </View>
+      </View>
+    </Card>
+
+    {/* ── Tarjeta de empleado ── */}
+    <SubLabel>Tarjeta de empleado</SubLabel>
+    <Card onPress={() => {}}>
+      <View className="flex-row items-center gap-x-3">
+        <View className="w-11 h-11 rounded-full bg-1st-500 items-center justify-center">
+          <AppText variant="bodySM" tone="inverse" className="font-bold">AG</AppText>
+        </View>
+        <View className="flex-1">
+          <AppText variant="bodySM" tone="default" className="font-semibold">Ana García</AppText>
+          <AppText variant="caption" tone="muted">Supervisora · Turno mañana</AppText>
+        </View>
+        <View className="items-end gap-y-1">
+          <Badge label="Activa" variant="success" />
+          <AppText variant="caption" tone="muted">08:00 - 16:00</AppText>
+        </View>
+      </View>
+    </Card>
+
+    {/* ── Resumen del día ── */}
+    <SubLabel>Resumen del día</SubLabel>
+    <Card variant="elevated">
+      <View className="flex-row items-center justify-between mb-4">
+        <AppText variant="titleMD" tone="default" className="font-bold">Hoy</AppText>
+        <AppText variant="caption" tone="muted">Miércoles, 14 May</AppText>
+      </View>
+      <View className="flex-row justify-between">
+        {[
+          { label: 'Entrada',  value: '08:00', icon: 'log-in-outline',  color: '#22c55e' },
+          { label: 'Salida',   value: '—',     icon: 'log-out-outline', color: '#94A3B8' },
+          { label: 'Descanso', value: '30m',   icon: 'cafe-outline',    color: '#E89851' },
+          { label: 'Total',    value: '7h 42m',icon: 'time-outline',    color: '#3b82f6' },
+        ].map((item) => (
+          <View key={item.label} className="items-center gap-y-1">
+            <View className="w-9 h-9 rounded-xl bg-background-subtle items-center justify-center">
+              <Ionicons name={item.icon as any} size={17} color={item.color} />
+            </View>
+            <AppText variant="caption" tone="default" className="font-bold">{item.value}</AppText>
+            <AppText variant="caption" tone="muted">{item.label}</AppText>
+          </View>
+        ))}
+      </View>
+    </Card>
+
+    {/* ── Fichaje pendiente ── */}
+    <SubLabel>Fichaje pendiente / alerta</SubLabel>
+    <Card variant="outlined">
+      <View className="flex-row items-center gap-x-3">
+        <View className="w-9 h-9 rounded-xl bg-amber-100 items-center justify-center">
+          <Ionicons name="warning-outline" size={18} color="#f59e0b" />
+        </View>
+        <View className="flex-1">
+          <AppText variant="bodySM" tone="default" className="font-semibold">Fichaje incompleto</AppText>
+          <AppText variant="caption" tone="muted">Ayer no registraste la salida.</AppText>
+        </View>
+        <Link label="Corregir" tone="primary" size="sm" onPress={() => {}} />
+      </View>
+    </Card>
+
+    {/* ── Resumen mensual ── */}
+    <SubLabel>Resumen mensual</SubLabel>
+    <Card variant="elevated">
+      <View className="flex-row items-center justify-between mb-3">
+        <AppText variant="titleMD" tone="default" className="font-bold">Mayo 2026</AppText>
+        <Badge label="En curso" variant="primary" />
+      </View>
+      <View className="flex-row gap-x-4">
+        {[
+          { label: 'Días',      value: '14',   color: 'text-typography-0' },
+          { label: 'Horas',     value: '109h', color: 'text-1st-500'      },
+          { label: 'Extras',    value: '+3h',  color: 'text-green-600'    },
+          { label: 'Ausencias', value: '0',    color: 'text-typography-0' },
+        ].map((s) => (
+          <View key={s.label} className="flex-1 items-center">
+            <AppText variant="titleMD" className={`font-bold ${s.color}`}>{s.value}</AppText>
+            <AppText variant="caption" tone="muted" className="mt-0.5 text-center">{s.label}</AppText>
+          </View>
+        ))}
+      </View>
+    </Card>
+
+    {/* ── Turno programado ── */}
+    <SubLabel>Turno programado</SubLabel>
+    <Card onPress={() => {}}>
+      <View className="flex-row items-center gap-x-3">
+        <View className="w-10 h-10 rounded-xl bg-blue-100 items-center justify-center">
+          <Ionicons name="calendar-outline" size={19} color="#3b82f6" />
+        </View>
+        <View className="flex-1">
+          <AppText variant="bodySM" tone="default" className="font-semibold">Turno de mañana</AppText>
+          <AppText variant="caption" tone="muted">Jueves 15 May · 08:00 — 16:00</AppText>
+        </View>
+        <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
+      </View>
+    </Card>
+
+  </Canvas>
+</View>
 
       {/* ══════════════════════════════════════
           9. USUARIOS (Display & Select)
