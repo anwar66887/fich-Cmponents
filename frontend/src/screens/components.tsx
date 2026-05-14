@@ -10,7 +10,7 @@ import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { SecondaryButton } from '../components/ui/SecondaryButton';
 import { Badge } from '../components/ui/Badge';
 import { Link } from '../components/ui/Link';
-import { FormInput } from '../components/ui/FormInput';
+import { FormInput, ConfirmPasswordInput, PhoneInput, OtpInput } from '../components/ui/FormInput';
 import { InputField } from '../components/ui/InputField';
 import { SaveButton } from '../components/ui/SaveButton';
 import { UserDisplayRow } from '../components/ui/UserDisplayRow';
@@ -84,6 +84,7 @@ export default function ComponentsShowcaseScreen() {
   const insets = useSafeAreaInsets();
   const [inputValue, setInputValue] = useState('');
   const [passwordValue, setPasswordValue] = useState('');
+  const [phoneValue, setPhoneValue] = useState('');
 
   return (
     <ScrollView
@@ -250,47 +251,88 @@ export default function ComponentsShowcaseScreen() {
   </Canvas>
 </View>
 
-      {/* ══════════════════════════════════════
-          7. INPUTS (FormInput & InputField)
-      ══════════════════════════════════════ */}
-      <View className="mb-10">
-        <SectionHeader title="Inputs" path="src/components/ui/" />
-        <Canvas>
-          <SubLabel>FormInput Básico</SubLabel>
-          <FormInput
-            label="Nombre completo"
-            placeholder="Ej. Ana García"
-            value={inputValue}
-            onChangeText={setInputValue}
-          />
+     {/* ══════════════════════════════════════
+    7. INPUTS
+══════════════════════════════════════ */}
+<View className="mb-10">
+  <SectionHeader title="Inputs" path="src/components/ui/FormInput.tsx" />
+  <Canvas>
 
-          <SubLabel>FormInput con icono & helper</SubLabel>
-          <FormInput
-            label="Buscar"
-            placeholder="Buscar ficha..."
-            helperText="Escribe al menos 3 caracteres."
-            leftIcon={<Ionicons name="search-outline" size={18} color="#94A3B8" />}
-          />
+    <SubLabel>Básico</SubLabel>
+    <FormInput
+      label="Nombre completo"
+      placeholder="Ej. Ana García"
+      value={inputValue}
+      onChangeText={setInputValue}
+      leftIcon={<Ionicons name="person-outline" size={17} color="#94A3B8" />}
+    />
+<SubLabel>Buscador</SubLabel>
+<FormInput
+  label="Buscar"
+  placeholder="Buscar fichaje, empleado..."
+  value={inputValue}
+  onChangeText={setInputValue}
+  leftIcon={<Ionicons name="search-outline" size={17} color="#94A3B8" />}
+  rightIcon={
+    inputValue.length > 0
+      ? <Pressable onPress={() => setInputValue('')}>
+          <Ionicons name="close-circle" size={18} color="#94A3B8" />
+        </Pressable>
+      : undefined
+  }
+/>
+    <SubLabel>Con estado éxito ✓</SubLabel>
+    <FormInput
+      label="Email"
+      placeholder="tu@correo.com"
+      value="ana@fichya.com"
+      onChangeText={() => {}}
+      leftIcon={<Ionicons name="mail-outline" size={17} color="#94A3B8" />}
+      successText="Email verificado correctamente"
+    />
 
-          <SubLabel>InputField (Estándar)</SubLabel>
-          <InputField
-            label="Correo electrónico"
-            placeholder="ejemplo@correo.com"
-            value=""
-            onChangeText={() => { }}
-          />
+    <SubLabel>Con error</SubLabel>
+    <FormInput
+      label="Email"
+      placeholder="tu@correo.com"
+      value="ana@"
+      onChangeText={() => {}}
+      leftIcon={<Ionicons name="mail-outline" size={17} color="#94A3B8" />}
+      errorText="El email no tiene un formato válido"
+    />
 
-          <SubLabel>InputField (Contraseña)</SubLabel>
-          <InputField
-            label="Contraseña"
-            placeholder="••••••••"
-            secureTextEntry
-            value=""
-            onChangeText={() => { }}
-          />
-        </Canvas>
-      </View>
+    <SubLabel>Contraseña con ojo</SubLabel>
+    <FormInput
+      label="Contraseña"
+      placeholder="Mínimo 8 caracteres"
+      value={passwordValue}
+      onChangeText={setPasswordValue}
+      isPassword
+      leftIcon={<Ionicons name="lock-closed-outline" size={17} color="#94A3B8" />}
+      helperText="Usa letras, números y símbolos."
+    />
 
+    <SubLabel>Confirmar contraseña</SubLabel>
+    <ConfirmPasswordInput password={passwordValue} />
+
+    <SubLabel>Teléfono (+34)</SubLabel>
+    <PhoneInput
+      value={phoneValue}
+      onChangeText={setPhoneValue}
+    />
+
+    <SubLabel>Código de verificación OTP</SubLabel>
+    <OtpInput
+      onComplete={(code) => console.log('Código:', code)}
+    />
+
+    <SubLabel>OTP con error</SubLabel>
+    <OtpInput
+      errorText="Código incorrecto. Inténtalo de nuevo."
+    />
+
+  </Canvas>
+</View>
    {/* ══════════════════════════════════════
     PROFILE SCREEN PREVIEW
 ══════════════════════════════════════ */}
