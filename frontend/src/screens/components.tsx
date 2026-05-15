@@ -21,14 +21,16 @@ import { CentroCard } from '../components/ui/CentroCard';
 import { StatsBar } from '../components/ui/StatsBar';
 import { TabBar } from '../components/ui/TabBar';
 import { SearchBar } from '../components/ui/SearchBar';
-import FicharButton from "../components/ui/FicharButton";
-import TwoFactorStep from "../components/ui/TwoFactorStep";
-import FiveDigitCodeInput from "../components/ui/FiveDigitCodeInput";
-import TwoFactorSuccess from "../components/ui/TwoFactorSuccess";
-import ResendTimer from "../components/ui/ResendTimer";
-import TopTabs from "../components/ui/TopTabs";
-import Toggle from '../components/ui/Toggle';
-import { UserSelect } from "../components/ui/UserSelect";
+
+import {
+  ScreenHeader,
+  FilterBar,
+  FichajeEditRow,
+  EmployeeStatusRow,
+  UserRoleRow,
+  PendingApprovalRow,
+} from '../components/ui/AdminComponents';
+/* >>>>>>> 37d0123 (Add AdminComp..) */
 
 // ─────────────────────────────────────────────
 // Helpers
@@ -781,6 +783,87 @@ export default function ComponentsShowcaseScreen() {
         </Canvas>
       </View>
 
+
+
+// ═══════════════════════════════════════════════════════
+// 2. SECCIÓN 
+// ═══════════════════════════════════════════════════════
+
+{/* ══════════════════════════════════════
+    12. ADMIN SCREENS COMPONENTS
+══════════════════════════════════════ */}
+<View className="mb-10">
+  <SectionHeader title="Admin Screens" path="src/components/ui/AdminComponents.tsx" />
+  <Canvas>
+
+    {/* ── ScreenHeader ── */}
+    <SubLabel>ScreenHeader</SubLabel>
+    <View className="rounded-2xl overflow-hidden border border-border-default">
+      <ScreenHeader title="Gestión de Fichajes" onBack={() => {}} onNext={() => {}} />
+    </View>
+
+ {/* ── FilterBar ── */}
+<SubLabel>FilterBar</SubLabel>
+<FilterBar selectedWorker="Herland Antezana" />
+
+    {/* ── FichajeEditRow ── */}
+    <SubLabel>FichajeEditRow — Gestión de Fichajes</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default px-4">
+      <FichajeEditRow name="Herland Antezana" photoUri="https://i.pravatar.cc/200?img=3"  entryTime="08:00" exitTime="16:00" />
+      <View className="h-px bg-border-subtle" />
+      <FichajeEditRow name="Rigo Rangel"       photoUri="https://i.pravatar.cc/200?img=8"  entryTime="09:00" exitTime="17:30" />
+      <View className="h-px bg-border-subtle" />
+      <FichajeEditRow name="Jenny Court"        photoUri="https://i.pravatar.cc/200?img=47" />
+    </View>
+
+    {/* ── EmployeeStatusRow ── */}
+    <SubLabel>EmployeeStatusRow — Empleados Activos/Altas/Bajas</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default px-4">
+      <EmployeeStatusRow name="Herland Antezana" photoUri="https://i.pravatar.cc/200?img=3"  status="de_baja"    onEdit={() => {}} />
+      <View className="h-px bg-border-subtle ml-20" />
+      <EmployeeStatusRow name="Rigo Rangel"       photoUri="https://i.pravatar.cc/200?img=8"  status="activo"     onEdit={() => {}} />
+      <View className="h-px bg-border-subtle ml-20" />
+      <EmployeeStatusRow name="Jenny Court"        photoUri="https://i.pravatar.cc/200?img=47" status="vacaciones" onEdit={() => {}} />
+      <View className="h-px bg-border-subtle ml-20" />
+      <EmployeeStatusRow name="Alejandra Delgado"  photoUri="https://i.pravatar.cc/200?img=9"  status="activo"     onEdit={() => {}} />
+    </View>
+
+    {/* ── UserRoleRow ── */}
+    <SubLabel>UserRoleRow — Gestión General de Usuarios</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default px-4">
+      <UserRoleRow name="Herland Antezana" photoUri="https://i.pravatar.cc/200?img=3"  role="admin"    email="herland@fichya.com" onEdit={() => {}} />
+      <View className="h-px bg-border-subtle ml-20" />
+      <UserRoleRow name="Rigo Rangel"      photoUri="https://i.pravatar.cc/200?img=8"  role="empleado" email="rigo@fichya.com"    onEdit={() => {}} />
+      <View className="h-px bg-border-subtle ml-20" />
+      <UserRoleRow name="Jenny Court"       photoUri="https://i.pravatar.cc/200?img=47" role="becario"  email="jenny@fichya.com"   onEdit={() => {}} />
+      <View className="h-px bg-border-subtle ml-20" />
+      <UserRoleRow name="Alejandra Delgado" photoUri="https://i.pravatar.cc/200?img=9"  role="becario"  email="ale@fichya.com"     onEdit={() => {}} />
+    </View>
+
+    {/* ── PendingApprovalRow ── */}
+    <SubLabel>PendingApprovalRow — Usuarios Pendientes</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default px-4">
+      <PendingApprovalRow
+        name="Herland Antezana"
+        photoUri="https://i.pravatar.cc/200?img=3"
+        email="herland@fichya.com"
+        date="Solicitado: 14 May 2026"
+        onApprove={() => {}}
+        onReject={() => {}}
+      />
+      <View className="h-px bg-border-subtle ml-20" />
+      <PendingApprovalRow
+        name="Laura Méndez"
+        photoUri="https://i.pravatar.cc/200?img=25"
+        email="laura@fichya.com"
+        date="Solicitado: 13 May 2026"
+        onApprove={() => {}}
+        onReject={() => {}}
+      />
+    </View>
+
+  </Canvas>
+</View>
     </ScrollView>
   );
 }
