@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Image, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-
 import { useAppTheme } from '../theme/ThemeContext';
 import { AppText } from '../components/ui/AppText';
 import { Card, CardFooter } from '../components/ui/Card';
@@ -22,6 +21,14 @@ import { CentroCard } from '../components/ui/CentroCard';
 import { StatsBar } from '../components/ui/StatsBar';
 import { TabBar } from '../components/ui/TabBar';
 import { SearchBar } from '../components/ui/SearchBar';
+import FicharButton from "../components/ui/FicharButton";
+import TwoFactorStep from "../components/ui/TwoFactorStep";
+import FiveDigitCodeInput from "../components/ui/FiveDigitCodeInput";
+import TwoFactorSuccess from "../components/ui/TwoFactorSuccess";
+import ResendTimer from "../components/ui/ResendTimer";
+import TopTabs from "../components/ui/TopTabs";
+import Toggle from '../components/ui/Toggle';
+import { UserSelect } from "../components/ui/UserSelect";
 
 // ─────────────────────────────────────────────
 // Helpers
@@ -137,8 +144,8 @@ export default function ComponentsShowcaseScreen() {
           <SubLabel>Con icono</SubLabel>
           <PrimaryButton label="Continuar" onPress={() => {}} icon={<Ionicons name="arrow-forward" size={18} color="white" />} />
           <SubLabel>Estados</SubLabel>
-          <PrimaryButton label="Loading..." loading onPress={() => {}} />
-          <PrimaryButton label="Disabled" disabled onPress={() => {}} />
+          <PrimaryButton label="Loading..." loading onPress={() => { }} />
+          <PrimaryButton label="Disabled" disabled onPress={() => { }} />
         </Canvas>
       </View>
 
@@ -172,6 +179,160 @@ export default function ComponentsShowcaseScreen() {
         </Canvas>
       </View>
 
+
+
+
+      {/* ══════════════════════════════════════
+    UserSelect — Dropdown completo
+══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader
+          title="UserSelect"
+          path="src/components/ui/UserSelect.tsx"
+        />
+
+        <Canvas>
+          <UserSelect
+            users={[
+              { id: "1", name: "Helena Hills" },
+              { id: "2", name: "Carlos Pérez" },
+              { id: "3", name: "María López" },
+            ]}
+          />
+        </Canvas>
+      </View>
+
+
+
+      {/* ══════════════════════════════════════
+    FICHAR BUTTON (CIRCULAR REAL)
+══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader
+          title="FicharButton"
+          path="src/components/ui/FicharButton.tsx"
+        />
+
+        <Canvas>
+          <SubLabel>Entrada</SubLabel>
+          <FicharButton
+            type="entrada"
+            hour="9:41"
+            date="Martes, 29 de Abril de 2026"
+            onPress={() => { }}
+          />
+
+          <SubLabel>Salida</SubLabel>
+          <FicharButton
+            type="salida"
+            hour="9:41"
+            date="Martes, 29 de Abril de 2026"
+            onPress={() => { }}
+          />
+
+          <SubLabel>Deshabilitado</SubLabel>
+          <FicharButton
+            type="disabled"
+            hour="--:--"
+            date="No disponible"
+          />
+        </Canvas>
+      </View>
+
+
+      {/*    ══════════════════════════════════════
+             2FA — Paso del Código (OTP)
+             ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader
+          title="TwoFactorStep"
+          path="src/components/ui/TwoFactorStep.tsx"
+        />
+
+        <Canvas>
+          <TwoFactorStep
+            code=""
+            onChangeCode={() => { }}
+            onSubmit={() => { }}
+          />
+        </Canvas>
+      </View>
+
+
+
+      {/* ══════════════════════════════════════
+    2FA — Final (Check Verde)
+      ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader
+          title="TwoFactorSuccess"
+          path="src/components/ui/TwoFactorSuccess.tsx"
+        />
+
+        <Canvas>
+          <TwoFactorSuccess onContinue={() => { }} />
+        </Canvas>
+      </View>
+
+
+
+      {/* ══════════════════════════════════════
+    TopTabs — Interactivo
+══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader
+          title="TopTabs"
+          path="src/components/ui/TopTabs.tsx"
+        />
+
+        <Canvas>
+          {(() => {
+            const [active, setActive] = React.useState("historial");
+
+            return (
+              <TopTabs
+                tabs={[
+                  { key: "historial", label: "Historial" },
+                  { key: "perfil", label: "Perfil" },
+                  { key: "ajustes", label: "Ajustes" },
+                  { key: "notificaciones", label: "Notificaciones" },
+                ]}
+                active={active}
+                onChange={setActive}
+              />
+            );
+          })()}
+        </Canvas>
+      </View>
+
+
+      {/* ══════════════════════════════════════
+    Toggle — Interruptor ON/OFF
+      ══════════════════════════════════════ */}
+      <View className="mb-10">
+        <SectionHeader
+          title="Toggle"
+          path="src/components/ui/Toggle.tsx"
+        />
+
+        <Canvas>
+          {(() => {
+            const [enabled, setEnabled] = React.useState(true);
+
+            return (
+              <View className="flex-row items-center gap-4">
+                <Toggle value={enabled} onChange={setEnabled} />
+                <AppText variant="body">Notificar Fichajes</AppText>
+              </View>
+            );
+          })()}
+        </Canvas>
+      </View>
+
+
+
+
+
       {/* ══════════════════════════════════════
           5. BADGE
       ══════════════════════════════════════ */}
@@ -182,15 +343,15 @@ export default function ComponentsShowcaseScreen() {
           <Row>
             <Badge label="Success" variant="success" />
             <Badge label="Warning" variant="warning" />
-            <Badge label="Danger"  variant="danger"  />
+            <Badge label="Danger" variant="danger" />
             <Badge label="Neutral" variant="neutral" />
             <Badge label="Primary" variant="primary" />
           </Row>
           <SubLabel>Uppercase</SubLabel>
           <Row>
-            <Badge label="activo"    variant="success" uppercase />
+            <Badge label="activo" variant="success" uppercase />
             <Badge label="pendiente" variant="warning" uppercase />
-            <Badge label="rechazado" variant="danger"  uppercase />
+            <Badge label="rechazado" variant="danger" uppercase />
           </Row>
         </Canvas>
       </View>
@@ -449,6 +610,13 @@ export default function ComponentsShowcaseScreen() {
                 <AppText variant="caption" tone="muted">08:00 - 16:00</AppText>
               </View>
             </View>
+            <AppText variant="bodySM" tone="muted" className="leading-relaxed">
+              Explora experiencias premium al aire libre con guías certificados y equipamiento incluido.
+            </AppText>
+            <CardFooter>
+              <AppText variant="caption" tone="muted">Próximo: 15 Jun</AppText>
+              <Link label="Ver detalles" tone="primary" onPress={() => { }} />
+            </CardFooter>
           </Card>
 
           <SubLabel>Resumen del día</SubLabel>
@@ -519,6 +687,18 @@ export default function ComponentsShowcaseScreen() {
               <View className="flex-1">
                 <AppText variant="bodySM" tone="default" className="font-semibold">Turno de mañana</AppText>
                 <AppText variant="caption" tone="muted">Jueves 15 May · 08:00 — 16:00</AppText>
+          {/* Pressable */}
+          <SubLabel>Pressable (tappable)</SubLabel>
+          <Card onPress={() => { }}>
+            <View className="flex-row items-center justify-between">
+              <View className="flex-row items-center gap-x-3">
+                <View className="w-9 h-9 rounded-xl bg-1st-500 items-center justify-center">
+                  <Ionicons name="document-text-outline" size={18} color="white" />
+                </View>
+                <View>
+                  <AppText variant="bodySM" tone="default" className="font-semibold">Ficha #2024-087</AppText>
+                  <AppText variant="caption" tone="muted">Modificado hace 2h</AppText>
+                </View>
               </View>
               <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
             </View>
