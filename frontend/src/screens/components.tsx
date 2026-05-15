@@ -29,6 +29,13 @@ import {
   UserRoleRow,
   PendingApprovalRow,
 } from '../components/ui/AdminComponents';
+import {
+  JornadaSelector,
+  EmployeeFormCard,
+  SuperAdminMenu,
+  CompanyRow,
+  FilterBarWithCompany,
+} from '../components/ui/AdminComponents2';
 
 function SectionHeader({ title, path }: { title: string; path: string }) {
   return (
@@ -634,6 +641,52 @@ export default function ComponentsShowcaseScreen() {
         </Canvas>
       </View>
 
+{/* 13. ADMIN SCREENS 2 */}
+<View className="mb-10">
+  <SectionHeader title="Admin Screens 2" path="src/components/ui/AdminComponents2.tsx" />
+  <Canvas>
+
+    <SubLabel>JornadaSelector</SubLabel>
+    <JornadaSelector value="parcial" onChange={() => {}} />
+
+    <SubLabel>EmployeeFormCard</SubLabel>
+    <EmployeeFormCard
+      name="Herland Antezana"
+      photoUri="https://i.pravatar.cc/200?img=3"
+      jornada="parcial"
+      entry1="08:00"
+      exit1="12:00"
+      entry2="14:00"
+      exit2="16:00"
+      onSave={() => {}}
+    />
+
+    <SubLabel>SuperAdminMenu</SubLabel>
+    <SuperAdminMenu
+      onCentros={() => {}}
+      onUsuarios={() => {}}
+      onSalir={() => {}}
+    />
+
+    <SubLabel>CompanyRow</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default px-4">
+      <CompanyRow name="CodeLynx Solutions" status="activo"   employeeCount={24} onManage={() => {}} />
+      <View className="h-px bg-border-subtle" />
+      <CompanyRow name="BIForge Labs"        status="activo"   employeeCount={12} onManage={() => {}} />
+      <View className="h-px bg-border-subtle" />
+      <CompanyRow name="NebulaSoft DevWorks" status="inactivo" employeeCount={8}  onManage={() => {}} />
+    </View>
+
+    <SubLabel>FilterBarWithCompany</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default overflow-hidden">
+      <FilterBarWithCompany
+        selectedCompany="CodeLynx Solutions"
+        selectedWorker="Herland Antezana"
+      />
+    </View>
+
+  </Canvas>
+</View>
     </ScrollView>
   );
 }
