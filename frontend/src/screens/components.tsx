@@ -36,6 +36,18 @@ import {
   CompanyRow,
   FilterBarWithCompany,
 } from '../components/ui/AdminComponents2';
+import {
+  ModalHeader,
+  StepIndicator,
+  FormSection,
+  FormField,
+  FormRow,
+  FormSelect,
+  WorkTypeSelector,
+  FormPhotoUpload,
+  EmployeeSummaryCard,
+  FormActions,
+} from '../components/ui/FormComponents';
 
 function SectionHeader({ title, path }: { title: string; path: string }) {
   return (
@@ -96,7 +108,8 @@ export default function ComponentsShowcaseScreen() {
   const [phoneValue, setPhoneValue]       = useState('');
   const [searchValue, setSearchValue]     = useState('');
   const [activeTab, setActiveTab]         = useState('empleados');
-
+const [formStep, setFormStep] = useState(0);
+const [workType, setWorkType] = useState<'presencial' | 'remoto' | 'hibrido'>('presencial');
   return (
     <ScrollView
       className="flex-1 bg-background-base"
@@ -683,6 +696,94 @@ export default function ComponentsShowcaseScreen() {
         selectedCompany="CodeLynx Solutions"
         selectedWorker="Herland Antezana"
       />
+    </View>
+
+  </Canvas>
+</View>
+
+
+{/* 14. FORM COMPONENTS */}
+<View className="mb-10">
+  <SectionHeader title="Form Components" path="src/components/ui/FormComponents.tsx" />
+  <Canvas>
+
+    <SubLabel>ModalHeader</SubLabel>
+    <View className="rounded-2xl overflow-hidden border border-border-default">
+      <ModalHeader title="Crear Nuevo Centro" onClose={() => {}} />
+    </View>
+
+    <SubLabel>StepIndicator</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default">
+      <StepIndicator
+        steps={['Información Personal', 'Información Laboral', 'Confirmación']}
+        current={formStep}
+      />
+      <View className="flex-row gap-x-2 px-4 pb-3">
+        <Pressable onPress={() => setFormStep(Math.max(0, formStep - 1))}
+          className="flex-1 h-8 rounded-lg bg-background-subtle border border-border-default items-center justify-center">
+          <AppText variant="caption" tone="muted" className="font-semibold">Atrás</AppText>
+        </Pressable>
+        <Pressable onPress={() => setFormStep(Math.min(2, formStep + 1))}
+          className="flex-1 h-8 rounded-lg bg-1st-500 items-center justify-center">
+          <AppText variant="caption" tone="inverse" className="font-semibold">Siguiente</AppText>
+        </Pressable>
+      </View>
+    </View>
+
+    <SubLabel>FormSection</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default overflow-hidden">
+      <FormSection title="Información Personal" icon="person-outline" />
+      <FormSection title="Información Laboral" icon="briefcase-outline" />
+    </View>
+
+    <SubLabel>FormField</SubLabel>
+    <FormField label="Nombre del Centro" required leftIcon="business-outline" placeholder="Ej. Centro Norte" />
+    <FormField label="CIF" required leftIcon="card-outline" placeholder="Ej. B12345678" />
+    <FormField label="Email" required leftIcon="mail-outline" placeholder="ejemplo@empresa.com" keyboardType="email-address" />
+    <FormField label="Campo con error" required leftIcon="alert-circle-outline" placeholder="Escribe algo" errorText="Este campo es obligatorio" />
+
+    <SubLabel>FormRow — dos columnas</SubLabel>
+    <FormRow>
+      <FormField label="Ciudad" required placeholder="Ej. Madrid" leftIcon="location-outline" />
+      <FormField label="Código Postal" required placeholder="28001" leftIcon="map-outline" keyboardType="numeric" />
+    </FormRow>
+    <FormRow>
+      <FormField label="Nombre" required placeholder="Juan" />
+      <FormField label="Apellidos" required placeholder="García López" />
+    </FormRow>
+
+    <SubLabel>FormSelect — dropdown</SubLabel>
+    <FormSelect label="Empresa" required leftIcon="business-outline" placeholder="Seleccionar empresa" />
+    <FormSelect label="Género" required leftIcon="person-outline" value="Masculino" />
+    <FormSelect label="Tipo de contrato" required leftIcon="document-text-outline" placeholder="Seleccionar contrato" errorText="Debes seleccionar un contrato" />
+
+    <SubLabel>WorkTypeSelector</SubLabel>
+    <WorkTypeSelector value={workType} onChange={setWorkType} />
+
+    <SubLabel>FormPhotoUpload</SubLabel>
+    <FormPhotoUpload label="Foto del Empleado" onPress={() => {}} />
+    <FormPhotoUpload label="Logo" hasPhoto onPress={() => {}} />
+
+    <SubLabel>EmployeeSummaryCard</SubLabel>
+    <EmployeeSummaryCard
+      name="Juan Pérez García"
+      items={[
+        { label: 'Empresa',          value: 'TI Digital Company'  },
+        { label: 'Centro',           value: 'Centro Norte'        },
+        { label: 'Departamento',     value: 'Tecnología'          },
+        { label: 'Puesto / Cargo',   value: 'Desarrollador'       },
+        { label: 'Tipo de Jornada',  value: 'Jornada Completa'    },
+        { label: 'Tipo de Trabajo',  value: 'Presencial'          },
+        { label: 'Fecha de Inicio',  value: '27/05/2024'          },
+      ]}
+    />
+
+    <SubLabel>FormActions — botones</SubLabel>
+    <View className="bg-background-surface rounded-2xl border border-border-default overflow-hidden">
+      <FormActions onCancel={() => {}} onSubmit={() => {}} cancelLabel="Cancelar" submitLabel="Crear Centro" />
+    </View>
+    <View className="bg-background-surface rounded-2xl border border-border-default overflow-hidden">
+      <FormActions showBack onBack={() => {}} onSubmit={() => {}} submitLabel="Siguiente" />
     </View>
 
   </Canvas>
