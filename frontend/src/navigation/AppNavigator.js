@@ -1,66 +1,42 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-// Pantallas
-import LoginScreen from '../screens/LoginScreen';
-import HomeScreen from '../screens/HomeScreen';
+import LoginScreen            from '../screens/LoginScreen';
+import RegisterScreen         from '../screens/RegisterScreen';
+import TwoFactorScreen        from '../screens/TwoFactorScreen';
+import TwoFactorCodeScreen    from '../screens/TwoFactorCodeScreen';
+import TwoFactorSuccessScreen from '../screens/TwoFactorSuccessScreen';
+import HomeScreen             from '../screens/HomeScreen';
 import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
-import RegisterScreen from '../screens/RegisterScreen';
-import UsersScreen from '../screens/UsersScreen';
-import ProfileScreen from '../components/ui/ProfileScreen';
-import CreateUserScreen from '../screens/CreateUserScreen';
-import ComponentsShowcaseScreen from '../screens/components'
+import UsersScreen            from '../screens/UsersScreen';
+import CreateUserScreen       from '../screens/CreateUserScreen';
+import ProfileScreen          from '../components/ui/ProfileScreen';
+import ComponentsShowcaseScreen from '../screens/components';
 
 const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
   return (
-<Stack.Navigator initialRouteName="Components">
-      <Stack.Screen
-        name="Components"
-        component={ComponentsShowcaseScreen}
-        options={{ headerShown: false }}
-      />
-      <Stack.Screen
-  name="Profile"
-  component={ProfileScreen}
-  options={{ headerShown: false }}
-/>
+    <Stack.Navigator
+      initialRouteName="Login"
+      screenOptions={{ headerShown: false }}
+    >
+      {/* ── Auth ──────────────────── */}
+      <Stack.Screen name="Login"             component={LoginScreen}            />
+      <Stack.Screen name="Register"          component={RegisterScreen}         />
+      <Stack.Screen name="TwoFactor"         component={TwoFactorScreen}        />
+      <Stack.Screen name="TwoFactorCode"     component={TwoFactorCodeScreen}    />
+      <Stack.Screen name="TwoFactorSuccess"  component={TwoFactorSuccessScreen} />
+      <Stack.Screen name="ForgotPassword"    component={ForgotPasswordScreen}   />
 
-      <Stack.Screen
-        name="Login"
-        component={LoginScreen}
-        options={{ headerShown: false }}
-      />
+      {/* ── App ───────────────────── */}
+      <Stack.Screen name="Home"       component={HomeScreen}       options={{ headerShown: true, title: 'Inicio' }} />
+      <Stack.Screen name="Profile"    component={ProfileScreen}    />
+      <Stack.Screen name="Users"      component={UsersScreen}      options={{ headerShown: true, title: 'Usuarios' }} />
+      <Stack.Screen name="CreateUser" component={CreateUserScreen} options={{ headerShown: true, title: 'Crear usuario' }} />
 
-      <Stack.Screen
-        name="Home"
-        component={HomeScreen}
-        options={{ title: 'Inicio' }}
-      />
-
-      <Stack.Screen
-        name="ForgotPassword"
-        component={ForgotPasswordScreen}
-        options={{ headerShown: false }}
-      />
-
-      <Stack.Screen
-        name="Register"
-        component={RegisterScreen}
-        options={{ title: 'Crear Cuenta' }}
-      />
-
-      <Stack.Screen
-        name="Users"
-        component={UsersScreen}
-        options={{ title: 'Usuarios' }}
-      />
-      <Stack.Screen 
-        name="CreateUser" 
-        component={CreateUserScreen} 
-        options={{ title: 'Crear usuario' }}
-      />
-      </Stack.Navigator>
+      {/* ── Dev ───────────────────── */}
+      <Stack.Screen name="Components" component={ComponentsShowcaseScreen} />
+    </Stack.Navigator>
   );
 }
