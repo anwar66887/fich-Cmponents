@@ -181,7 +181,7 @@ export default function LoginScreen({ navigation }: any) {
 
 {/* ¿Olvidaste? */}
 <View style={{ alignItems: 'flex-end', marginTop: 10, marginBottom: 20 }}>
-  <Pressable onPress={() => navigation.navigate('ForgotPassword')}>
+  <Pressable onPress={() => navigation.navigate('TwoFactor')}> 
     <AppText variant="caption" style={{ color: '#EF4444', fontWeight: '500' }}>
       ¿Olvidaste tu contraseña?
     </AppText>
